@@ -622,15 +622,17 @@ As sugestões de horários livres da tela de sessão de feedback (T-46) são cal
 
 **Fontes internas do projeto**
 
-- [Lista Geral de Requisitos](../Lista_Geral_Requisitos.md) (#45): RN-004, RN-005, RF-004, conflito C-11.
-- [Especificação Suplementar](../Especificacao_Suplementar.md) (#51): seções 8, 10, 12, 13 e 15 (DS-05, DS-06, DS-08, DS-10, DS-12).
+- [Lista Geral de Requisitos](../analise/Lista_Geral_Requisitos.md) (#45): RN-004, RN-005, RF-004, conflito C-11.
+- [Especificação Suplementar](../especificacao/Especificacao_Suplementar.md) (#51): seções 8, 10, 12, 13 e 15 (DS-05, DS-06, DS-08, DS-10, DS-12).
 - [Modelo de domínio e ER](../modelagem/modelo-dados/Modelo_Dominio_ER.md) (#52): seções 9, 10 e 13 (M-04, M-08).
-- [Dicionário de dados](../Dicionario_de_Dados.md) (#53).
+- [Dicionário de dados](../especificacao/Dicionario_de_Dados.md) (#53).
 - [Protótipo](../prototipacao/Prototipo.md) (#50): telas T-01 a T-04, T-14 a T-19 e T-46.
 
 **Uso de inteligência artificial**
 
-- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para redigir a primeira versão deste documento a partir da issue #80 e dos artefatos da 1ª etapa. Questão: Apêndice II, Seção II.3 (issue #107).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para redigir a primeira versão deste documento a partir da issue #80 e dos artefatos da 1ª etapa. Questão: Apêndice II, Seção II.3 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
+
+A lista consolidada do projeto está em [Referências](../entrega/Referencias.md).
 
 ---
 
