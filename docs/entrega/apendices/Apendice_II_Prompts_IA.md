@@ -126,7 +126,7 @@ mova os cards das issue 79, 80, 107 e 108 para coluna a fazer
 | Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
 | Data de acesso | 22 nov. 2026 |
 | Integrante | Isadora Yasmim da Silva |
-| Artefato | Decisões arquiteturais (`docs/arquitetura/Decisoes_Arquiteturais.md`, PR #115), versão 1.0 |
+| Artefato | Decisões arquiteturais ([`docs/arquitetura/Decisoes_Arquiteturais.md`](../../arquitetura/Decisoes_Arquiteturais.md)), versão 1.0 |
 | O que a IA fez | Redigiu a primeira versão do documento (stack e ADR-01 a ADR-14) a partir da issue e dos artefatos da 1ª etapa. A escolha das tecnologias foi proposta pela ferramenta e está marcada no documento para confirmação do grupo na revisão |
 
 **Mensagem 1**
