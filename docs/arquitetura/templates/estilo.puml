@@ -1,0 +1,106 @@
+' Estilo comum dos diagramas da 2ª etapa - Guia de padrões (Padroes.md, issue #79)
+' Uso, logo depois de @startuml, em docs/arquitetura/5-modelagem/<nivel>/:
+'   !include ../../templates/estilo.puml
+' Este arquivo não tem @startuml: é incluído pelos diagramas, não é renderizado sozinho.
+' Paleta: Padroes.md, Tabela 3. Não altere sem atualizar o guia.
+
+skinparam dpi 150
+skinparam shadowing false
+skinparam BackgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #444444
+skinparam ArrowFontSize 12
+skinparam actorStyle awesome
+skinparam classAttributeIconSize 0
+
+skinparam footerFontSize 10
+skinparam footerFontColor #7F7F7F
+
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor #9DA9BF
+skinparam legendFontSize 11
+
+skinparam note {
+  BackgroundColor #FFF2CC
+  BorderColor #BF9000
+}
+
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #9DA9BF
+  FontColor #2F5597
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+  BorderThickness 2
+  BackgroundColor<<externo>> #F2F2F2
+  BorderColor<<externo>> #7F7F7F
+  BackgroundColor<<confidencial>> #FBE5D6
+  BorderColor<<confidencial>> #C55A11
+}
+
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+  BackgroundColor<<externo>> #F2F2F2
+  BorderColor<<externo>> #7F7F7F
+  BackgroundColor<<confidencial>> #FBE5D6
+  BorderColor<<confidencial>> #C55A11
+}
+
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+}
+
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+  BackgroundColor<<confidencial>> #FBE5D6
+  BorderColor<<confidencial>> #C55A11
+}
+
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+  BackgroundColor<<externo>> #F2F2F2
+  BorderColor<<externo>> #7F7F7F
+  BackgroundColor<<confidencial>> #FBE5D6
+  BorderColor<<confidencial>> #C55A11
+}
+
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+}
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+  HeaderBackgroundColor #FFFFFF
+  BackgroundColor<<confidencial>> #FBE5D6
+  BorderColor<<confidencial>> #C55A11
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+}
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5597
+}
+
+skinparam sequence {
+  LifeLineBorderColor #9DA9BF
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #2F5597
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #2F5597
+  BoxBorderColor #9DA9BF
+  BoxBackgroundColor #FFFFFF
+}

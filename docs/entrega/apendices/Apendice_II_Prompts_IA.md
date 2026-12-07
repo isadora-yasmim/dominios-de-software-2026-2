@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.1 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -169,8 +169,42 @@ voce colocou na pasta arquitetura, nao faz sentido, coloque em outro lugar, alé
 
 ---
 
+## II.5 Guia de padrões da arquitetura (#79)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-94 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 07 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | Guia de padrões (`docs/arquitetura/Padroes.md`), templates em `docs/arquitetura/templates/` e estrutura de pastas da arquitetura |
+| O que a IA fez | Analisou a issue e as branches #78, #80 e #107 e redigiu o guia, o estilo PlantUML e os templates. Depois conferiu e ajustou o guia ao que já existe no repositório (mensagem 2) e o adaptou ao merge dos PRs #115 e #116, trazendo as referências e esta seção para o PR do #79 (mensagem 3) |
+
+**Mensagem 1**
+
+```text
+Analise o status do repositorio para fazer a seguinte issue: https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/79
+Siga os padrões arquiteturais e academicos do projeto
+```
+
+**Mensagem 2**
+
+```text
+Verifique se os padrões e templates estão todos de acordos com os documentos/diagramas/etc ja previamente no repositorio
+```
+
+**Mensagem 3**
+
+```text
+A main recebeu um novo merge, verifique se há algo novo há se adaptar
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial com as seções II.1 a II.4 (issue #107) |
+| 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.5: guia de padrões da arquitetura (issue #79) |
