@@ -1,7 +1,7 @@
 # Decisões arquiteturais e stack tecnológica
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 22/11/2026 · **Issue:** #80 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Verônica Ribeiro Oliveira Palmeira
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #80 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 
 | Item | Descrição |
 |---|---|
@@ -92,7 +92,7 @@ Todas as decisões desta versão estão como **Proposta** até a aprovação do 
 | Aplicação e domínio | Regras de negócio, autorização por escopo (ADR-09), transações | `FeedbackService`, `Feedback` |
 | Persistência | Acesso ao banco por repositórios | `FeedbackRepository` |
 
-Módulos propostos, alinhados às áreas do modelo ER (#52) e aos grupos de casos de uso; a lista definitiva é do DPac-01 (#90):
+Módulos propostos, alinhados às áreas do modelo ER (#52) e aos grupos de casos de uso; a lista definitiva é do DPac-02 (#90):
 
 | Módulo | Área do modelo ER | Casos de uso |
 |---|---|---|
@@ -103,6 +103,8 @@ Módulos propostos, alinhados às áreas do modelo ER (#52) e aos grupos de caso
 | `desenvolvimento` (metas, indicadores e planos de ação) | Seção 8 | UC-19 a UC-21 |
 | `analise` (histórico e painéis) | Leitura das seções 6 a 8 | UC-22 a UC-24 |
 | `privacidade` (LGPD, auditoria e notificações) | Seção 9 | UC-25 a UC-31 |
+
+**Nota (08/12/2026).** A tabela acima fica como registro da proposta. A lista definitiva está no [DPac-02](5-modelagem/n2-containers/DPac_Pacotes.md) (#90), que fez três ajustes para evitar ciclos e manter os módulos coesos: notificações em módulo próprio, `notificacao` (D-01); check-ins e indicadores em `desenvolvimento`, com o UC-18 (D-02); e `VinculoConfidencial` em `privacidade` (D-03). O DPac também acrescenta o pacote transversal `compartilhado`.
 
 Um módulo só usa outro pela interface pública dele (serviços), nunca pelos repositórios ou tabelas do outro.
 
@@ -631,6 +633,7 @@ As sugestões de horários livres da tela de sessão de feedback (T-46) são cal
 **Uso de inteligência artificial**
 
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para redigir a primeira versão deste documento a partir da issue #80 e dos artefatos da 1ª etapa. Questão: Apêndice II, Seção II.3 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e acrescentar ao ADR-01 a nota que aponta para a lista definitiva de módulos do DPac-02. Questão: Apêndice II, Seção II.11 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../entrega/Referencias.md).
 
@@ -641,3 +644,4 @@ A lista consolidada do projeto está em [Referências](../entrega/Referencias.md
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial: stack tecnológica e ADR-01 a ADR-14 (issue #80) |
+| 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Nota no ADR-01 com a lista definitiva de módulos do DPac-02 (#90) |

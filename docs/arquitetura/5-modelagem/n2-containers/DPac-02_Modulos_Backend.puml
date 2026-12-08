@@ -1,0 +1,79 @@
+' DPac-02 – Módulos de negócio do back-end e suas dependências · Issue #90 · Autora: Isadora Yasmim da Silva · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Decisões: ADR-01, ADR-05, ADR-06, ADR-07, ADR-10 e ADR-12
+' Os módulos ficam em níveis, de cima para baixo: toda dependência aponta para baixo, sem ciclos.
+' Cada módulo tem as camadas do DPac-01. A lista completa de dependências está na Tabela 3 do DPac_Pacotes.md,
+' inclusive as setas para organizacao e compartilhado, omitidas aqui para legibilidade (ver nota).
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DPac-02_Modulos_Backend
+!include ../../templates/estilo.puml
+right footer DPac-02
+set separator none
+
+package "DCmp-06" as trilha.analise
+package "DCmp-04 · DCD/DDC-04" as trilha.avaliacao #FBE5D6;line:C55A11
+package "DCmp-05 · DCD/DDC-05" as trilha.desenvolvimento
+package "DCmp-03 · DCD/DDC-03" as trilha.feedback #FBE5D6;line:C55A11
+package "DCmp-02 · DCD/DDC-02" as trilha.competencias
+package "DCmp-07 · DCD/DDC-07" as trilha.privacidade #FBE5D6;line:C55A11
+package "DCmp-08 · DCD/DDC-08" as trilha.notificacao
+package "DCmp-01 · DCD/DDC-01" as trilha.organizacao
+package "DCmp-09" as trilha.compartilhado
+
+' ---------- dependências «use» ----------
+trilha.analise ..> trilha.avaliacao
+trilha.analise ..> trilha.desenvolvimento
+trilha.analise ..> trilha.feedback
+trilha.analise ..> trilha.competencias
+
+trilha.avaliacao ..> trilha.desenvolvimento
+trilha.avaliacao ..> trilha.feedback
+trilha.avaliacao ..> trilha.competencias
+trilha.avaliacao ..> trilha.privacidade
+
+trilha.desenvolvimento ..> trilha.feedback
+trilha.desenvolvimento ..> trilha.competencias
+
+trilha.feedback ..> trilha.competencias
+trilha.feedback ..> trilha.privacidade
+
+trilha.organizacao ..> trilha.compartilhado
+trilha.notificacao ..> trilha.compartilhado
+
+' ---------- posição (sem significado UML) ----------
+trilha.competencias -[hidden]down-> trilha.organizacao
+trilha.privacidade -[hidden]down-> trilha.organizacao
+trilha.notificacao -[hidden]down-> trilha.organizacao
+trilha.competencias -[hidden]right-> trilha.privacidade
+trilha.privacidade -[hidden]right-> trilha.notificacao
+
+note as N1
+  Todas as setas são «use»: a origem chama os
+  serviços da camada aplicacao do destino (ADR-01).
+  Todos os módulos usam organizacao e compartilhado;
+  essas setas foram omitidas, exceto as de organizacao
+  e notificacao para compartilhado.
+end note
+
+note as N2
+  compartilhado declara as interfaces Auditoria,
+  Notificador, DadosDoTitular e ConsultaCiclo,
+  implementadas por privacidade, notificacao,
+  pelos módulos com dados pessoais e por
+  avaliacao, sem criar ciclos.
+end note
+
+N2 .. trilha.compartilhado
+
+' ---------- legenda ----------
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Pacote do back-end (módulo de negócio ou compartilhado) |
+  |<#FBE5D6> | Módulo que trata dado confidencial ou anônimo (ADR-10) |
+  | DCmp-nn | Pacote com componentes (gera um DCmp) |
+  | DCD/DDC-nn | Pacote com dados persistentes (gera um ECBD) |
+  |<#FFF2CC> | Nota |
+endlegend
+@enduml

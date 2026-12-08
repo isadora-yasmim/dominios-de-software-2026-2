@@ -173,9 +173,9 @@ Erros da API seguem `application/problem+json`, conforme RFC 9457, sem revelar i
 | Nginx, TLS e proxy | ADR-03; RNF-004, RNF-008, RNF-029 | DImp-01; DSeq de requisição HTTP |
 | React no browser | ADR-02; RNF-016 a RNF-023, RNF-027 | DCmp-11 a DCmp-19 |
 | Spring Boot/Tomcat | ADR-04; RNF-001, RNF-006, RNF-028 | DCmp-01 a DCmp-09; DSeq de componentes |
-| Sessão/cookie/CSRF | ADR-08; RNF-006, RNF-012 | DCmp-02; DSeq de login e envio |
-| RBAC e escopo | ADR-09; RNF-001, RNF-002 | DCmp-02/04; DSeq de acesso; CTR de operações |
-| Anonimato/confidencialidade | ADR-10, ADR-12; RNF-003, RNF-005 | DCmp-03/07; DSeq de resposta e consulta de identidade |
+| Sessão/cookie/CSRF | ADR-08; RNF-006, RNF-012 | DCmp-01 (autenticação) e DCmp-09 (sessão e CSRF); DSeq de login e envio |
+| RBAC e escopo | ADR-09; RNF-001, RNF-002 | DCmp-09 (perfil) e DCmp-01 a DCmp-08 (escopo); DSeq de acesso; CTR de operações |
+| Anonimato/confidencialidade | ADR-10, ADR-12; RNF-003, RNF-005 | DCmp-03, DCmp-04 e DCmp-07; DSeq de resposta e consulta de identidade |
 | API REST | ADR-01; RNF-028 | DCmp-01 a DCmp-09; DSeq das operações |
 
 ## 9. Referências
@@ -186,3 +186,6 @@ Erros da API seguem `application/problem+json`, conforme RFC 9457, sem revelar i
 - IETF. [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457). 2023. Respostas de erro padronizadas.
 - WHATWG. [Fetch Standard](https://fetch.spec.whatwg.org/) — CORS e processamento de requisições feitas pelo browser.
 - [Decisões arquiteturais e stack tecnológica](../Decisoes_Arquiteturais.md), ADR-02 a ADR-12 e ADR-14.
+- [Diagramas de pacotes](../5-modelagem/n2-containers/DPac_Pacotes.md) (#90), seção "Pacotes que geram DCmp e ECBD": numeração dos DCmp por pacote.
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para alinhar as citações de DCmp deste documento à numeração dos pacotes do DPac (#90). Questão: Apêndice II, Seção II.10 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e citar a numeração dos DCmp pela seção do DPac, e não pelo número da tabela. Questão: Apêndice II, Seção II.11 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).
