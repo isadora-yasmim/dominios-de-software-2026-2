@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.13 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.15 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -699,6 +699,108 @@ sim, responda o comentário da veronica
 
 ---
 
+## II.20 Contratos de operação e revisão dos PRs #140, #141 e #143 (#105)
+<!-- sessao: e53f411d-797b-441f-aa0d-3f2f781162e7 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-109 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Verônica Ribeiro Oliveira Palmeira |
+| Artefato | CTR-01 a CTR-03 (`docs/arquitetura/5-modelagem/n4-codigo/CTR_Contratos_de_Operacao.md`); comentários de revisão nos PRs #140, #141 e #143 |
+| O que a IA fez | Revisou o PR #141 (DSeq entre componentes, parte 1) e, a pedido, comentou no PR o nome da revisora que faltava trocar (mensagens 1 e 2). Revisou o PR #140 (DCla), apontou que ele e o PR #141 usavam a mesma REF-105 e a mesma seção II.16 e comentou a renumeração proposta (mensagem 3); conferiu a correção da autora e comentou no PR #141 a renumeração para REF-106 e II.17 (mensagens 4 e 5); conferiu a correção do PR #141 (mensagem 6). Revisou o PR #143 (DSeq de operações), apontou o conflito de versões no histórico das referências e do Apêndice II e conferiu a correção (mensagens 7 e 8). Por fim, leu a issue #105, o modelo de contrato do guia de padrões, os DSeq-31 a DSeq-33, os DCla, o EOBD, os casos de uso UC-08, UC-14 a UC-16 e as decisões arquiteturais, criou a branch da issue a partir da `origin/main` e redigiu os três contratos, com responsabilidades, referências cruzadas, pré e pós-condições, exceções com status HTTP, notas técnicas, decisões D-01 a D-04 e inconsistências I-01 a I-04; atualizou a REF-01 e a REF-23 e registrou esta seção (mensagens 9 e 10). Os comentários nos PRs foram publicados na conta da integrante, depois de cada pedido dela |
+
+**Mensagem 1**
+
+```text
+revisa a PR:https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/141 ,se n estiver ok coloque um comentário falando as correções como se fosse eu, n se coloque como coautor ok,  se estiver ok reponda falando isso mas ainda n de merge, seja rápido
+```
+
+**Mensagem 2**
+
+```text
+comenta
+```
+
+**Mensagem 3**
+
+```text
+agora corrija essa: https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140
+```
+
+**Mensagem 4**
+
+```text
+a Isa arrumou ve se esta de acordo com o comentario la do git
+```
+
+**Mensagem 5** (resposta à pergunta "Posto na PR #141 um comentário pedindo ao Davi para mudar a numeração para REF-106, II.17 e versões 1.11/1.13?")
+
+```text
+posta
+```
+
+**Mensagem 6**
+
+```text
+ve se a do Davi agr ta ok
+```
+
+**Mensagem 7**
+
+```text
+https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/143 agora revise esse
+```
+
+**Mensagem 8**
+
+```text
+ve se a da Isa pod emergear
+```
+
+**Mensagem 9** (os dois textos colados não chegaram à ferramenta, que pediu o número da issue)
+
+```text
+Agora faça a minha: [Pasted text #1 +4 lines] que é: [Pasted text #2 +14 lines]. abra uma brach faça as mudanças e abra PR, coloque somente eu como    
+  autora, nada de se colocar como coautor  , faça direito
+```
+
+**Mensagem 10** (o texto colado é a descrição da issue #105)
+
+```text
+é a: Contratos de operação – 3 exemplos
+Verônica
+Libera: #106 que é: 
+
+Contratos de operação (Larman, cap. 11) – 3 exemplos
+ #105
+
+Open
+Description
+@isadora-yasmim
+isadora-yasmim
+opened 3w ago
+Owner
+Um contrato para cada operação dos DSeq de #104, no formato do exemplo do anexo do enunciado.
+
+
+Contrato 1
+
+Contrato 2
+
+Contrato 3
+Cada contrato: nome e assinatura, responsabilidades, referências cruzadas (casos de uso, componentes, atributos de qualidade), pré-condições, pós-condições (instâncias criadas/alteradas, associações formadas, atributos modificados), exceções e notas técnicas.
+
+Artefato: CTR-01 a CTR-03
+
+Autor(a): Verônica Ribeiro Oliveira Palmeira · Revisor(a): Isadora Yasmim da Silva (regra 3 do enunciado: a mesma pessoa não pode ser autora e revisora do mesmo item)
+
+Branch: <nº-da-issue>-<descricao-curta> · PR com Closes #<nº> e aprovação de outro integrante.
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -718,3 +820,4 @@ sim, responda o comentário da veronica
 | 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.16 e II.18: diagramas de classes dos componentes e revisão do PR #140 (issue #103) |
 | 1.13 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.17: diagramas de sequência entre componentes, parte 1, e ajustes da revisão do PR #141 (issue #100) |
 | 1.14 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.19: diagramas de sequência de operações de classe (issue #104) |
+| 1.15 | 08/12/2026 | Verônica Ribeiro Oliveira Palmeira | Seção II.20: contratos de operação (issue #105) e revisão dos PRs #140, #141 e #143; versão do cabeçalho alinhada ao histórico |
