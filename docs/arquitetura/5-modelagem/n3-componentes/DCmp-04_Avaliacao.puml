@@ -1,0 +1,31 @@
+@startuml DCmp-04_Avaliacao
+!include ../../templates/estilo.puml
+right footer DCmp-04
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.avaliacao" {
+  component "API avaliacao" as API
+  component "Aplicação e domínio\nAvaliacaoService" as APP
+  component "Repositórios\nCicloAvaliacao, ConviteAvaliacao, RespostaAvaliacao, ItemResposta, ResultadoConsolidado" as REPO
+  API --> APP : DTOs / comandos
+  APP --> REPO : persistência
+  interface "Auditoria" as AUD
+  APP ..> AUD : requer registro de auditoria
+  interface "DadosDoTitular" as TITULAR
+  APP - TITULAR : exporta, anonimiza ou elimina dados
+  interface "Notificador" as NOT
+  APP ..> NOT : solicita lembretes
+  interface "ConsultaCiclo" as CIC
+  APP - CIC
+}
+database "PostgreSQL 17\nesquema trilha" as DB_trilha
+REPO --> DB_trilha : JDBC/TLS; papel app
+component "VinculoConfidencialService" as VINC_REF <<confidencial>>
+APP ..> VINC_REF : persiste vínculo separado
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml

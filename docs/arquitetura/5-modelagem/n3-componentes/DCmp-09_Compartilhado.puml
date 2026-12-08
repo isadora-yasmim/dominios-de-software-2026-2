@@ -1,0 +1,35 @@
+@startuml DCmp-09_Compartilhado
+!include ../../templates/estilo.puml
+right footer DCmp-09
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.compartilhado" {
+  component "API compartilhado" as API
+  component "Aplicação e domínio\nSegurancaSessaoCsrf\nTratamentoErros\nCriptografiaCampos\nAgendadorComTrava" as APP
+  component "Repositórios\nSessão HTTP e trava de agendador (tabelas técnicas)" as REPO
+  API --> APP : DTOs / comandos
+  APP --> REPO : persistência
+  interface "Auditoria" as AUD
+  interface "Notificador" as NOT
+  interface "DadosDoTitular" as DDT
+  interface "ConsultaCiclo" as CIC
+  component "Contratos de integração" as CONTRACTS
+  CONTRACTS - AUD
+  CONTRACTS - NOT
+  CONTRACTS - DDT
+  CONTRACTS - CIC
+  component "SegurancaSessaoCsrf" as SEC
+  component "TratamentoErros" as ERR
+  component "CriptografiaCampos" as CRIP
+  component "AgendadorComTrava" as SCHED
+  SCHED --> REPO : trava no banco
+}
+database "PostgreSQL 17\nesquema trilha" as DB_trilha
+REPO --> DB_trilha : JDBC/TLS; papel app
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml
