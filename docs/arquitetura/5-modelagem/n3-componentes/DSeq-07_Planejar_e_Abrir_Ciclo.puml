@@ -1,0 +1,88 @@
+' DSeq-07 – Planejar e abrir ciclo de avaliação (UC-13) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-07_Planejar_e_Abrir_Ciclo
+!include ../../templates/estilo.puml
+right footer DSeq-07
+autonumber
+
+actor "Gestor" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "PlanejamentoDoCiclo\n(DCmp-16)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de avaliação\n(DCmp-04)" as API
+  participant "AvaliacaoService\n(DCmp-04)" as AV
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "CompetenciaService\n(DCmp-02)" as COMP
+  participant "DesenvolvimentoService\n(DCmp-05)" as DES
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "NotificacaoService\n«Notificador» (DCmp-08)" as NOT
+  participant "Repositórios de avaliação\n(DCmp-04)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+== Planejamento (etapas 1 a 5 do assistente, T-29 a T-33) ==
+ATOR -> UI : informa título, período e avaliados
+UI -> CLI : criarCiclo(dados)
+CLI -> API : POST /api/v1/ciclos
+API -> AV : criarCiclo(usuario, comando)
+AV -> ORG : verificarEquipe(gestor, avaliados)
+ORG --> AV : avaliados da equipe do Gestor
+AV -> REPO : salvar(CicloAvaliacao PLANEJADO, AvaliadoCiclo)
+API --> CLI : 201 Created
+loop cada etapa (objetivos e indicadores, competências e questionários,\nmodalidades e privacidade, participantes e datas)
+  opt etapa de competências e questionários
+    AV -> COMP : consultarCompetencias(cargos, avaliados) e listarQuestionarios()
+    COMP --> AV : competências do cargo, específicas e questionários
+  end
+  ATOR -> UI : preenche a etapa
+  UI -> CLI : salvarEtapa(cicloId, etapa, dados)
+  CLI -> API : PATCH /api/v1/ciclos/{id}
+  API -> AV : salvarEtapa(usuario, cicloId, dados)
+  AV -> REPO : salvar(ObjetivoCiclo, CicloCompetencia, ModalidadeCiclo e datas)
+  API --> CLI : 200 OK
+end
+
+== Revisão e abertura (etapa 6, T-34) ==
+UI -> CLI : revisarCiclo(cicloId)
+CLI -> API : GET /api/v1/ciclos/{id}/revisao
+API -> AV : revisarPlanejamento(usuario, cicloId)
+AV -> AV : confere indicadores, datas e mínimo de respondentes\nde cada modalidade confidencial ou anônima (RN-005)
+AV --> API : resumo e pendências
+API --> CLI : 200 OK
+CLI --> UI : resumo (RNF-015)
+ATOR -> UI : confirma a abertura
+UI -> CLI : abrirCiclo(cicloId)
+CLI -> API : POST /api/v1/ciclos/{id}/abertura
+API -> AV : abrirCiclo(usuario, cicloId)
+alt há pendência no planejamento
+  AV --> API : erro de validação
+  API --> CLI : 422 Problem Details
+else planejamento completo
+  group transação (esquema trilha)
+    AV -> REPO : marcar CicloAvaliacao ABERTO
+    AV -> REPO : criar ConviteAvaliacao PENDENTE para cada avaliador e modalidade
+    AV -> DES : criarIndicadoresEAgendarCheckIns(ciclo, objetivos, datas)
+    DES --> AV : indicadores e ConfiguracaoCheckIn criados
+    AV -> AUD : registrar(ALTERACAO, CicloAvaliacao, ator = Gestor)
+    loop cada avaliado
+      AV -> NOT : notificar(avaliado, CICLO_ABERTO)
+    end
+    loop cada avaliador
+      AV -> NOT : notificar(avaliador, AVALIACAO_PENDENTE)
+      AV -> NOT : agendar(avaliador, AVALIACAO_PENDENTE, antes do prazo)
+    end
+  end
+  AV --> API : ciclo aberto
+  API --> CLI : 200 OK
+  CLI --> UI : ciclo em andamento
+  UI --> ATOR : confirma a abertura (UC-15 passa a acompanhá-lo)
+end
+legend right
+  |= Marca |= Significado |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

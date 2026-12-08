@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.10 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.12 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -564,6 +564,26 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 
 ---
 
+## II.16 Diagramas de sequência entre componentes – parte 1 (#100)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-105 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | `DSeq-01` a `DSeq-12` (`.puml`) e `DSeq_Componentes_Parte_1.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; uso da REF-105 nas referências |
+| O que a IA fez | Leu a issue, o guia de padrões, os DCmp do back-end e do front-end, o ECBD, o EOBD, os casos de uso UC-06 a UC-16 e UC-31 e as decisões arquiteturais. Redigiu os doze diagramas de sequência, a tabela de mensagens entre componentes, a tabela de classes do ECBD e as decisões e inconsistências encontradas (mensagem 1). As imagens foram geradas pelo integrante com o comando do guia de padrões |
+
+**Mensagem 1**
+
+```text
+Faça a issue https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/100
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -580,3 +600,4 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
+| 1.12 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.16: diagramas de sequência entre componentes, parte 1 (issue #100) |

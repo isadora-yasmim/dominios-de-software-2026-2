@@ -1,0 +1,68 @@
+' DSeq-05 – Agendar sessão de feedback com notificação (UC-11) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-05_Agendar_Sessao
+!include ../../templates/estilo.puml
+right footer DSeq-05
+autonumber
+
+actor "Emissor" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "SessoesDeFeedback\n(DCmp-15)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de feedback\n(DCmp-03)" as API
+  participant "FeedbackService\n(DCmp-03)" as FS
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "NotificacaoService\n«Notificador» (DCmp-08)" as NOT
+  participant "Repositórios de feedback\n(DCmp-03)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+ATOR -> UI : pede para agendar a sessão a partir de um feedback
+UI -> CLI : sugerirHorarios(feedbackId, participantes)
+CLI -> API : GET /api/v1/sessoes/sugestoes?feedback={id}
+API -> FS : sugerirHorarios(usuario, feedbackId, participantes)
+FS -> REPO : buscar(Feedback)
+REPO --> FS : feedback
+alt feedback confidencial (UC11-D01)
+  FS --> API : sessão não pode ser vinculada
+  API --> CLI : 409 Problem Details
+  CLI --> UI : explica que a sessão revelaria o emissor
+else feedback identificado
+  FS -> ORG : consultarColaboradores(participantes)
+  ORG --> FS : participantes ativos
+  FS -> REPO : buscarDisponibilidade(participantes, próximos dias)
+  REPO --> FS : horários livres informados (UC11-D02)
+  FS --> API : horários em comum, ou nenhum
+  API --> CLI : 200 OK
+  CLI --> UI : sugestões
+end
+ATOR -> UI : escolhe o horário, escreve a pauta e confirma
+UI -> CLI : agendarSessao(dados)
+CLI -> API : POST /api/v1/sessoes
+API -> FS : agendarSessao(usuario, comando)
+FS -> FS : confere data futura e emissor do feedback
+group transação (esquema trilha)
+  FS -> REPO : salvar(SessaoFeedback AGENDADA, ParticipanteSessao)
+  FS -> AUD : registrar(CRIACAO, SessaoFeedback, ator = Emissor)
+  loop cada participante
+    FS -> NOT : notificar(participante, SESSAO_AGENDADA)
+    NOT -> NOT : grava Notificacao e mensagem na caixa de saída
+    FS -> NOT : agendar(participante, LEMBRETE_SESSAO, antes do início)
+    NOT -> NOT : grava Notificacao com agendada_para futura
+  end
+end
+FS --> API : sessão agendada
+API --> CLI : 201 Created
+CLI --> UI : sessão
+UI --> ATOR : confirma o agendamento
+note right of NOT : O envio do e-mail e a publicação do lembrete\nficam para as rotinas do DSeq-06 (ADR-06).
+legend right
+  |= Marca |= Significado |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

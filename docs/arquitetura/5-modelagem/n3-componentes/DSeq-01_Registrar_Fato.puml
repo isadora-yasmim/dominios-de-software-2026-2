@@ -1,0 +1,51 @@
+' DSeq-01 – Registrar fato observado (UC-06) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-01_Registrar_Fato
+!include ../../templates/estilo.puml
+right footer DSeq-01
+autonumber
+
+actor "Emissor" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "FatosERelatos\n(DCmp-15)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "SegurancaSessaoCsrf\n(DCmp-09)" as SEG
+  participant "API de feedback\n(DCmp-03)" as API
+  participant "FeedbackService\n(DCmp-03)" as FS
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "Repositórios de feedback\n(DCmp-03)" as REPO
+end box
+
+ATOR -> UI : informa observado, data e descrição
+UI -> CLI : registrarFato(dados)
+CLI -> SEG : POST /api/v1/fatos\n(cookie SESSION, X-XSRF-TOKEN)
+SEG -> SEG : valida sessão (1 h / 24 h) e CSRF
+SEG -> API : requisição autenticada
+API -> API : valida o DTO (campos obrigatórios)
+API -> FS : registrarFato(usuario, comando)
+FS -> ORG : consultarColaborador(observadoId)
+ORG --> FS : colaborador ativo
+alt data futura, observado é o próprio Emissor ou descrição vazia
+  FS --> API : erro de validação
+  API --> CLI : 422 Problem Details
+  CLI --> UI : mensagem ligada ao campo
+  UI --> ATOR : pede a correção (RNF-021)
+else dados válidos
+  FS -> REPO : salvar(Fato, autor = Emissor)
+  REPO --> FS : fato gravado
+  FS -> AUD : registrar(CRIACAO, Fato, ator = Emissor)
+  AUD --> FS : registro gravado
+  FS --> API : fato registrado
+  API --> CLI : 201 Created
+  CLI --> UI : fato
+  UI --> ATOR : "só você vê este fato até vinculá-lo";\noferece registrar outro fato ou um feedback
+end
+legend right
+  |= Marca |= Significado |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

@@ -1,0 +1,68 @@
+' DSeq-10 – Acompanhar, encerrar e consolidar o ciclo (UC-15, UC-16) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-10_Encerrar_e_Consolidar_Ciclo
+!include ../../templates/estilo.puml
+right footer DSeq-10
+autonumber
+
+actor "Gestor" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "AcompanhamentoDoCiclo\n(DCmp-16)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de avaliação\n(DCmp-04)" as API
+  participant "AvaliacaoService\n(DCmp-04)" as AV
+  participant "DesenvolvimentoService\n(DCmp-05)" as DES
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "Repositórios de avaliação\n(DCmp-04)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+== Acompanhamento ==
+ATOR -> UI : escolhe um ciclo em andamento
+UI -> CLI : consultarParticipacao(cicloId)
+CLI -> API : GET /api/v1/ciclos/{id}/participacao
+API -> AV : consultarParticipacao(usuario, cicloId)
+AV -> REPO : contar ConviteAvaliacao por avaliado, modalidade e status
+REPO --> AV : contagens e convites pendentes
+AV --> API : respondidos e pendentes; nas modalidades confidenciais\ne anônimas, quem respondeu só como contagem (UC15-D03)
+API --> CLI : 200 OK
+CLI --> UI : participação (RF-029)
+
+== Encerramento e consolidação (UC-16, incluído) ==
+ATOR -> UI : pede para encerrar e confirma (RNF-015)
+UI -> CLI : encerrarCiclo(cicloId)
+CLI -> API : POST /api/v1/ciclos/{id}/encerramento
+API -> AV : encerrarCiclo(usuario, cicloId)
+group transação (esquema trilha)
+  AV -> REPO : marcar CicloAvaliacao ENCERRADO
+  AV -> REPO : marcar convites PENDENTE como EXPIRADO
+  AV -> REPO : buscar RespostaAvaliacao e ItemResposta do ciclo,\npor avaliado e modalidade (inclui as ocultadas, UC16-D02)
+  REPO --> AV : respostas
+  AV -> DES : consultarMedicoes(ciclo)
+  DES --> AV : valores observados dos indicadores nos check-ins
+  AV -> AV : calcula competências e indicadores com os pesos (RF-010, RF-032)
+  AV -> AV : aplica o mínimo de respondentes e agrupa\nna categoria AGREGADO (RN-005, UC16-D01)
+  AV -> AV : compara a autoavaliação com os demais (RF-033)
+  AV -> REPO : salvar(ResultadoConsolidado com número de respostas,\npesos e data do cálculo)
+  AV -> AUD : registrar(ALTERACAO, CicloAvaliacao ENCERRADO, ator = Gestor)
+end
+alt consolidação falha (UC-15, extensão 8a)
+  AV -> AV : desfaz a transação; o ciclo continua ABERTO
+  AV --> API : erro
+  API --> CLI : 500 Problem Details
+  CLI --> UI : informa o problema, sem notificar ninguém
+else consolidação concluída
+  AV --> API : resumo da consolidação
+  API --> CLI : 200 OK
+  CLI --> UI : avaliados, modalidades e valores agrupados
+  UI --> ATOR : oferece liberar os resultados (DSeq-11)
+end
+legend right
+  |= Marca |= Significado |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

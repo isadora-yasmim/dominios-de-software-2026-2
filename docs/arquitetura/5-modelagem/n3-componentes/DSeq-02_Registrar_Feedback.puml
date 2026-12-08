@@ -1,0 +1,99 @@
+' DSeq-02 – Registrar e enviar feedback (UC-08) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-02_Registrar_Feedback
+!include ../../templates/estilo.puml
+right footer DSeq-02
+autonumber
+
+actor "Emissor" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "FormularioFeedback\n(DCmp-15)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de feedback\n(DCmp-03)" as API
+  participant "FeedbackService\n(DCmp-03)" as FS
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "AvaliacaoService\n«ConsultaCiclo» (DCmp-04)" as CIC
+  participant "VinculoConfidencialService\n(DCmp-07)" as VINC <<confidencial>>
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "NotificacaoService\n«Notificador» (DCmp-08)" as NOT
+  participant "Repositórios de feedback\n(DCmp-03)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+== Preparação e rascunho ==
+ATOR -> UI : informa receptor, tipo, modalidade e data
+UI -> CLI : criarRascunho(dados)
+CLI -> API : POST /api/v1/feedbacks
+API -> FS : criarRascunho(usuario, comando)
+FS -> ORG : consultarDirecao(emissor, receptor)
+ORG --> FS : direção pela hierarquia
+FS -> FS : define o modo de identificação (RN-004, UC08-D04)
+opt modalidade formal
+  FS -> CIC : listarCiclosElegiveis(emissor, receptor)
+  CIC --> FS : ciclos abertos, objetivos e indicadores
+end
+FS -> REPO : salvar(Feedback RASCUNHO, emissor_id)
+FS -> REPO : buscarFatosNaoVinculados(emissor, receptor)
+REPO --> FS : fatos disponíveis
+FS --> API : rascunho, modo, estrutura do tipo e fatos
+API --> CLI : 201 Created
+CLI --> UI : rascunho
+loop a cada campo alterado (RNF-012)
+  ATOR -> UI : escolhe fatos, competências e preenche a estrutura
+  UI -> CLI : salvarRascunho(id, campos)
+  CLI -> API : PATCH /api/v1/feedbacks/{id}
+  API -> FS : salvarRascunho(usuario, id, campos)
+  FS -> REPO : atualizar(rascunho)
+  API --> CLI : 200 OK
+  CLI --> UI : "salvo"
+end
+
+== Envio ==
+ATOR -> UI : pede para enviar
+UI -> CLI : verificarTermos(textos)
+CLI -> API : POST /api/v1/feedbacks/{id}/verificacao
+API -> FS : verificarEnvio(usuario, id)
+FS -> FS : confere RN-002 (pelo menos um fato) e a lista de termos (RNF-024)
+FS --> API : pendências, alertas e público que verá o conteúdo e a identidade
+API --> CLI : 200 OK
+CLI --> UI : resumo
+UI --> ATOR : pede a confirmação (RF-019, RNF-015)
+ATOR -> UI : confirma o envio
+UI -> CLI : enviarFeedback(id)
+CLI -> API : POST /api/v1/feedbacks/{id}/envio
+API -> FS : enviarFeedback(usuario, id)
+alt modo identificado
+  group transação (esquema trilha)
+    FS -> REPO : marcar ENVIADO, criar VersaoFeedback 1,\nFeedbackFato e FeedbackCompetencia
+    FS -> AUD : registrar(CRIACAO, Feedback, ator = Emissor)
+    FS -> NOT : notificar(receptor, FEEDBACK_RECEBIDO)
+    NOT -> NOT : grava Notificacao e mensagem na caixa de saída (ADR-06)
+  end
+else modo confidencial (entre pares ou ascendente)
+  FS -> VINC : gravarVinculo(FEEDBACK, feedbackId, emissorId)
+  VINC -> VINC : cifra com K_vinculo e grava no esquema confidencial\n(papel app_confidencial)
+  VINC --> FS : vínculo gravado
+  group transação (esquema trilha)
+    FS -> REPO : marcar ENVIADO com emissor_id nulo, criar VersaoFeedback 1,\nFeedbackFato e FeedbackCompetencia
+    FS -> AUD : registrar(CRIACAO, Feedback, sem ator)
+    FS -> NOT : notificar(receptor, FEEDBACK_RECEBIDO)
+    NOT -> NOT : grava Notificacao e mensagem na caixa de saída,\nsem conteúdo nem emissor
+  end
+end
+FS --> API : feedback enviado
+API --> CLI : 200 OK
+CLI --> UI : feedback
+UI --> ATOR : confirma o registro (T-13)
+opt feedback construtivo
+  UI --> ATOR : oferece criar o plano de ação\n(Navegacao para a área desenvolvimento, UC-19)
+end
+legend right
+  |= Marca |= Significado |
+  | «confidencial» | Componente que trata o vínculo confidencial (ADR-10) |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml
