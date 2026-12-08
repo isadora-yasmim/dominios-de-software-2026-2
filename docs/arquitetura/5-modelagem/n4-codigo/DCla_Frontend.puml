@@ -1,0 +1,616 @@
+' DCla-21 a DCla-29 – Diagramas de classes dos componentes do frontend · Issue #103 · Autora: Isadora Yasmim da Silva · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Componentes: DCmp-11 a DCmp-19 (#98)
+' Descrição em DCla_Frontend.md. Um diagrama por bloco @startuml. Notação: TypeScript modelado em UML
+' (componente React = classe «componente»; hook = classe «hook»; tipo gerado do OpenAPI = classe «tipo»).
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCla-21_Nucleo
+!include ../../templates/estilo.puml
+right footer DCla-21
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.nucleo" {
+  class ClienteApi <<serviço>> {
+    - baseUrl : string = "/api/v1"
+    - tokenCsrf : string
+    + get<T>(caminho : string, params? : Record<string, string>) : Promise<T>
+    + post<T>(caminho : string, corpo : unknown) : Promise<T>
+    + put<T>(caminho : string, corpo : unknown) : Promise<T>
+    + patch<T>(caminho : string, corpo : unknown) : Promise<T>
+    + delete(caminho : string) : Promise<void>
+    + aoExpirarSessao(ouvinte : () => void) : void
+    - tratarErro(resposta : Response) : ErroApi
+  }
+  class ErroApi <<tipo>> {
+    + status : number
+    + titulo : string
+    + detalhe : string
+    + errosDeCampo : Record<string, string>
+  }
+  class SessaoUsuario <<store>> {
+    - usuario : UsuarioSessao | null
+    - rotaDeVolta : string | null
+    + carregar() : Promise<void>
+    + temPerfil(p : Perfil) : boolean
+    + limpar(rotaAtual : string) : void
+  }
+  class UsuarioSessao <<tipo>> {
+    + id : string
+    + nome : string
+    + perfis : Perfil[]
+    + segundoFatorConcluido : boolean
+  }
+  class Roteador <<serviço>> {
+    - rotas : DefinicaoRota[]
+    + registrarRotas(area : string, rotas : DefinicaoRota[]) : void
+    + navegar(caminho : string, estado? : unknown) : void
+    - podeAcessar(r : DefinicaoRota, s : SessaoUsuario) : boolean
+  }
+  class DefinicaoRota <<tipo>> {
+    + caminho : string
+    + perfis : Perfil[]
+    + carregar : () => Promise<Componente>
+  }
+  class LeiauteAplicacao <<componente>> {
+    + filhos : ReactNode
+    - menuPorPerfil(perfis : Perfil[]) : ItemMenu[]
+  }
+  class CentralNotificacoes <<componente>> {
+    - notificacoes : NotificacaoResponse[]
+    - naoLidas : number
+    + marcarComoLida(id : string) : Promise<void>
+  }
+}
+
+SessaoUsuario "1" --> "0..1" UsuarioSessao : usuario
+SessaoUsuario ..> ClienteApi : GET /sessao; assina 401
+ClienteApi ..> ErroApi : cria (Problem Details)
+Roteador "1" *-- "0..*" DefinicaoRota
+Roteador ..> SessaoUsuario : guarda por perfil
+LeiauteAplicacao ..> SessaoUsuario : menu por perfil
+LeiauteAplicacao ..> CentralNotificacoes : contador
+CentralNotificacoes ..> ClienteApi : API de notificação
+
+note bottom of SessaoUsuario
+  Só em memória: nada em localStorage
+  ou sessionStorage (ADR-02, ADR-08).
+end note
+note bottom of ClienteApi
+  Envia X-XSRF-TOKEN em POST, PUT, PATCH e
+  DELETE; ao receber 401 avisa a SessaoUsuario.
+end note
+@enduml
+
+@startuml DCla-22_Componentes
+!include ../../templates/estilo.puml
+right footer DCla-22
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.componentes" {
+  class ElementosBasicos <<componente>> {
+    + variante : "primario" | "secundario"
+    + rotulo : string
+    + desabilitado : boolean
+    + aoClicar : () => void
+  }
+  class CampoFormulario <<componente>> {
+    + id : string
+    + rotulo : string
+    + tipo : "texto" | "selecao" | "data" | "pessoa"
+    + valor : unknown
+    + erro? : string
+    + obrigatorio : boolean
+    + aoAlterar : (valor : unknown) => void
+  }
+  class MensagensEStatus <<componente>> {
+    + tipo : TipoMensagem
+    + texto : string
+    + bloqueante : boolean
+  }
+  class DialogoConfirmacao <<componente>> {
+    + aberto : boolean
+    + titulo : string
+    + descricao : string
+    + aoConfirmar : () => void
+    + aoCancelar : () => void
+  }
+  class AssistenteEtapas <<componente>> {
+    + etapas : string[]
+    + etapaAtual : number
+    + aoAvancar : () => void
+    + aoVoltar : () => void
+  }
+  class GraficoComTabela <<componente>> {
+    + series : SerieTendencia[]
+    + resumoTextual : string
+    + mostrarTabela : boolean
+  }
+  class EstadoVazio <<componente>> {
+    + mensagem : string
+    + acaoSugerida? : ItemMenu
+  }
+  class IndicadorSalvamento <<componente>> {
+    + situacao : "salvando" | "salvo" | "erro"
+    + salvoEm? : Date
+  }
+  enum TipoMensagem {
+    SUCESSO
+    ATENCAO
+    ERRO
+    INFORMACAO
+  }
+}
+
+MensagensEStatus ..> TipoMensagem
+CampoFormulario ..> MensagensEStatus : erro do campo
+
+note bottom of GraficoComTabela
+  Todo gráfico tem resumo textual e
+  tabela equivalente (RNF-020).
+end note
+note bottom of MensagensEStatus
+  Cor, ícone e texto juntos (RNF-019);
+  alerta de termo ofensivo não bloqueante (RNF-024).
+end note
+@enduml
+
+@startuml DCla-23_Acesso
+!include ../../templates/estilo.puml
+right footer DCla-23
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.acesso" {
+  class RotasAcesso <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class TelaLogin <<componente>> {
+    - credenciais : CredenciaisLogin
+    - erro : string | null
+    + enviar() : Promise<void>
+  }
+  class VerificacaoDuasEtapas <<componente>> {
+    - codigo : string
+    - usarCodigoRecuperacao : boolean
+    + verificar() : Promise<void>
+  }
+  class DeclaracaoAcessibilidade <<componente>> {
+    - texto : string
+  }
+  class useAutenticacao <<hook>> {
+    + entrar(c : CredenciaisLogin) : Promise<ResultadoLogin>
+    + verificarSegundoFator(codigo : string) : Promise<void>
+    + urlCanalDenuncia() : Promise<string>
+  }
+  class CredenciaisLogin <<tipo>> {
+    + email : string
+    + senha : string
+  }
+  class ResultadoLogin <<tipo>> {
+    + exigeSegundoFator : boolean
+  }
+}
+
+package "nucleo (DCla-21)" as NUC {
+  class ClienteApi <<serviço>>
+  class SessaoUsuario <<store>>
+  class Roteador <<serviço>>
+}
+
+RotasAcesso ..> Roteador : registra rotas públicas
+RotasAcesso ..> TelaLogin : carrega sob demanda
+RotasAcesso ..> VerificacaoDuasEtapas : carrega sob demanda
+RotasAcesso ..> DeclaracaoAcessibilidade : carrega sob demanda
+TelaLogin ..> useAutenticacao
+VerificacaoDuasEtapas ..> useAutenticacao
+useAutenticacao ..> CredenciaisLogin
+useAutenticacao ..> ResultadoLogin
+useAutenticacao ..> ClienteApi : API de organização
+useAutenticacao ..> SessaoUsuario : carregar() após login
+
+note bottom of TelaLogin
+  Erro sem revelar qual dado está errado;
+  atalho para o canal de denúncias (RF-064, RN-009).
+end note
+@enduml
+
+@startuml DCla-24_Administracao
+!include ../../templates/estilo.puml
+right footer DCla-24
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.administracao" {
+  class RotasAdministracao <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class UsuariosEEstrutura <<componente>> {
+    - colaboradores : ColaboradorResponse[]
+    - relatorio : RelatorioImportacao | null
+    + salvarColaborador(f : ColaboradorForm) : Promise<void>
+    + importarPlanilha(arquivo : File) : Promise<void>
+  }
+  class CompetenciasDosCargos <<componente>> {
+    - cargoId : string
+    + salvarCompetencias(itens : CargoCompetenciaForm[]) : Promise<void>
+  }
+  class CompetenciasDaEquipe <<componente>> {
+    + atribuir(f : AtribuicaoForm) : Promise<void>
+  }
+  class Questionarios <<componente>> {
+    - questionario : QuestionarioForm
+    + adicionarPergunta() : void
+    + salvar() : Promise<void>
+    + copiar(id : string) : Promise<void>
+  }
+  class useOrganizacaoApi <<hook>> {
+    + listarColaboradores(filtro : FiltroColaborador) : Promise<ColaboradorResponse[]>
+    + salvarColaborador(f : ColaboradorForm) : Promise<ColaboradorResponse>
+    + importar(arquivo : File) : Promise<RelatorioImportacao>
+  }
+  class useCompetenciasApi <<hook>> {
+    + definirDoCargo(cargoId : string, itens : CargoCompetenciaForm[]) : Promise<void>
+    + atribuir(f : AtribuicaoForm) : Promise<void>
+    + salvarQuestionario(q : QuestionarioForm) : Promise<void>
+  }
+  class RelatorioImportacao <<tipo>> {
+    + linhasImportadas : number
+    + linhasComErro : number
+    + erros : LinhaRejeitada[]
+  }
+}
+
+class "ClienteApi\n(DCla-21)" as ClienteApi <<serviço>>
+
+RotasAdministracao ..> UsuariosEEstrutura
+RotasAdministracao ..> CompetenciasDosCargos
+RotasAdministracao ..> CompetenciasDaEquipe
+RotasAdministracao ..> Questionarios
+UsuariosEEstrutura ..> useOrganizacaoApi
+UsuariosEEstrutura ..> RelatorioImportacao
+CompetenciasDosCargos ..> useCompetenciasApi
+CompetenciasDaEquipe ..> useCompetenciasApi
+Questionarios ..> useCompetenciasApi
+useOrganizacaoApi ..> ClienteApi : API de organização
+useCompetenciasApi ..> ClienteApi : API de competências
+@enduml
+
+@startuml DCla-25_Feedback
+!include ../../templates/estilo.puml
+right footer DCla-25
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.feedback" {
+  class RotasFeedback <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class FatosERelatos <<componente>> {
+    + registrarFato(f : FatoForm) : Promise<void>
+    + confirmarRelato(fatoId : string) : Promise<void>
+  }
+  class FormularioFeedback <<componente>> {
+    - formulario : FeedbackForm
+    - alertas : string[]
+    + aoAlterarCampo(campo : keyof FeedbackForm, valor : unknown) : void
+    + enviar() : Promise<void>
+    + criarPlanoDeAcao() : void
+  }
+  class PedidoDeFeedback <<componente>> {
+    + solicitar(tema : string, prazo : string, destinatarios : string[]) : Promise<void>
+  }
+  class FeedbacksRecebidosEEnviados <<componente>> {
+    + abrirDetalhe(id : string) : void
+    + registrarReplica(id : string, texto : string) : Promise<void>
+  }
+  class SessoesDeFeedback <<componente>> {
+    + agendar(f : SessaoForm) : Promise<void>
+    + avaliar(id : string, f : AvaliacaoSessaoForm) : Promise<void>
+  }
+  class useRascunhoFeedback <<hook>> {
+    - id : string | null
+    + salvarCampo(f : FeedbackForm) : Promise<SituacaoSalvamento>
+    + enviar(f : FeedbackForm) : Promise<FeedbackResponse>
+  }
+  class FeedbackForm <<tipo>> {
+    + receptorColaboradorId? : string
+    + receptorEquipeId? : string
+    + tipo : TipoFeedback
+    + modalidade : ModalidadeFeedback
+    + fatoIds : string[]
+    + competenciaIds : string[]
+    + conteudo : ConteudoFeedback
+  }
+}
+
+class "ClienteApi\n(DCla-21)" as ClienteApi <<serviço>>
+class "Roteador · Navegacao\n(DCla-21)" as Roteador <<serviço>>
+
+RotasFeedback ..> FatosERelatos
+RotasFeedback ..> FormularioFeedback
+RotasFeedback ..> PedidoDeFeedback
+RotasFeedback ..> FeedbacksRecebidosEEnviados
+RotasFeedback ..> SessoesDeFeedback
+FormularioFeedback "1" *-- "1" FeedbackForm
+FormularioFeedback ..> useRascunhoFeedback
+useRascunhoFeedback ..> ClienteApi : API de feedback
+FormularioFeedback ..> Roteador : T-20 com o feedback de origem
+
+note bottom of useRascunhoFeedback
+  Rascunho enviado à API a cada campo (RNF-012);
+  nada guardado no navegador (ADR-02).
+end note
+note bottom of FormularioFeedback
+  Antes do envio mostra quem verá o conteúdo e a
+  identidade (RF-019, ADR-10 item 8).
+end note
+@enduml
+
+@startuml DCla-26_Avaliacao
+!include ../../templates/estilo.puml
+right footer DCla-26
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.avaliacao" {
+  class RotasAvaliacao <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class PlanejamentoDoCiclo <<componente>> {
+    - ciclo : CicloForm
+    - etapa : number
+    + avancar() : void
+    + abrirCiclo() : Promise<void>
+  }
+  class AcompanhamentoDoCiclo <<componente>> {
+    + lembrarPendentes(cicloId : string) : Promise<void>
+    + encerrar(cicloId : string) : Promise<void>
+  }
+  class RespostaDeAvaliacao <<componente>> <<confidencial>> {
+    - resposta : RespostaForm
+    + aoAlterarItem(perguntaId : string, valor : unknown) : void
+    + enviar() : Promise<void>
+  }
+  class Moderacao <<componente>> {
+    + ocultar(respostaId : string, motivo : string) : Promise<void>
+  }
+  class ResultadoDoCiclo <<componente>> {
+    - resultado : ResultadoResponse
+  }
+  class useRascunhoResposta <<hook>> <<confidencial>> {
+    + salvarRascunho(conviteId : string, r : RespostaForm) : Promise<SituacaoSalvamento>
+    + enviar(conviteId : string, r : RespostaForm) : Promise<void>
+  }
+  class RespostaForm <<tipo>> {
+    + itens : ItemRespostaForm[]
+  }
+}
+
+class "ClienteApi\n(DCla-21)" as ClienteApi <<serviço>>
+
+RotasAvaliacao ..> PlanejamentoDoCiclo
+RotasAvaliacao ..> AcompanhamentoDoCiclo
+RotasAvaliacao ..> RespostaDeAvaliacao
+RotasAvaliacao ..> Moderacao
+RotasAvaliacao ..> ResultadoDoCiclo
+RespostaDeAvaliacao "1" *-- "1" RespostaForm
+RespostaDeAvaliacao ..> useRascunhoResposta
+useRascunhoResposta ..> ClienteApi : API de avaliação
+PlanejamentoDoCiclo ..> ClienteApi : API de avaliação
+
+note bottom of AcompanhamentoDoCiclo
+  Mostra participação sem dizer quem respondeu
+  nas modalidades confidenciais e anônimas.
+end note
+note bottom of ResultadoDoCiclo
+  Só resultado consolidado, com mínimo
+  de respondentes (RN-005, ADR-10 item 7).
+end note
+
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCla-27_Desenvolvimento
+!include ../../templates/estilo.puml
+right footer DCla-27
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.desenvolvimento" {
+  class RotasDesenvolvimento <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class PlanosDeAcao <<componente>> {
+    - plano : PlanoAcaoForm
+    + criar() : Promise<void>
+    + atualizarAcao(acaoId : string, status : StatusAcao) : Promise<void>
+    + alterarDataFinal(data : string) : Promise<void>
+  }
+  class Metas <<componente>> {
+    + definir(m : MetaForm) : Promise<void>
+    + confirmar(metaId : string) : Promise<void>
+  }
+  class CheckIns <<componente>> {
+    - checkIn : CheckInForm
+    + concluir() : Promise<void>
+  }
+  class useDesenvolvimentoApi <<hook>> {
+    + criarPlano(p : PlanoAcaoForm) : Promise<void>
+    + definirMeta(m : MetaForm) : Promise<void>
+    + registrarCheckIn(c : CheckInForm) : Promise<void>
+  }
+  class PlanoAcaoForm <<tipo>> {
+    + feedbackId : string
+    + dataFinal : string
+    + acoes : AcaoForm[]
+    + pontosMonitoramento : string[]
+  }
+  class MetaForm <<tipo>> {
+    + escopo : EscopoMeta
+    + descricao : string
+    + competenciaId? : string
+    + prazo : string
+    + indicadores : IndicadorForm[]
+  }
+  class CheckInForm <<tipo>> {
+    + colaboradorId : string
+    + anotacoes : string
+    + medicoes : MedicaoForm[]
+  }
+}
+
+class "ClienteApi\n(DCla-21)" as ClienteApi <<serviço>>
+
+RotasDesenvolvimento ..> PlanosDeAcao : recebe feedbackId da T-13
+RotasDesenvolvimento ..> Metas
+RotasDesenvolvimento ..> CheckIns
+PlanosDeAcao *-- PlanoAcaoForm
+Metas ..> MetaForm
+CheckIns *-- CheckInForm
+PlanosDeAcao ..> useDesenvolvimentoApi
+Metas ..> useDesenvolvimentoApi
+CheckIns ..> useDesenvolvimentoApi
+useDesenvolvimentoApi ..> ClienteApi : API de desenvolvimento
+
+note bottom of PlanosDeAcao
+  Participantes do plano decididos pela API
+  (RN-006); a tela só mostra quem participa.
+end note
+@enduml
+
+@startuml DCla-28_Paineis
+!include ../../templates/estilo.puml
+right footer DCla-28
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.paineis" {
+  class RotasPaineis <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class PainelDoColaborador <<componente>> {
+    - periodo : Periodo
+    - painel : PainelColaboradorResponse
+  }
+  class PaineisDaEquipeEOrganizacao <<componente>> {
+    - escopo : "equipe" | "organizacao"
+    - painel : PainelConsolidadoResponse
+  }
+  class HistoricoDoColaborador <<componente>> {
+    - colaboradorId : string
+    + exportar(formato : FormatoExportacao) : Promise<void>
+  }
+  class useAnaliseApi <<hook>> {
+    + meuPainel(p : Periodo) : Promise<PainelColaboradorResponse>
+    + painelConsolidado(escopo : string, p : Periodo) : Promise<PainelConsolidadoResponse>
+    + historico(colaboradorId : string) : Promise<HistoricoResponse>
+    + exportar(colaboradorId : string, f : FormatoExportacao) : Promise<Blob>
+  }
+  class SerieTendencia <<tipo>> {
+    + rotulo : string
+    + pontos : PontoSerie[]
+    + resumoTextual : string
+  }
+}
+
+class "ClienteApi\n(DCla-21)" as ClienteApi <<serviço>>
+class "GraficoComTabela\n(DCla-22)" as GraficoComTabela <<componente>>
+
+RotasPaineis ..> PainelDoColaborador
+RotasPaineis ..> PaineisDaEquipeEOrganizacao
+RotasPaineis ..> HistoricoDoColaborador
+PainelDoColaborador ..> useAnaliseApi
+PaineisDaEquipeEOrganizacao ..> useAnaliseApi
+HistoricoDoColaborador ..> useAnaliseApi
+useAnaliseApi ..> ClienteApi : API de análise
+PainelDoColaborador ..> GraficoComTabela
+PaineisDaEquipeEOrganizacao ..> GraficoComTabela
+GraficoComTabela ..> SerieTendencia
+
+note bottom of PaineisDaEquipeEOrganizacao
+  Valores abaixo do mínimo de respondentes já
+  chegam agregados ou omitidos pela API (RN-005).
+end note
+@enduml
+
+@startuml DCla-29_Privacidade
+!include ../../templates/estilo.puml
+right footer DCla-29
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha-web.areas.privacidade" {
+  class RotasPrivacidade <<módulo>> {
+    + {static} rotas : DefinicaoRota[]
+  }
+  class AvisoPrimeiroAcesso <<componente>> {
+    - versaoAviso : string
+    + registrarCiencia() : Promise<void>
+  }
+  class MeusDados <<componente>> {
+    + solicitar(s : SolicitacaoTitularForm) : Promise<void>
+    + revogarConsentimento(id : string) : Promise<void>
+  }
+  class SolicitacoesDeTitulares <<componente>> {
+    + tratar(id : string, decisao : DecisaoSolicitacao) : Promise<void>
+  }
+  class IncidentesDeSeguranca <<componente>> {
+    + registrar(f : IncidenteForm) : Promise<void>
+  }
+  class RetencaoEFinalidades <<componente>> {
+    + salvarCategoria(f : CategoriaDadoForm) : Promise<void>
+  }
+  class usePrivacidadeApi <<hook>> {
+    + registrarCiencia(versao : string) : Promise<void>
+    + solicitarDireito(s : SolicitacaoTitularForm) : Promise<void>
+    + tratarSolicitacao(id : string, d : DecisaoSolicitacao) : Promise<void>
+    + registrarIncidente(f : IncidenteForm) : Promise<void>
+    + salvarCategoria(f : CategoriaDadoForm) : Promise<void>
+  }
+  class SolicitacaoTitularForm <<tipo>> {
+    + tipo : TipoSolicitacaoTitular
+    + detalhes : string
+  }
+}
+
+class "ClienteApi\n(DCla-21)" as ClienteApi <<serviço>>
+
+RotasPrivacidade ..> AvisoPrimeiroAcesso
+RotasPrivacidade ..> MeusDados
+RotasPrivacidade ..> SolicitacoesDeTitulares
+RotasPrivacidade ..> IncidentesDeSeguranca
+RotasPrivacidade ..> RetencaoEFinalidades
+MeusDados ..> SolicitacaoTitularForm
+AvisoPrimeiroAcesso ..> usePrivacidadeApi
+MeusDados ..> usePrivacidadeApi
+SolicitacoesDeTitulares ..> usePrivacidadeApi
+IncidentesDeSeguranca ..> usePrivacidadeApi
+RetencaoEFinalidades ..> usePrivacidadeApi
+usePrivacidadeApi ..> ClienteApi : API de privacidade
+@enduml

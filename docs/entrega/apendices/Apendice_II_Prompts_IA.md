@@ -564,17 +564,43 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 
 ---
 
-## II.16 Diagramas de sequência entre componentes – parte 1 (#100)
-<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+## II.16 Diagramas de classes dos componentes (#103)
+<!-- sessao: 631eae52-24ca-4bd2-806d-d6047998c3e3 -->
 
 | Campo | Valor |
 |---|---|
 | Referência | REF-105 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Isadora Yasmim da Silva |
+| Artefato | DCla-01 a DCla-29 (`docs/arquitetura/5-modelagem/n4-codigo/DCla_Backend.puml`, `DCla_Frontend.puml`, imagens em `img/`, `DCla_Backend.md` e `DCla_Frontend.md`); Tabela 1 do guia de padrões (`docs/arquitetura/Padroes.md`) |
+| O que a IA fez | Atualizou a `main` local, criou a branch da issue e leu a issue #103, os DCmp (#97, #98), o DCD e o DDC (#99), o EOBD (#102), o DPac (#90) e as decisões arquiteturais (#80). Redigiu os 29 diagramas de classes em PlantUML (20 do backend, divididos em API e aplicação e domínio para manter 7 ± 2 elementos, e 9 do frontend), com atributos, operações, visibilidade, multiplicidades e restrições de integridade em nota (entre elas a RN-004/RN-006 no plano de ação), as descrições com a correspondência entre as 62 tabelas do EOBD e as classes, e as operações candidatas aos DSeq (#104) e contratos (#105). Gerou as imagens com o PlantUML 1.2026.10 e atualizou a faixa dos DCla no guia de padrões (mensagem 1). Depois, fez o commit e abriu o PR da issue (mensagem 2) |
+
+**Mensagem 1**
+
+```text
+implemente a issue 103
+```
+
+**Mensagem 2** (resposta à pergunta "Quer que eu faça o commit e abra o PR com `Closes #103`?")
+
+```text
+sim, pode fazer o commit e abrir o PR
+```
+
+---
+
+## II.17 Diagramas de sequência entre componentes – parte 1 (#100)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-106 |
 | Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
 | Data de acesso | 08 dez. 2026 |
 | Integrante | Davi Augusto Ferreira de Carvalho |
-| Artefato | `DSeq-01` a `DSeq-12` (`.puml`) e `DSeq_Componentes_Parte_1.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; uso da REF-105 nas referências |
-| O que a IA fez | Leu a issue, o guia de padrões, os DCmp do back-end e do front-end, o ECBD, o EOBD, os casos de uso UC-06 a UC-16 e UC-31 e as decisões arquiteturais. Redigiu os doze diagramas de sequência, a tabela de mensagens entre componentes, a tabela de classes do ECBD e as decisões e inconsistências encontradas (mensagem 1). As imagens foram geradas pelo integrante com o comando do guia de padrões. Depois, verificou o PR #141: refez o commit sobre a `main` reescrita e trocou a revisora para Verônica Ribeiro Oliveira Palmeira, como ela pediu na revisão, inclusive na tabela de autoria (mensagem 2) |
+| Artefato | `DSeq-01` a `DSeq-12` (`.puml`) e `DSeq_Componentes_Parte_1.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; uso da REF-106 nas referências |
+| O que a IA fez | Leu a issue, o guia de padrões, os DCmp do back-end e do front-end, o ECBD, o EOBD, os casos de uso UC-06 a UC-16 e UC-31 e as decisões arquiteturais. Redigiu os doze diagramas de sequência, a tabela de mensagens entre componentes, a tabela de classes do ECBD e as decisões e inconsistências encontradas (mensagem 1). As imagens foram geradas pelo integrante com o comando do guia de padrões. Depois, verificou o PR #141: refez o commit sobre a `main` reescrita e trocou a revisora para Verônica Ribeiro Oliveira Palmeira, como ela pediu na revisão, inclusive na tabela de autoria (mensagem 2). Por fim, renumerou o registro para REF-106 e II.17, como combinado com o PR #140, e verificou se era preciso refazer o histórico local por causa da reescrita da `main` (mensagens 3 e 4) |
 
 **Mensagem 1**
 
@@ -586,6 +612,51 @@ Faça a issue https://github.com/isadora-yasmim/dominios-de-software-2026-2/issu
 
 ```text
 Verifique o estado da https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/141
+```
+
+**Mensagem 3**
+
+```text
+Ela colocou outro comentario, verifique se foi corrigido Mais uma correção, além do nome da revisora: esta PR e a [#140](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140) (DCla, [#103](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/103)) usavam a mesma numeração. Combinamos lá que a [#140](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140) fica com a REF-105, a seção II.16 e as versões 1.10 do `Referencias.md` e 1.12 do `Apendice_II_Prompts_IA.md`. A Isa já deixou a REF-106 e a II.17 reservadas para esta PR.
+Então, aqui, por favor:
+
+* `Referencias.md`: REF-105 → REF-106, e a linha do histórico passa para a versão 1.11;
+* `Apendice_II_Prompts_IA.md`: seção II.16 → II.17, e a linha do histórico passa para a versão 1.13;
+* trocar as menções a REF-105 e II.16 no `DSeq_Componentes_Parte_1.md` (seção 18) e na descrição da PR.
+
+Depois do merge da [#140](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140) vai dar conflito nesses dois arquivos. Na resolução, é só manter as duas entradas, cada uma com o seu número.
+```
+
+**Mensagem 4**
+
+```text
+outra coisa, minha colega recomendou dar git reset --hard para corrigir um erro que ela tinha cometido (fez o claude aparecer como colaborador), veja se precisa fazer isso aqui tambem
+```
+
+---
+
+## II.18 Revisão e correção do PR dos diagramas de classes (#103, PR #140)
+<!-- sessao: dc496c7d-91d9-432d-b35b-91fbf364b8a6 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-107 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Isadora Yasmim da Silva |
+| Artefato | DCla-05, DCla-06, DCla-10 e DCla-13 (`docs/arquitetura/5-modelagem/n4-codigo/DCla_Backend.puml`, `DCla_Backend.md` e imagens em `img/`) |
+| O que a IA fez | Revisou o PR #140: conferiu as 62 tabelas do EOBD com a Tabela 12, os nomes dos DTOs entre frontend e backend e as imagens geradas de novo com o PlantUML 1.2026.10, e apontou os problemas encontrados (mensagem 1). Depois, estendeu ao modo anônimo a restrição de emissor oculto do `Feedback` (DCla-06) e do plano de ação (DCla-13, `FeedbackResumo.emissorOculto`), ajustou a nota e o texto do DCla-05, gerou de novo as imagens dos DCla-05, DCla-06, DCla-10 (que estava desatualizada) e DCla-13, mesclou a `main` reescrita na branch mantendo o conteúdo do PR e manteve a numeração combinada com a revisora (REF-105 e II.16 neste PR; REF-106 e II.17 no PR #141) (mensagem 2) |
+
+**Mensagem 1**
+
+```text
+revise a pr 140
+```
+
+**Mensagem 2**
+
+```text
+corrija os pontos maiores e o que a veronica pediu, além disso resolva os conflitos que está dando com a main
 ```
 
 ---
@@ -606,5 +677,5 @@ Verifique o estado da https://github.com/isadora-yasmim/dominios-de-software-202
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
-| 1.12 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.16: diagramas de sequência entre componentes, parte 1 (issue #100) |
-| 1.13 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.16: mensagem 2, ajustes da revisão do PR #141 |
+| 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.16 e II.18: diagramas de classes dos componentes e revisão do PR #140 (issue #103) |
+| 1.13 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.17: diagramas de sequência entre componentes, parte 1, e ajustes da revisão do PR #141 (issue #100) |

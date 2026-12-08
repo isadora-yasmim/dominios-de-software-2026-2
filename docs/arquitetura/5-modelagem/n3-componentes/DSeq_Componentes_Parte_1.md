@@ -493,7 +493,7 @@ O item e do checklist pede que toda classe do ECBD apareça em algum DSeq, e a p
 
 **Uso de inteligência artificial**
 
-- ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos DSeq-01 a DSeq-12 e desta descrição a partir da issue #100, dos DCmp, do ECBD, do EOBD, dos casos de uso e das decisões arquiteturais. Questão: Apêndice II, Seção II.16 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos DSeq-01 a DSeq-12 e desta descrição a partir da issue #100, dos DCmp, do ECBD, do EOBD, dos casos de uso e das decisões arquiteturais. Questão: Apêndice II, Seção II.17 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
 
