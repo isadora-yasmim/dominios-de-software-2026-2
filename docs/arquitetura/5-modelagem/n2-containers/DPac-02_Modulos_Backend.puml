@@ -40,24 +40,29 @@ trilha.feedback ..> trilha.competencias
 trilha.feedback ..> trilha.privacidade
 
 trilha.organizacao ..> trilha.compartilhado
+trilha.notificacao ..> trilha.compartilhado
 
 ' ---------- posição (sem significado UML) ----------
 trilha.competencias -[hidden]down-> trilha.organizacao
 trilha.privacidade -[hidden]down-> trilha.organizacao
 trilha.notificacao -[hidden]down-> trilha.organizacao
+trilha.competencias -[hidden]right-> trilha.privacidade
+trilha.privacidade -[hidden]right-> trilha.notificacao
 
 note as N1
   Todas as setas são «use»: a origem chama os
   serviços da camada aplicacao do destino (ADR-01).
   Todos os módulos usam organizacao e compartilhado;
-  essas setas foram omitidas, exceto a de organizacao.
+  essas setas foram omitidas, exceto as de organizacao
+  e notificacao para compartilhado.
 end note
 
 note as N2
   compartilhado declara as interfaces Auditoria,
-  Notificador e DadosDoTitular, implementadas por
-  privacidade, notificacao e pelos módulos com
-  dados pessoais, sem criar ciclos.
+  Notificador, DadosDoTitular e ConsultaCiclo,
+  implementadas por privacidade, notificacao,
+  pelos módulos com dados pessoais e por
+  avaliacao, sem criar ciclos.
 end note
 
 N2 .. trilha.compartilhado
@@ -65,7 +70,7 @@ N2 .. trilha.compartilhado
 ' ---------- legenda ----------
 legend right
   |= Símbolo |= Significado |
-  |<#FFFFFF> | Módulo do sistema |
+  |<#FFFFFF> | Pacote do back-end (módulo de negócio ou compartilhado) |
   |<#FBE5D6> | Módulo que trata dado confidencial ou anônimo (ADR-10) |
   | DCmp-nn | Pacote com componentes (gera um DCmp) |
   | DCD/DDC-nn | Pacote com dados persistentes (gera um ECBD) |

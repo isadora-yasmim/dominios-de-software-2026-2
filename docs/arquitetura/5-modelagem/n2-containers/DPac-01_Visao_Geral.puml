@@ -17,9 +17,9 @@ package "trilha-web (SPA React + TypeScript)" as WEB {
   package "componentes\nreutilizáveis" as componentes
 }
 
-package "trilha-api (API REST e rotinas, JAR Spring Boot 3)" as JAR {
+package "trilha-api\n(API REST e rotinas,\nJAR Spring Boot 3)" as JAR {
 
-  package "trilha.<modulo> (cada módulo de negócio do DPac-02)" as MOD {
+  package "trilha.<modulo>\n(cada módulo de\nnegócio do DPac-02)" as MOD {
     package "controladores REST\ne DTOs" as api
     package "serviços, autorização\npor escopo e transações" as aplicacao
     package "entidades persistentes\n(esquema conceitual)" as dominio

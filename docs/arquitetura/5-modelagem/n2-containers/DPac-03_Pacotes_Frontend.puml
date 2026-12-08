@@ -26,15 +26,18 @@ package "trilha-web (SPA React + TypeScript)" as WEB {
   package "DCmp-12" as componentes
 }
 
-package "trilha-api (DPac-01)" as JAR {
+package "trilha-api\n(DPac-01)" as JAR {
   package "controladores REST\nde cada módulo" as api
 }
+
+' ---------- posição (sem significado UML) ----------
+componentes -[hidden]down-> JAR
 
 ' ---------- dependências ----------
 AREAS ..> nucleo : <<use>>
 AREAS ..> componentes : <<use>>
 nucleo ..> componentes : <<use>>
-nucleo ..> api : <<use>>\nHTTPS + JSON\n/api/v1
+nucleo ..> api : \t<<use>>\n\tHTTPS + JSON\n\t/api/v1
 
 note as N1
   Uma área não usa outra: a navegação

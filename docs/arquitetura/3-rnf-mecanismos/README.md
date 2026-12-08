@@ -92,5 +92,6 @@ Esta seção cobre as nove características solicitadas pela issue, inclusive *s
 - Marco Civil da Internet, Lei nº 12.965/2014.
 - OWASP. [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 - OWASP. [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
-- [Diagramas de pacotes](../5-modelagem/n2-containers/DPac_Pacotes.md) (#90), Tabela 5: numeração dos DCmp por pacote.
+- [Diagramas de pacotes](../5-modelagem/n2-containers/DPac_Pacotes.md) (#90), seção "Pacotes que geram DCmp e ECBD": numeração dos DCmp por pacote.
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para alinhar as citações de DCmp deste documento à numeração dos pacotes do DPac (#90). Questão: Apêndice II, Seção II.7 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e citar a numeração dos DCmp pela seção do DPac, e não pelo número da tabela. Questão: Apêndice II, Seção II.8 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).

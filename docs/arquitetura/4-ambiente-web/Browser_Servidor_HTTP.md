@@ -186,5 +186,6 @@ Erros da API seguem `application/problem+json`, conforme RFC 9457, sem revelar i
 - IETF. [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457). 2023. Respostas de erro padronizadas.
 - WHATWG. [Fetch Standard](https://fetch.spec.whatwg.org/) — CORS e processamento de requisições feitas pelo browser.
 - [Decisões arquiteturais e stack tecnológica](../Decisoes_Arquiteturais.md), ADR-02 a ADR-12 e ADR-14.
-- [Diagramas de pacotes](../5-modelagem/n2-containers/DPac_Pacotes.md) (#90), Tabela 5: numeração dos DCmp por pacote.
+- [Diagramas de pacotes](../5-modelagem/n2-containers/DPac_Pacotes.md) (#90), seção "Pacotes que geram DCmp e ECBD": numeração dos DCmp por pacote.
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para alinhar as citações de DCmp deste documento à numeração dos pacotes do DPac (#90). Questão: Apêndice II, Seção II.7 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e citar a numeração dos DCmp pela seção do DPac, e não pelo número da tabela. Questão: Apêndice II, Seção II.8 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).

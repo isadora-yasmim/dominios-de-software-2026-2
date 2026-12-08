@@ -1,7 +1,7 @@
 # Diagramas de pacotes
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #90 · **Autora:** Isadora Yasmim da Silva · **Revisor:** Davi Augusto Ferreira de Carvalho
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #90 · **Autora:** Isadora Yasmim da Silva · **Revisor:** Davi Augusto Ferreira de Carvalho
 
 | Item | Descrição |
 |---|---|
@@ -26,7 +26,7 @@
 9. [Referências](#referências)
 10. [Histórico de revisões](#histórico-de-revisões)
 
-A divisão em três diagramas segue a regra de 7 ± 2 elementos por diagrama. O DPac-01 é a visão de conjunto pedida na issue. O DPac-02 e o DPac-03 detalham os dois pacotes de nível mais alto, como prevê a Tabela 1 do [guia de padrões](../../Padroes.md) ("vistas adicionais a partir de `DPac-02`").
+A divisão em três diagramas segue a regra de 7 ± 2 elementos por diagrama. O DPac-01 é a visão de conjunto pedida na issue. O DPac-02 e o DPac-03 detalham os dois pacotes de nível mais alto, como prevê a seção 2 do [guia de padrões](../../Padroes.md) ("vistas adicionais a partir de `DPac-02`").
 
 ---
 
@@ -43,7 +43,7 @@ A divisão em três diagramas segue a regra de 7 ± 2 elementos por diagrama. O 
 | Revisor | Davi Augusto Ferreira de Carvalho |
 | Referências | ADR-01, ADR-02, ADR-04, ADR-05, ADR-08, ADR-09, ADR-11; RNF-026, RNF-028, RNF-035; DImp-01, DPac-02, DPac-03 |
 | Fonte | [`DPac-01_Visao_Geral.puml`](DPac-01_Visao_Geral.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 1 – Visão geral dos pacotes: front-end, back-end e camadas (DPac-01).**
 
@@ -75,7 +75,7 @@ O diagrama mostra a estrutura de **um** módulo, que se repete nos oito. As depe
 | `aplicacao` | Camada de aplicação | Serviços do módulo, que são a sua interface pública; autorização por escopo do registro, transações e gravação na trilha de auditoria | ADR-01, ADR-09, ADR-12 |
 | `dominio` | Camada de domínio | Entidades persistentes e regras de negócio; contém a parte do esquema conceitual que cabe ao módulo | ADR-01, ADR-05 |
 | `persistencia` | Camada de persistência | Repositórios de acesso ao banco | ADR-01, ADR-04 |
-| `trilha.compartilhado` | Pacote transversal | Configuração de segurança, sessão e CSRF; tratamento de erros; criptografia de campos com `K_dados`; agendador com trava no banco; interfaces `Auditoria`, `Notificador` e `DadosDoTitular` (ver [Regras de dependência](#regras-de-dependência)) | ADR-04, ADR-06, ADR-08, ADR-11 |
+| `trilha.compartilhado` | Pacote transversal | Configuração de segurança, sessão e CSRF; tratamento de erros; criptografia de campos com `K_dados`; agendador com trava no banco; interfaces `Auditoria`, `Notificador`, `DadosDoTitular` e `ConsultaCiclo` (ver [Regras de dependência](#regras-de-dependência)) | ADR-04, ADR-06, ADR-08, ADR-11 |
 | `db.migration` «schema» | Pacote de recursos do JAR | Scripts versionados do Flyway que criam os esquemas `trilha`, `auditoria` e `confidencial` e os papéis de banco; instalado no PostgreSQL do DImp-01 | ADR-04, ADR-05 |
 
 ---
@@ -93,7 +93,7 @@ O diagrama mostra a estrutura de **um** módulo, que se repete nos oito. As depe
 | Revisor | Davi Augusto Ferreira de Carvalho |
 | Referências | ADR-01, ADR-05, ADR-06, ADR-07, ADR-09, ADR-10, ADR-12, ADR-13; RNF-001, RNF-003, RNF-005, RNF-026; RN-004, RN-006; UC-01 a UC-31; DPac-01 |
 | Fonte | [`DPac-02_Modulos_Backend.puml`](DPac-02_Modulos_Backend.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 2 – Módulos de negócio do back-end e suas dependências (DPac-02).**
 
@@ -105,7 +105,7 @@ Fonte: elaborado pelo grupo (2026), com base no ADR-01 e no modelo de domínio e
 
 O back-end tem **oito módulos de negócio** e um pacote transversal, `trilha.compartilhado`. Os módulos seguem as áreas do modelo ER (#52) e os grupos de casos de uso, como propõe o ADR-01, com três ajustes explicados em [Decisões e observações](#decisões-e-observações): notificações em módulo próprio, check-ins e indicadores em `desenvolvimento` e vínculo confidencial em `privacidade`.
 
-Os módulos estão desenhados em níveis, e toda seta aponta para baixo: um módulo só depende de módulos de nível inferior, o que impede ciclos. Cada seta indica que o módulo de origem chama os serviços da camada `aplicacao` do destino. Todos os módulos de negócio usam `organizacao`, que mantém colaboradores, hierarquia e perfis, e `compartilhado`. Essas setas foram omitidas para o diagrama continuar legível, e a Tabela 3 lista todas as dependências.
+Os módulos estão desenhados em níveis, e toda seta aponta para baixo: um módulo só depende de módulos de nível inferior, o que impede ciclos. Cada seta indica que o módulo de origem chama os serviços da camada `aplicacao` do destino. Todos os módulos de negócio usam `organizacao`, que mantém colaboradores, hierarquia e perfis, e `compartilhado`. Essas setas foram omitidas para o diagrama continuar legível, exceto as que saem de `organizacao` e de `notificacao` para `compartilhado`, para que nenhum módulo fique sem seta. A Tabela 3 lista todas as dependências.
 
 Os três módulos em laranja tratam dado confidencial ou anônimo (ADR-10): `feedback` (feedback confidencial), `avaliacao` (respostas confidenciais e anônimas) e `privacidade` (vínculo confidencial e trilha de auditoria).
 
@@ -147,6 +147,7 @@ Com essa divisão, cada uma das 56 entidades do modelo ER fica em exatamente um 
 | Os oito módulos de negócio | `compartilhado` | Segurança, erros, criptografia, agendador e interfaces comuns |
 | `privacidade` | `compartilhado` | Implementa as interfaces `Auditoria` e `DadosDoTitular` |
 | `notificacao` | `compartilhado` | Implementa a interface `Notificador` |
+| `avaliacao` | `compartilhado` | Implementa a interface `ConsultaCiclo`, que `feedback` usa no feedback formal (D-07) |
 
 ---
 
@@ -163,7 +164,7 @@ Com essa divisão, cada uma das 56 entidades do modelo ER fica em exatamente um 
 | Revisor | Davi Augusto Ferreira de Carvalho |
 | Referências | ADR-01, ADR-02, ADR-08, ADR-09; RNF-012, RNF-027, RNF-028; T-01 a T-54; DPac-01 |
 | Fonte | [`DPac-03_Pacotes_Frontend.puml`](DPac-03_Pacotes_Frontend.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 3 – Pacotes do front-end (DPac-03).**
 
@@ -187,13 +188,13 @@ Só o `nucleo` chama a API. As áreas usam o cliente da API que o `nucleo` ofere
 | `componentes` | Componentes visuais reutilizáveis da página Componentes do Figma: campos, cartões, status e gráficos com tabela equivalente (RNF-020) | — | — | Nenhum |
 | `acesso` | Login, verificação em duas etapas, erro de login e declaração de acessibilidade | T-01, T-02, T-03, T-45 | Nenhum | `organizacao` |
 | `administracao` | Usuários e estrutura, importação de planilha, competências e questionários | T-37, T-44, T-52, T-53 | UC-01 a UC-05 | `organizacao`, `competencias` |
-| `feedback` | Registrar fato, dar feedback (inclusive no celular), pedir feedback, ver feedbacks, réplica e sessões | T-08 a T-13, T-25, T-26, T-42, T-43, T-46, T-50, T-51 | UC-06 a UC-12 | `feedback` |
+| `feedback` | Registrar fato, dar feedback (inclusive no celular), pedir feedback, ver feedbacks, réplica e sessões | T-08 a T-13, T-25, T-26, T-42, T-43, T-46, T-50, T-51 | UC-06 a UC-12; UC-22 (T-25 e T-26) | `feedback`; `analise` (histórico de feedbacks do UC-22, em T-25 e T-26) |
 | `avaliacao` | Planejar, acompanhar e encerrar ciclos, responder avaliação, moderar e ver o resultado do ciclo | T-14 a T-19, T-28 a T-36, T-38 | UC-13 a UC-17 | `avaliacao` |
 | `desenvolvimento` | Planos de ação, metas e check-ins | T-20 a T-24 | UC-18 a UC-21 | `desenvolvimento` |
 | `paineis` | Painel do colaborador (inclusive no celular), painéis da equipe e da organização e histórico na visão do RH | T-05, T-06, T-07, T-27, T-39, T-40, T-48, T-49 | UC-22, UC-23, UC-24 | `analise` |
 | `privacidade` | Aviso no primeiro acesso, meus dados, consentimentos, retenção e finalidades | T-04, T-41, T-54 | UC-25, UC-26, UC-28 | `privacidade` |
 
-As 54 telas do protótipo ficam, cada uma, em um único pacote. UC-18, UC-27 e UC-29 não têm tela no protótipo da 1ª etapa; quando o PIhc (#96) as criar, elas entram em `desenvolvimento` (UC-18) e `privacidade` (UC-27, UC-29). UC-30 e UC-31 são rotinas disparadas pelo Relógio do sistema e não têm tela própria, exceto a lista de notificações (T-47).
+As 54 telas do protótipo ficam, cada uma, em um único pacote. UC-18, UC-27 e UC-29 não têm tela no protótipo da 1ª etapa; quando o PIhc (#96) as criar, elas entram em `desenvolvimento` (UC-18) e `privacidade` (UC-27, UC-29). UC-30 e UC-31 são rotinas disparadas pelo Relógio do sistema e não têm tela própria, exceto a lista de notificações (T-47). Na T-09 (feedback formal), o ciclo, sua situação e o objetivo relacionado vêm da própria API de `feedback`, que os obtém de `avaliacao` pela interface `ConsultaCiclo` (regra 4 e D-07).
 
 ---
 
@@ -207,7 +208,8 @@ Valem para todo o código e são a base para o revisor conferir os DCmp e os DCl
 4. **Sem ciclos.** As dependências seguem os níveis do DPac-02. Quando um módulo precisa acionar outro de nível superior, ele usa uma interface declarada em `compartilhado`, implementada pelo outro módulo (inversão de dependência):
    - `Auditoria`: todos os módulos gravam na trilha por ela; `privacidade` a implementa (ADR-12);
    - `Notificador`: os módulos que têm prazos (sessões em `feedback`, convites em `avaliacao`, check-ins e planos em `desenvolvimento`) pedem o envio por ela; `notificacao` a implementa, aplica as preferências do colaborador (RF-040) e grava a mensagem na caixa de saída (ADR-06);
-   - `DadosDoTitular`: cada módulo com dados pessoais a implementa para exportar, anonimizar ou eliminar os dados de um titular; `privacidade` chama todas as implementações para atender os direitos do titular e a política de retenção (UC-25, UC-30).
+   - `DadosDoTitular`: cada módulo com dados pessoais a implementa para exportar, anonimizar ou eliminar os dados de um titular; `privacidade` chama todas as implementações para atender os direitos do titular e a política de retenção (UC-25, UC-30);
+   - `ConsultaCiclo`: `feedback` a usa para listar os ciclos abertos em que o receptor é avaliado, com os objetivos do ciclo, e validar o ciclo de um feedback formal (`Feedback.ciclo_id`); `avaliacao` a implementa (D-07).
 5. **`compartilhado` não depende de nenhum módulo de negócio.**
 6. **Vínculo confidencial.** Só o componente de vínculo confidencial, em `privacidade`, usa o papel de banco `app_confidencial` e recebe a chave `K_vinculo` (ADR-05, ADR-10, ADR-11). A consulta do RH à identidade do emissor entra pelo módulo que conhece o avaliado (`avaliacao` ou `feedback`), que passa o avaliado ao serviço de `privacidade`. Esse serviço recusa a consulta se o RH for o próprio avaliado (RN-004) e grava `CONSULTA_IDENTIDADE` na auditoria antes de devolver o dado (RNF-003).
 7. **Front-end (DPac-03).** As áreas usam `nucleo` e `componentes`; `nucleo` usa `componentes`; uma área não usa outra; só o `nucleo` chama a API.
@@ -216,7 +218,7 @@ Valem para todo o código e são a base para o revisor conferir os DCmp e os DCl
 
 ## Pacotes que geram DCmp e ECBD
 
-**Tabela 5 – Pacotes, DCmp e ECBD.** Fixa o número de cada pacote. Os DCmp (#97, #98), os ECBD (#99) e os EOBD (#102) usam esses números, e a Tabela 2 do [guia de padrões](../../Padroes.md) foi atualizada com eles.
+**Tabela 5 – Pacotes, DCmp e ECBD.** Fixa o número de cada pacote. Os DCmp (#97, #98), os ECBD (#99) e os EOBD (#102) usam esses números, e o número de cada módulo na seção 2 do [guia de padrões](../../Padroes.md) foi atualizado com eles.
 
 | `mm` | Pacote | Tem componentes (DCmp) | Tem dados persistentes (ECBD: DCD e DDC) | EOBD |
 |---|---|---|---|---|
@@ -256,16 +258,17 @@ O esquema de banco de dados fica em dois lugares, um para cada visão:
 
 ## Decisões e observações
 
-- **D-01 – Notificações em módulo próprio (`notificacao`).** O ADR-01 deixava notificações em `privacidade`, junto com LGPD e auditoria. Lembretes e envio de e-mail são usados por quase todos os módulos e não têm relação com proteção de dados. Com módulo próprio, `privacidade` fica coesa, e a issue #90 já citava "notificações" como área de negócio. A Tabela 2 do guia de padrões ganhou o número 08.
+- **D-01 – Notificações em módulo próprio (`notificacao`).** O ADR-01 deixava notificações em `privacidade`, junto com LGPD e auditoria. Lembretes e envio de e-mail são usados por quase todos os módulos e não têm relação com proteção de dados. Com módulo próprio, `privacidade` fica coesa, e a issue #90 já citava "notificações" como área de negócio. O módulo ganhou o número 08 na seção 2 do guia de padrões.
 - **D-02 – Check-ins e indicadores em `desenvolvimento`.** O ADR-01 deixava o check-in (seção 8 do ER) em `avaliacao`. Mas o `CheckIn` se liga a `Meta` e `PlanoAcao` (`CheckInMeta`, `CheckInPlano`), e o `Indicador` pertence a um objetivo de ciclo ou a uma meta (M-05). Separar essas entidades criaria dependência nos dois sentidos entre `avaliacao` e `desenvolvimento`. Com toda a seção 8 do ER em `desenvolvimento`, só `avaliacao` usa `desenvolvimento`: ao planejar o ciclo (UC-13), pede a criação dos indicadores dos objetivos e o agendamento dos check-ins. UC-18 (registrar check-in) passa para `desenvolvimento`.
 - **D-03 – Vínculo confidencial em `privacidade`.** No modelo ER, `VinculoConfidencial` está na seção 7 (ciclos), mas guarda o emissor tanto de respostas de avaliação quanto de feedbacks confidenciais (`origem` = `RESPOSTA` ou `FEEDBACK`). Em `avaliacao`, ele obrigaria `feedback` a usar `avaliacao`, que já usa `feedback` (UC-14), e isso criaria um ciclo. Em `privacidade`, os dois módulos o usam sem ciclo, e ele fica junto da trilha de auditoria, onde toda consulta é registrada (RNF-003). O ECBD (#99) deve colocá-lo no DCD-07, sem mudar o tratamento do anonimato da seção 10 do ER.
 - **D-04 – Camada "aplicação e domínio" em dois pacotes.** O ADR-01 define três camadas. O DPac-01 divide a do meio em `aplicacao` e `dominio` sem mudar a responsabilidade dela, para mostrar em que pacote ficam as entidades persistentes (esquema conceitual).
-- **D-05 – Tabelas técnicas fora do ECBD.** A seção 5 do documento de decisões arquiteturais pedia a tabela de sessões no ECBD e no EOBD. As tabelas de sessão (Spring Session JDBC) e de trava do agendador são definidas pelas bibliotecas e não representam conceitos do domínio. Por isso ficam só no EOBD-09, de `compartilhado`. A tabela de saída de e-mails, que é do domínio das notificações, entra no ECBD-08.
+- **D-05 – Tabelas técnicas fora do ECBD.** A seção 5 do documento de decisões arquiteturais pedia a tabela de sessões no ECBD e no EOBD. As tabelas de sessão (Spring Session JDBC) e de trava do agendador são definidas pelas bibliotecas e não representam conceitos do domínio. Por isso ficam só no EOBD-09, de `compartilhado`. A tabela de saída de e-mails, que é do domínio das notificações, entra no DCD-08 e no DDC-08.
 - **D-06 – Lembretes disparados pelo módulo dono do prazo.** O UC-31 fica em `notificacao`, que aplica as preferências (RF-040) e envia. A rotina que descobre o prazo vencendo fica no módulo que o conhece, que pede o envio pela interface `Notificador`. Assim, `notificacao` não depende dos módulos que o usam.
+- **D-07 – Ciclo do feedback formal por interface (`ConsultaCiclo`).** No modelo ER, o feedback formal guarda o ciclo a que pertence (`Feedback.ciclo_id`), e a T-09 mostra o ciclo, sua situação e o objetivo relacionado. A chave estrangeira não cria dependência entre os pacotes (regra 3), mas `feedback` precisa listar os ciclos abertos em que o receptor é avaliado e validar o ciclo informado. Se usasse o serviço de `avaliacao`, criaria um ciclo, porque `avaliacao` já usa `feedback` (UC-14). Por isso, `compartilhado` declara a interface `ConsultaCiclo`, que `avaliacao` implementa e `feedback` usa, como já acontece com `Auditoria`, `Notificador` e `DadosDoTitular`.
 - **Quantidade de elementos (7 ± 2).** DPac-01: 9 pacotes internos (3 do front-end, 4 camadas, `compartilhado` e `db.migration`). DPac-02: 9 pacotes (8 módulos e `compartilhado`). DPac-03: 9 pacotes (7 áreas, `nucleo` e `componentes`), mais o `trilha-api` como contexto.
 - **Coerência com o DImp-01.** `trilha-web` e `trilha-api` são os artefatos "SPA React + TypeScript" e "API REST e rotinas (JAR Spring Boot 3)" do DImp-01. O pacote `db.migration` corresponde aos esquemas `trilha`, `auditoria` e `confidencial` instalados no servidor de banco.
 - **Impacto em outros artefatos.**
-  - A tabela de módulos do ADR-01, que era proposta, passa a ser a Tabela 2 deste documento, como o próprio ADR-01 prevê. A Tabela 2 do [guia de padrões](../../Padroes.md) foi atualizada neste PR.
+  - A tabela de módulos do ADR-01, que era proposta, passa a ser a Tabela 2 deste documento, como o próprio ADR-01 prevê. O [ADR-01](../../Decisoes_Arquiteturais.md) ganhou uma nota que aponta para o DPac-02 e para as decisões D-01 a D-03, e o número de cada módulo na seção 2 do [guia de padrões](../../Padroes.md) foi atualizado neste PR.
   - A [seção 3](../../3-rnf-mecanismos/README.md) (#83) e a seção 4 ([browser, servidor e HTTP](../../4-ambiente-web/Browser_Servidor_HTTP.md) e [sessão e estado](../../4-ambiente-web/Sessao_Estado.md)) citavam números de DCmp escritos antes desta numeração (por exemplo, "DCmp-01/05" para a consolidação, que fica em `avaliacao`, DCmp-04). As citações foram alinhadas à Tabela 5 neste PR.
   - A issue do DCmp do back-end (#97) citava "calendário" entre os sistemas externos, mas o ADR-13 deixa a agenda corporativa fora desta versão. A issue foi corrigida para citar o serviço de e-mail e o canal de denúncias.
 
@@ -305,7 +308,7 @@ O esquema de banco de dados fica em dois lugares, um para cada visão:
 **Fontes internas do projeto**
 
 - [Decisões arquiteturais e stack](../../Decisoes_Arquiteturais.md) (#80): ADR-01 (módulos e camadas), ADR-02, ADR-04 a ADR-13.
-- [Guia de padrões da arquitetura](../../Padroes.md) (#79): identificadores, Tabela 2 (número de cada módulo) e estilo dos diagramas.
+- [Guia de padrões da arquitetura](../../Padroes.md) (#79): identificadores e número de cada módulo (seção 2) e estilo dos diagramas.
 - [DImp-01](../n1-contexto/DImp-01_Implantacao.md) (#87): artefatos e esquemas de banco.
 - [Modelo de domínio e ER](../../../modelagem/modelo-dados/Modelo_Dominio_ER.md) (#52): seções 4 a 10 e decisão M-05.
 - [Diagrama de casos de uso](../../../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md): UC-01 a UC-31.
@@ -314,6 +317,7 @@ O esquema de banco de dados fica em dois lugares, um para cada visão:
 **Uso de inteligência artificial**
 
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos DPac-01 a DPac-03 e desta descrição a partir da issue #90, das decisões arquiteturais (#80), do modelo ER (#52) e do protótipo (#50). Questão: Apêndice II, Seção II.7 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e aplicar as correções da revisão: interface `ConsultaCiclo` (D-07), módulos da API na Tabela 4, citações entre arquivos pelo identificador e ajustes de leiaute dos diagramas. Questão: Apêndice II, Seção II.8 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
 
@@ -324,3 +328,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Isadora Yasmim da Silva | Versão inicial: DPac-01 a DPac-03, regras de dependência, numeração dos pacotes e local do esquema de banco (issue #90) |
+| 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Correções da revisão do PR #130: interface `ConsultaCiclo` para o feedback formal (D-07, regra 4, Tabela 3); `analise` entre os módulos usados pela área `feedback` (Tabela 4); citações ao guia de padrões pela seção; DCD-08 e DDC-08 na D-05; seta `notificacao → compartilhado` e legenda no DPac-02; seta da API sem cruzar títulos no DPac-01 e no DPac-03 |
