@@ -1,0 +1,98 @@
+' DImp-01 – Implantação do sistema com atores · Issue #87 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Isadora Yasmim da Silva
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Decisões: ADR-03, ADR-04, ADR-05, ADR-06, ADR-11, ADR-13 e ADR-14
+' Versão 1.1: layout de cima para baixo e rótulos curtos, para o diagrama caber legível numa página A4.
+' Os detalhes de cada ligação (portas, papéis de banco, permissões) estão na Tabela 2 do DImp-01_Implantacao.md.
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DImp-01_Implantacao
+!include ../../templates/estilo.puml
+right footer DImp-01
+
+' ---------- atores (mesmos nomes do DCdu) ----------
+actor "Colaborador" as COL
+actor "Gestor" as GES
+actor "Avaliador\nconvidado" as AVA
+actor "RH" as RH
+actor "Administrador" as ADM
+actor "Encarregado de\ndados (DPO)" as DPO
+
+' ---------- dispositivo do usuário ----------
+node "Dispositivo do usuário\n(computador ou celular)" as DISP <<device>> {
+  node "Navegador" as NAV <<executionEnvironment>> {
+    artifact "SPA React\n+ TypeScript" as SPA_EXEC
+  }
+}
+
+node "Canal de denúncias\nda organização" as DENUNCIA <<externo>>
+
+' ---------- produção no provedor de nuvem ----------
+rectangle "Provedor de nuvem, região Brasil (ADR-14)" as NUVEM {
+
+  node "Servidor web\n(contêiner OCI)" as WEB {
+    node "Nginx" as NGINX <<executionEnvironment>> {
+      artifact "Arquivos\nda SPA" as SPA_BUILD
+      artifact "Configuração\ndo Nginx" as NGINX_CONF
+    }
+  }
+
+  node "Servidor de aplicação\n(contêiner OCI, 2..n instâncias)" as APP {
+    node "JVM Java 21\n+ Tomcat" as JVM <<executionEnvironment>> {
+      artifact "API REST e rotinas\n(JAR Spring Boot 3)" as JAR
+    }
+  }
+
+  node "Cofre de segredos" as COFRE {
+    artifact "Chaves K_dados\ne K_vinculo" as CHAVES <<confidencial>>
+  }
+
+  node "Servidor de banco\n(PostgreSQL gerenciado)" as BDN {
+    node "PostgreSQL 17" as PG <<executionEnvironment>> {
+      database "Esquema\ntrilha" as S_TRILHA
+      database "Esquema\nauditoria" as S_AUD
+      database "Esquema\nconfidencial" as S_CONF <<confidencial>>
+    }
+  }
+
+  node "Backup\n(outra zona)" as BKP
+}
+
+node "Serviço de e-mail\n(provedor contratado)" as SMTP <<externo>>
+actor "Relógio do\nsistema" as REL <<tempo>>
+
+' ---------- ligações ----------
+COL --> NAV
+GES --> NAV
+AVA --> NAV
+RH --> NAV
+ADM --> NAV
+DPO --> NAV
+
+NAV -right-> DENUNCIA : HTTPS\n(link)
+NAV --> NGINX : HTTPS\n(TLS 1.2/1.3)
+NGINX --> JVM : HTTP + TLS\n(rede interna)
+JAR .right.> CHAVES : chaves em\nexecução
+JAR -right-> SMTP : SMTP + TLS
+REL -right-> JAR : dispara\nrotinas
+JAR --> S_TRILHA : JDBC/TLS\npapel app
+JAR --> S_AUD : JDBC/TLS\npapel app
+JAR --> S_CONF : JDBC/TLS\npapel\napp_confidencial
+PG -right-> BKP : backup\ne PITR
+
+note as NOTA
+  Ambiente de produção. Desenvolvimento
+  e homologação têm a mesma topologia,
+  sem dados reais. Monitoramento externo
+  do login e da API a cada minuto (RNF-010).
+end note
+
+' ---------- legenda ----------
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Elemento do sistema |
+  |<#F2F2F2> | Sistema externo (estereótipo externo) |
+  |<#FBE5D6> | Dado confidencial (estereótipo confidencial) |
+  |<#FFF2CC> | Nota |
+endlegend
+@enduml

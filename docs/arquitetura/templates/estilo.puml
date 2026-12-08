@@ -54,6 +54,8 @@ skinparam node {
 skinparam artifact {
   BackgroundColor #FFFFFF
   BorderColor #2F5597
+  BackgroundColor<<confidencial>> #FBE5D6
+  BorderColor<<confidencial>> #C55A11
 }
 
 skinparam database {
