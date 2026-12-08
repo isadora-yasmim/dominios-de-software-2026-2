@@ -22,7 +22,7 @@ alt sessão expirada (1 h sem uso ou 24 h de duração)
   API --> U : 401 e volta ao login (DSeq-15)
 else sessão válida com segundo fator pendente
   SEG --> API : sessão do Colaborador
-  API -> AUTH : verificarSegundoFator(sessão, código)
+  API -> AUTH : verificarTotp(colaborador, código)
   AUTH -> REPO : ler Colaborador (totp_segredo_cifrado, falhas, login_bloqueado_ate)
   REPO --> AUTH : Colaborador
   AUTH -> CRIP : decifrar(totp_segredo_cifrado) com K_dados
@@ -44,4 +44,10 @@ else sessão válida com segundo fator pendente
     API --> U : 401 código inválido
   end
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

@@ -40,4 +40,10 @@ COL -> API : abre um item (meta, plano ou feedback)
 API -> ANA : detalheDoItem(item)
 ANA -> DES : DesenvolvimentoService ou FeedbackService: detalhe e histórico (RF-048)
 API --> COL : detalhe e histórico do item
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

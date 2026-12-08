@@ -19,7 +19,7 @@ participant "AuditoriaService" as AUD
 
 == Lembrete de prazos (rotina agendada) ==
 AGEND -> AGEND : obter a trava no banco (uma instância executa)
-AGEND -> DES : verificarPrazosDosPlanos()
+AGEND -> DES : lembrarPrazos(hoje)
 DES -> REPO : ler PontoMonitoramento e PlanoAcao com data próxima
 loop para cada prazo que chegou
   DES -> NOT : Notificador: lembrar (PRAZO_PLANO) o Gestor e o receptor
@@ -31,7 +31,7 @@ end
 
 == Registro dos pontos de monitoramento ==
 GES -> API : registra o resultado de um ponto e o andamento das ações
-API -> DES : registrarPonto(plano, ponto, resultado, andamento)
+API -> DES : registrarPontoMonitoramento(ponto, resultado) e atualizarAcao(ação, status)
 DES -> REPO : gravar o resultado e data_registro do PontoMonitoramento
 DES -> REPO : atualizar o status de cada AcaoPlano (PENDENTE, EM_ANDAMENTO ou CONCLUIDA)
 DES -> REPO : mudar PlanoAcao para EM_ACOMPANHAMENTO
@@ -51,4 +51,10 @@ else tudo registrado
   DES -> NOT : Notificador: avisar o receptor do resultado
   API --> GES : plano concluído
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

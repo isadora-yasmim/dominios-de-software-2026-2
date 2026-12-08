@@ -19,7 +19,7 @@ participant "NotificacaoService" as NOT
 RH -> API : envia o arquivo CSV
 API -> SEG : validar sessão, token CSRF e perfil
 SEG --> API : RH ou ADMINISTRADOR com segundo fator concluído
-API -> ORG : analisarImportacao(arquivo)
+API -> ORG : importarCsv(arquivo), em modo de prévia
 alt formato fora do esperado ou colunas obrigatórias ausentes
   ORG --> API : problema e formato esperado (UTF-8, cabeçalho na 1ª linha)
   API --> RH : 422 sem analisar as linhas
@@ -32,7 +32,7 @@ end
 
 RH -> API : confirma a importação
 API -> SEG : validar sessão, token CSRF e perfil
-API -> ORG : confirmarImportacao(arquivo)
+API -> ORG : importarCsv(arquivo), gravando
 ORG -> ORG : revalidar o arquivo
 ORG -> REPO : gravar Cargo, depois Equipe, depois Colaborador e PerfilColaborador das linhas válidas
 ORG -> REPO : montar a hierarquia pelas matrículas dos gestores
@@ -41,4 +41,10 @@ ORG -> AUD : Auditoria.registrar(CRIACAO, ImportacaoCadastro)
 ORG -> NOT : Notificador: convites de primeiro acesso aos colaboradores novos
 ORG --> API : resultado da importação
 API --> RH : linhas importadas, linhas com erro e relatório para baixar
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

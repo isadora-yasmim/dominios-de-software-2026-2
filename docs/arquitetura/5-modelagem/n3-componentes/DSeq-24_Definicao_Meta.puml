@@ -25,7 +25,7 @@ opt a tela ainda está incompleta
   DES -> REPO : gravar o rascunho
 end
 GES -> API : confirma o registro da meta
-API -> DES : criarMeta(escopo, dados)
+API -> DES : definirMeta(escopo, dados)
 DES -> ORG : OrganizacaoService: o colaborador ou a Equipe pertence ao Gestor?
 DES -> COMP : CompetenciaService: a Competencia existe e está ativa?
 alt dado inválido ou fora do escopo do Gestor
@@ -45,4 +45,10 @@ else meta de equipe (EQUIPE)
   DES -> AUD : Auditoria.registrar(CRIACAO, Meta)
   API --> GES : meta registrada, sem confirmação individual (UC21-D02)
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

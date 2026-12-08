@@ -27,7 +27,7 @@ alt feedback não construtivo, sem reflexão ou que já tem plano
 else feedback elegível
   API --> GES : feedback de origem para montar o plano
   GES -> API : registra as ações, os pontos de monitoramento e a data final
-  API -> DES : criarPlano(feedback, ações, pontos, data final)
+  API -> DES : criarPlanoAcao(feedback, ações, pontos, data final)
   DES -> REPO : gravar PlanoAcao (AGUARDANDO_CONFIRMACAO), AcaoPlano e PontoMonitoramento
   DES -> NOT : Notificador: avisar o receptor (PLANO_PARA_CONFIRMAR)
   API --> GES : plano enviado ao receptor
@@ -40,4 +40,10 @@ DES -> REPO : mudar PlanoAcao para ABERTO
 DES -> AUD : Auditoria.registrar(CRIACAO, PlanoAcao) em RegistroAuditoria
 DES -> NOT : Notificador: avisar o Gestor da confirmação
 API --> REC : plano em acompanhamento
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

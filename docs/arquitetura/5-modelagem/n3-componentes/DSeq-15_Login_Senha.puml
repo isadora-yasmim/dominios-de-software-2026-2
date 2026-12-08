@@ -15,7 +15,7 @@ participant "Repositórios de organização" as REPO
 participant "SegurancaSessaoCsrf" as SEG
 
 U -> API : abre a tela de login (T-01)
-API -> AUTH : consultarConfiguracaoPublica()
+API -> AUTH : obterConfiguracao()
 AUTH -> REPO : ler ConfiguracaoOrganizacao
 REPO --> AUTH : URL configurada do canal de denúncias
 API --> U : tela de login com o atalho para o canal (RF-064)
@@ -46,4 +46,10 @@ else senha confere com o hash Argon2id
     API --> U : cookie SESSION e acesso concedido
   end
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

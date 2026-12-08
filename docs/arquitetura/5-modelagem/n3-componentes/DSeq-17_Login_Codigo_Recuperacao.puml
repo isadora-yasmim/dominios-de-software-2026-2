@@ -17,7 +17,7 @@ participant "Repositórios de organização" as REPO
 U -> API : informa um código de recuperação (T-02)
 API -> SEG : validar sessão e token CSRF
 SEG --> API : sessão do Colaborador com segundo fator pendente
-API -> AUTH : verificarCodigoRecuperacao(sessão, código)
+API -> AUTH : usarCodigoRecuperacao(colaborador, código)
 AUTH -> REPO : ler Colaborador e os códigos de recuperação ainda não usados
 REPO --> AUTH : Colaborador e hashes dos códigos
 alt conta em espera
@@ -33,4 +33,10 @@ else nenhum código confere
   AUTH -> REPO : somar 1 em falhas_login_consecutivas e\ndefinir login_bloqueado_ate (30 s até 1 h)
   API --> U : 401 código inválido
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

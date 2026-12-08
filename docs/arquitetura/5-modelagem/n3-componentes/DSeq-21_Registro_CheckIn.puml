@@ -42,7 +42,7 @@ loop a cada campo preenchido
 end
 
 GES -> API : conclui e confirma (RNF-015)
-API -> DES : concluirCheckIn(checkIn, medições, respostas)
+API -> DES : registrarCheckIn(checkIn, medições, respostas)
 alt o indicador já foi encerrado (ciclo consolidado, DSeq-10 da parte 1)
   DES --> API : recusa novos valores (UC18-D02)
   API --> GES : 409 com o motivo
@@ -52,4 +52,10 @@ else indicador aberto
   DES -> NOT : Notificador: avisar o colaborador (Notificacao do tipo CHECKIN)
   API --> GES : check-in registrado
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

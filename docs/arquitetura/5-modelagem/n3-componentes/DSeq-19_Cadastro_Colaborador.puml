@@ -34,4 +34,10 @@ else dados válidos
   ORG --> API : colaborador cadastrado
   API --> RH : cadastro confirmado
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

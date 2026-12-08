@@ -10,38 +10,30 @@ skinparam responseMessageBelowArrow true
 
 actor "Colaborador" as COL
 participant "API de privacidade" as API
-participant "SegurancaSessaoCsrf" as SEG
 participant "PrivacidadeService" as PRIV
 participant "Repositórios de privacidade" as REPO
 participant "DadosDoTitularService" as TIT
-participant "OrganizacaoService" as ORG
-participant "FeedbackService" as FEED
-participant "AvaliacaoService" as AVAL
-participant "DesenvolvimentoService" as DES
+participant "Módulos com DadosDoTitular" as MOD
 participant "AuditoriaService" as AUD
 participant "NotificacaoService" as NOT
 
 COL -> API : pede para consultar os próprios dados
-API -> SEG : validar sessão
 API -> PRIV : consultarMeusDados(titular)
 PRIV -> REPO : ler CategoriaDado, CompartilhamentoDados, TermoConsentimento e Consentimento
-PRIV -> TIT : DadosDoTitular: resumo por categoria
-TIT -> ORG : resumo do cadastro
-TIT -> FEED : resumo dos feedbacks recebidos (sem a identidade do emissor)
-TIT -> AVAL : resumo das avaliações
-TIT -> DES : resumo de metas e planos
-TIT --> PRIV : resumo organizado por categoria
-note right of TIT
-  VinculoConfidencial nunca entra na resposta:
-  nenhum módulo devolve a identidade de emissor
-  confidencial ou anônimo (RN-004, RF-056).
+PRIV -> TIT : resumo dos dados do titular
+TIT -> MOD : DadosDoTitular: resumo por categoria
+note right of MOD
+  Cada módulo devolve só o resumo dos próprios dados, sem
+  a identidade de emissor confidencial ou anônimo (RN-004, RF-056).
 end note
+MOD --> TIT : resumo do módulo
+TIT --> PRIV : resumo organizado por categoria
 PRIV -> AUD : Auditoria.registrar(CONSULTA, titular) em RegistroAuditoria
 API --> COL : resumo com finalidade, base legal e prazo de retenção
 
 opt pede a declaração completa (origem, critérios e finalidade)
   COL -> API : pede a declaração completa
-  API -> PRIV : abrirSolicitacao(titular, tipo)
+  API -> PRIV : solicitarDireitoTitular(titular, tipo)
   PRIV -> REPO : gravar SolicitacaoTitular (protocolo, tipo, ABERTA, prazo de 15 dias)
   PRIV -> NOT : Notificador: avisar o encarregado e o RH da nova solicitação
   PRIV -> AUD : Auditoria.registrar(CRIACAO, SolicitacaoTitular)
@@ -51,12 +43,17 @@ end
 opt pede exportação em JSON ou CSV
   COL -> API : escolhe o formato
   API -> PRIV : exportarMeusDados(titular, formato)
-  PRIV -> TIT : DadosDoTitular: exportar
-  TIT -> ORG : exportar o cadastro
-  TIT -> FEED : exportar feedbacks sem a identidade do emissor
-  TIT -> AVAL : exportar avaliações em forma consolidada
-  TIT -> DES : exportar metas, medições e planos
+  PRIV -> TIT : exportação dos dados do titular
+  TIT -> MOD : DadosDoTitular: exportar
+  MOD --> TIT : dados do módulo, sem a identidade do emissor
+  TIT --> PRIV : arquivo consolidado
   PRIV -> AUD : Auditoria.registrar(EXPORTACAO, titular)
   API --> COL : arquivo exportado
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

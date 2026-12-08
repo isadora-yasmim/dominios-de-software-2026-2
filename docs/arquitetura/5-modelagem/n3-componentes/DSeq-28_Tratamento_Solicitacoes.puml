@@ -40,7 +40,7 @@ API --> ENC : detalhe, prazo restante e histórico
 
 opt a solicitação exige agir sobre os dados (correção, anonimização, eliminação)
   ENC -> API : decide e aplica
-  API -> PRIV : aplicarAcao(solicitação, ação)
+  API -> PRIV : tratarSolicitacao(solicitação, ação sobre os dados)
   PRIV -> REPO : ler BloqueioLegal do titular
   alt há BloqueioLegal sobre os dados
     PRIV -> REPO : manter o dado e registrar o motivo
@@ -51,9 +51,15 @@ opt a solicitação exige agir sobre os dados (correção, anonimização, elimi
 end
 
 ENC -> API : registra a resposta ao titular
-API -> PRIV : responder(solicitação, resposta, ATENDIDA ou NEGADA)
+API -> PRIV : tratarSolicitacao(solicitação, resposta, ATENDIDA ou NEGADA)
 PRIV -> REPO : gravar resposta, status e respondida_em
 PRIV -> NOT : Notificador: avisar o titular de que há resposta
 PRIV -> AUD : Auditoria.registrar(ALTERACAO, SolicitacaoTitular)
 API --> ENC : solicitação encerrada
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml

@@ -48,7 +48,9 @@ else token válido
 end
 
 legend right
-  |= Estereótipo |= Significado |
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
   | «externo» | Sistema externo ao backend |
 endlegend
 @enduml

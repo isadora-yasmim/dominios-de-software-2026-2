@@ -5,11 +5,11 @@
 
 | Item | Descrição |
 |---|---|
-| Tipo e natureza | Diagramas UML 2.5 de sequência entre os componentes do backend, descritivos |
+| Tipo e natureza | Diagramas UML de sequência entre os componentes do backend, descritivos (notação UML 2.5.1 e PlantUML, como na parte 1) |
 | Propósito | Mostrar, passo a passo, quais componentes conversam, por quais interfaces e em que ordem, nos fluxos de acesso, organização, desenvolvimento, painéis e privacidade |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelo DSeq da parte 1 (#100), pelo DSeq de operações de classe (#104) e pelos DCla (#103) |
 | Uso no documento final | Seção 5 – N3 (Componentes) |
-| Identificadores | `DSeq-15` a `DSeq-29` (a parte 1, #100, usa `DSeq-01` a `DSeq-12`) |
+| Identificadores | `DSeq-15` a `DSeq-29` (o guia de padrões reserva `DSeq-01` a `DSeq-14` à parte 1, #100, que usou `DSeq-01` a `DSeq-12`) |
 
 ## Sumário
 
@@ -35,7 +35,7 @@
 
 ## Convenções e escopo
 
-Cada diagrama usa como participantes os componentes dos DCmp-01 a DCmp-09 e, quando o fluxo é de uma pessoa, o ator correspondente. As chamadas entre módulos usam só as interfaces de serviço da camada de aplicação (regra 3 do DPac-02): nenhum diagrama acessa o repositório de outro módulo. Os nomes das mensagens são de leitura e não são a assinatura final dos métodos, que ficam para os DCla (#103).
+Cada diagrama usa como participantes os componentes dos DCmp-01 a DCmp-09 e, quando o fluxo é de uma pessoa, o ator correspondente. As chamadas entre módulos usam só as interfaces de serviço da camada de aplicação (regra 3 do DPac-02): nenhum diagrama acessa o repositório de outro módulo. Os nomes das operações seguem os DCla (#103) quando a operação existe lá (por exemplo `autenticar`, `verificarTotp`, `definirMeta`, `registrarCheckIn`, `tratarSolicitacao`, `aplicarPoliticaRetencao`); as demais (prévia da importação, rascunho, pedido de redefinição, resumo e exportação dos dados do titular) são propostas deste artefato, que os DCla e os contratos (#105) podem incorporar. Onde houver diferença, vale o DCla.
 
 **Ponto de partida.** Ao contrário da parte 1, que começa na SPA (`ClienteApi` e telas), os diagramas desta parte começam na API do módulo (ou no ator, no caso das rotinas agendadas). A SPA e a passagem por `ClienteApi` são as mesmas da parte 1 e não se repetem aqui. Como na parte 1, a validação da sessão e do token CSRF por `SegurancaSessaoCsrf` (ADR-08) aparece só onde ela muda o resultado.
 
@@ -954,14 +954,10 @@ O `PrivacidadeService` guarda o pedido e usa o contrato `DadosDoTitular`, que o 
 |---|---|---|---|
 | Colaborador | Ator | Consulta o próprio painel e exerce direitos de titular. | RF-049, RF-056 |
 | `API de privacidade` | Componente (DCmp-07) | Expõe os endpoints de privacidade e delega à aplicação. | DCmp-07 |
-| `SegurancaSessaoCsrf` | Componente transversal (DCmp-09) | Cria e valida a sessão no servidor (Spring Session) e confere o token CSRF. | ADR-08 |
 | `PrivacidadeService` | Componente de aplicação (DCmp-07) | Gerencia solicitações de titulares, consentimentos, retenção e incidentes. | DCmp-07 |
 | `Repositórios de privacidade` | Componente de persistência (DCmp-07) | Acessam consentimentos, solicitações, categorias, incidentes e auditoria; nunca o esquema confidencial. | DCmp-07 |
 | `DadosDoTitularService` | Componente de aplicação (DCmp-07) | Implementa `DadosDoTitular`: coordena resumo, exportação, anonimização e eliminação nos módulos. | DCmp-07 |
-| `OrganizacaoService` | Componente de aplicação (DCmp-01) | Mantém colaboradores, cargos, equipes, perfis e importações; consultado pelos outros módulos para escopo e perfis. | DCmp-01, ADR-09 |
-| `FeedbackService` | Componente de aplicação (DCmp-03) | Fornece feedbacks, fatos e regras de visibilidade a outros módulos. | DCmp-03 |
-| `AvaliacaoService` | Componente de aplicação (DCmp-04) | Fornece ciclos e resultados consolidados a outros módulos. | DCmp-04 |
-| `DesenvolvimentoService` | Componente de aplicação (DCmp-05) | Mantém metas, indicadores, medições, check-ins e planos de ação. | DCmp-05 |
+| `Módulos com DadosDoTitular` | Componentes de aplicação (DCmp-01 a DCmp-05 e DCmp-08) | `OrganizacaoService`, `CompetenciaService`, `FeedbackService`, `AvaliacaoService`, `DesenvolvimentoService` e `NotificacaoService`, que implementam `DadosDoTitular` (resumo, exportação, anonimização e eliminação). | DCmp-01 a DCmp-05, DCmp-08 |
 | `AuditoriaService` | Componente de aplicação (DCmp-07) | Implementa a interface `Auditoria`; grava a trilha no esquema `auditoria` (INSERT e SELECT). | ADR-12, RNF-005 |
 | `NotificacaoService` | Componente de aplicação (DCmp-08) | Implementa `Notificador`: grava a notificação e a mensagem na caixa de saída, aplicando as preferências. | ADR-06, RF-040 |
 
@@ -976,13 +972,13 @@ O `PrivacidadeService` guarda o pedido e usa o contrato `DadosDoTitular`, que o 
 | `TermoConsentimento` | `privacidade` | Citada em: ler CategoriaDado, CompartilhamentoDados, TermoConsentimento e Consentimento |
 | `Consentimento` | `privacidade` | Citada em: ler CategoriaDado, CompartilhamentoDados, TermoConsentimento e Consentimento |
 | `SolicitacaoTitular` | `privacidade` | Citada em: gravar SolicitacaoTitular (protocolo, tipo, ABERTA, prazo de 15 dias) |
-| `VinculoConfidencial` | `privacidade` | Citada em: VinculoConfidencial nunca entra na resposta: |
 | `RegistroAuditoria` | `privacidade` | Citada em: Auditoria.registrar(CONSULTA, titular) em RegistroAuditoria |
 
 #### Decisões e observações
 
-- A nota do diagrama registra a regra mais importante do caso: a identidade de emissores confidenciais e anônimos não sai, e `VinculoConfidencial` não é consultado. O único serviço que lê o vínculo é o `VinculoConfidencialService` (DSeq-29, e ADR-10).
-- O diagrama mostra os quatro módulos principais. Os módulos `competencias` e `notificacao` também implementam `DadosDoTitular` (DCmp-02, DCmp-08) e seguem o mesmo contrato; foram omitidos para não alongar a figura.
+- Os módulos que implementam `DadosDoTitular` (`organizacao`, `competencias`, `feedback`, `avaliacao`, `desenvolvimento` e `notificacao`, conforme os DCmp) aparecem juntos no participante `Módulos com DadosDoTitular`, para o diagrama ficar com 8 participantes. A chamada vai sempre pela interface `DadosDoTitular`: `privacidade` não depende diretamente de `avaliacao` nem dos outros módulos (D-10 da parte 1, DPac-02).
+- A nota registra a regra mais importante do caso: a identidade de emissores confidenciais e anônimos não sai. O `VinculoConfidencial` só é lido ou apagado pelo `VinculoConfidencialService` (DSeq-29 e ADR-10) e por isso a classe é contada nos DSeq da parte 1 e no DSeq-29, e não neste.
+- A passagem por `SegurancaSessaoCsrf` não é repetida aqui (ver Convenções).
 - O UC-26 (consentimentos) e a extensão 3f (revogar consentimento) não têm diagrama próprio nesta entrega; os consentimentos aparecem aqui apenas na leitura.
 - O aviso ao encarregado e ao RH sobre a nova solicitação não tem tipo em `TipoNotificacao` (ver a pendência de tipos de aviso).
 
@@ -1211,7 +1207,7 @@ O item (e) da consistência pede que toda classe do ECBD apareça em algum DSeq.
 | `privacidade` | `IncidenteSeguranca` | DSeq-29 | - | Coberta |
 | `privacidade` | `TitularAfetado` | DSeq-29 | - | Coberta |
 | `privacidade` | `RegistroAuditoria` | DSeq-22, DSeq-23, DSeq-26, DSeq-27, DSeq-28, DSeq-29 | sim | Coberta |
-| `privacidade` | `VinculoConfidencial` | DSeq-27, DSeq-29 | sim | Coberta |
+| `privacidade` | `VinculoConfidencial` | DSeq-29 | sim | Coberta |
 | `notificacao` | `Notificacao` | DSeq-21, DSeq-23 | sim | Coberta |
 | `notificacao` | `PreferenciaNotificacao` | DSeq-23 | sim | Coberta |
 
@@ -1258,19 +1254,25 @@ Os avisos de check-in (`CHECKIN`), de plano para confirmar (`PLANO_PARA_CONFIRMA
 
 ## Referências
 
+- LARMAN, C. *Utilizando UML e Padrões: uma introdução à análise e ao projeto orientados a objetos e ao desenvolvimento iterativo*. 3. ed. Porto Alegre: Bookman, 2007. Cap. 15 (diagramas de interação).
+- OMG. [Unified Modeling Language (UML), versão 2.5.1](https://www.omg.org/spec/UML/2.5.1). 2017. Diagramas de sequência.
+- PLANTUML. [Guia de referência da linguagem](https://plantuml.com/guide).
+
+**Fontes internas do projeto**
+
 - [Guia de padrões da arquitetura](../../Padroes.md) (#79).
 - [Decisões arquiteturais e stack](../../Decisoes_Arquiteturais.md) (#80), ADR-06 a ADR-13.
 - [DPac – Pacotes](../n2-containers/DPac_Pacotes.md) (#90), regras de dependência e D-06.
-- [DCmp do backend](DCmp_Backend.md) (#97) e [DCmp do front-end](DCmp_Frontend.md) (#98).
+- [DCmp do backend](DCmp_Backend.md) (#97), [DCmp do front-end](DCmp_Frontend.md) (#98) e [DCla do backend](../n4-codigo/DCla_Backend.md) (#103), nomes das operações.
 - [DDC – Dicionários de classes](DDC_Dicionarios_de_Classes.md) (#99).
 - [EOBD – Esquemas operacionais](../n4-codigo/EOBD_Esquemas_Operacionais.md) (#102).
 - [DSeq entre componentes – parte 1](DSeq_Componentes_Parte_1.md) (#100).
 
 **Uso de inteligência artificial**
 
-- ANTHROPIC. Claude Code (modelo Claude Sonnet 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os DSeq-15 a DSeq-29 e a descrição consolidada a partir da issue #101, dos casos de uso, do DCmp, do DDC, do EOBD e das decisões arquiteturais. Questão: Apêndice II, Seção II.19.
+- ANTHROPIC. Claude Code (modelo Claude Sonnet 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os DSeq-15 a DSeq-29 e a descrição consolidada a partir da issue #101, dos casos de uso, do DCmp, do DDC, do EOBD e das decisões arquiteturais. Questão: Apêndice II, Seção II.20.
 
-A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md) (REF-108).
+A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md) (REF-109).
 
 ## Histórico de revisões
 

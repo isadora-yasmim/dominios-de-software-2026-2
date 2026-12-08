@@ -20,7 +20,7 @@ participant "AuditoriaService" as AUD
 USR -> API : abre o painel e escolhe período e filtros (equipe, cargo, competência)
 API -> SEG : validar sessão e perfil
 SEG --> API : GESTOR ou RH
-API -> ANA : painelAgregado(usuário, período, filtros)
+API -> ANA : painelDaEquipe ou painelDaOrganizacao(período, filtros)
 ANA -> ORG : OrganizacaoService: escopo (Equipe do Gestor ou toda a organização, por Cargo)
 alt perfil GESTOR
   ORG --> ANA : apenas a Equipe do Gestor
@@ -46,4 +46,10 @@ opt abre um colaborador ou um plano
     API --> USR : detalhe do item
   end
 end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
 @enduml
