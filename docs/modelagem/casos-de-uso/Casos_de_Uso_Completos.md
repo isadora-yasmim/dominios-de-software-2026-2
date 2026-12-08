@@ -40,6 +40,12 @@ O formato completo (*fully dressed*) é o mais detalhado dos três formatos de L
 | UC-22 Consultar meu painel de desenvolvimento | Ana Luísa Pereira dos Santos | Painel do colaborador com evolução, metas e planos (RF-048, RF-049) | [UC-22_Consultar_Meu_Painel_de_Desenvolvimento.md](completos/UC-22_Consultar_Meu_Painel_de_Desenvolvimento.md) | Descrito |
 | UC-23 Consultar painéis da equipe e da organização | Ana Luísa Pereira dos Santos | Visão de gestor e RH com agregação mínima de 3 respondentes (RN-005) | [UC-23_Consultar_Paineis_da_Equipe_e_da_Organizacao.md](completos/UC-23_Consultar_Paineis_da_Equipe_e_da_Organizacao.md) | Descrito |
 | UC-24 Exportar histórico de colaborador | Ana Luísa Pereira dos Santos | Exportação pelo RH, com registro na trilha de auditoria (RF-051, RNF-005) | [UC-24_Exportar_Historico_de_Colaborador.md](completos/UC-24_Exportar_Historico_de_Colaborador.md) | Descrito |
+| UC-06 Registrar fato observado | Júlia de Souza Nascimento | Base de todo feedback: o fato observado, visível só para quem registrou até ser vinculado (RF-011, RN-001) | [UC-06_Registrar_Fato_Observado.md](completos/UC-06_Registrar_Fato_Observado.md) | Descrito |
+| UC-07 Registrar relato de colega | Júlia de Souza Nascimento | Relato de outro colaborador, com quem relatou oculto e confirmação pelo próprio gestor antes de embasar feedback (RF-012, P-06) | [UC-07_Registrar_Relato_de_Colega.md](completos/UC-07_Registrar_Relato_de_Colega.md) | Descrito |
+| UC-09 Solicitar feedback | Júlia de Souza Nascimento | Pedido de feedback fora do ciclo formal, com tema e prazo (RF-031) | [UC-09_Solicitar_Feedback.md](completos/UC-09_Solicitar_Feedback.md) | Descrito |
+| UC-10 Registrar réplica | Júlia de Souza Nascimento | Manifestação do receptor sobre o feedback, sem alterar o texto do emissor (RF-020, RN-003) | [UC-10_Registrar_Replica.md](completos/UC-10_Registrar_Replica.md) | Descrito |
+| UC-11 Agendar sessão de feedback | Júlia de Souza Nascimento | Sessão com data, hora, participantes e pauta, com sugestão de horários livres (RF-037 a RF-039) | [UC-11_Agendar_Sessao_de_Feedback.md](completos/UC-11_Agendar_Sessao_de_Feedback.md) | Descrito |
+| UC-12 Avaliar sessão de feedback | Júlia de Souza Nascimento | Avaliação da sessão pelo emissor e pelo receptor, para verificar se o processo de feedback funciona (RF-034) | [UC-12_Avaliar_Sessao_de_Feedback.md](completos/UC-12_Avaliar_Sessao_de_Feedback.md) | Descrito |
 
 Os cinco casos sugeridos na seção 9 do diagrama estão descritos. A issue #94 acrescentou o UC-20 ao UC-24.
 
