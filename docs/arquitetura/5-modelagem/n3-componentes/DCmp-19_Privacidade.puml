@@ -1,0 +1,39 @@
+' DCmp-19 – Componentes da área privacidade · Issue #98 · Autora: Júlia de Souza Nascimento · Revisora: Isadora Yasmim da Silva
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Pacote do DPac-03 (#90) · Descrição em DCmp_Frontend.md
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCmp-19_Privacidade
+!include ../../templates/estilo.puml
+right footer DCmp-19
+top to bottom direction
+skinparam componentStyle uml2
+
+package "trilha-web.areas.privacidade" as AREA {
+  component "RotasPrivacidade" as ROTAS
+  component "AvisoPrimeiroAcesso\nT-04" as AVISO
+  component "MeusDados\nT-41" as MEUS
+  component "SolicitacoesDeTitulares\nT-60" as SOLIC
+  component "IncidentesDeSeguranca\nT-61" as INC
+  component "RetencaoEFinalidades\nT-54, T-62" as RET
+
+  ROTAS --> AVISO
+  ROTAS --> MEUS
+  ROTAS --> SOLIC
+  ROTAS --> INC
+  ROTAS --> RET
+}
+
+interface "ClienteApi\n(DCmp-11)" as I_CLI
+interface "Navegacao\n(DCmp-11)" as I_NAV
+interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
+
+ROTAS ..> I_NAV : registra rotas por perfil
+AVISO ..> I_CLI : API de privacidade:\nciência do aviso
+MEUS ..> I_CLI : API de privacidade:\ndireitos e consentimentos
+SOLIC ..> I_CLI : API de privacidade
+INC ..> I_CLI : API de privacidade
+RET ..> I_CLI : API de privacidade
+AREA ..> I_COMP : <<use>>
+@enduml
