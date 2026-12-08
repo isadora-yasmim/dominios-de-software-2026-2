@@ -1,7 +1,7 @@
 # Diagramas de sequência de operações de classe
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #104 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Verônica Ribeiro Oliveira Palmeira
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #104 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 
 | Item | Descrição |
 |---|---|
@@ -169,7 +169,7 @@ Para cada modalidade, são lidas as respostas, inclusive as ocultadas pelo RH (U
 
 ## 6. Insumos para os contratos
 
-A tabela resume o que cada diagrama cria, altera e associa, para orientar as pós-condições dos contratos (Larman, cap. 11). O texto final dos contratos é da #105.
+A tabela resume o que cada diagrama cria, altera e associa, para orientar as pós-condições dos contratos (Larman, cap. 11). Os contratos estão em [Contratos de operação](CTR_Contratos_de_Operacao.md) (#105).
 
 **Tabela 5 – Pré-condições e pós-condições observadas nos DSeq-31 a DSeq-33.**
 
@@ -188,7 +188,7 @@ A tabela resume o que cada diagrama cria, altera e associa, para orientar as pó
 | Item | Situação |
 |---|---|
 | Toda classe do MER aparece em algum DSeq | Aparecem aqui: `Feedback`, `VersaoFeedback`, `Fato`, `ConviteAvaliacao`, `RespostaAvaliacao`, `ItemResposta`, `ModalidadeCiclo`, `CicloAvaliacao`, `ResultadoConsolidado`, `VinculoConfidencial` (dentro de `VinculoConfidencialService`), `RegistroAuditoria` (dentro de `AuditoriaService`) e `Notificacao` (dentro de `NotificacaoService`). As demais ficam com os DSeq entre componentes (#100, #101) |
-| Toda operação do DCla aparece em DSeq e tem contrato | As três operações têm contrato (CTR-01 a CTR-03, #105). As operações chamadas aqui existem nos DCla; as duas que faltavam foram acrescentadas (D-05) |
+| Toda operação do DCla aparece em DSeq e tem contrato | As três operações têm contrato ([CTR-01 a CTR-03](CTR_Contratos_de_Operacao.md), #105). As operações chamadas aqui existem nos DCla; as duas que faltavam foram acrescentadas (D-05) |
 | Sistemas externos do contexto ↔ sistemas externos dos DSeq | Nenhum sistema externo participa destas operações. O e-mail do aviso sai depois, pela caixa de saída (DSeq-06, ADR-06) |
 | Componentes coerentes entre DCmp, DCla e DSeq | Os participantes são classes dos DCla-01, DCla-03, DCla-05, DCla-06, DCla-08 a DCla-11, DCla-17 e DCla-18, dos componentes dos DCmp-01 a DCmp-08 |
 
@@ -248,3 +248,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Isadora Yasmim da Silva | Versão inicial: DSeq-31 a DSeq-33 (issue #104) |
+| 1.1 | 08/12/2026 | Verônica Ribeiro Oliveira Palmeira | Link para os contratos CTR-01 a CTR-03 nas seções 6 e 7 (issue #105) |
