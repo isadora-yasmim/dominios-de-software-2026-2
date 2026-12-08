@@ -1,7 +1,7 @@
 # Referências
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.8 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.9 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -112,6 +112,7 @@
 | REF-58 | WHATWG. [Fetch Standard](https://fetch.spec.whatwg.org/). CORS e processamento de requisições feitas pelo browser. | [Seção 4.1 — Browser, servidor web e servidor de aplicação](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) |
 | REF-59 | RESCORLA, E. [RFC 8446 — The Transport Layer Security Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc8446). 2018. Handshake TLS 1.3. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
 | REF-76 | OWASP. [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). Mecanismos de prevenção a CSRF. | [Seção 4.3 — Sessão e manutenção de estado](../arquitetura/4-ambiente-web/Sessao_Estado.md) (#86) |
+| REF-78 | POSTGRESQL GLOBAL DEVELOPMENT GROUP. [PostgreSQL 17 Documentation](https://www.postgresql.org/docs/17/). Tipos de dados, restrições, índices, esquemas e privilégios. | [EOBD](../arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md) (#102), Referências |
 
 ---
 
@@ -167,6 +168,7 @@ Os prompts completos, na ordem em que foram enviados, estão no [Apêndice II](a
 | REF-100 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 (DPac-01 a DPac-03) e aplicar as correções da revisão: interface `ConsultaCiclo` (D-07), módulos da API na Tabela 4 do DPac, citações entre arquivos pelo identificador, nota no ADR-01 e ajustes de leiaute dos diagramas. Questão: Apêndice II, Seção II.11. | [Diagramas de pacotes](../arquitetura/5-modelagem/n2-containers/DPac_Pacotes.md) (#90), Referências; [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 10; [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80), seção 7; [Seção 3](../arquitetura/3-rnf-mecanismos/README.md) (#83), seção 7; [Browser, servidor e HTTP](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) e [Sessão e estado](../arquitetura/4-ambiente-web/Sessao_Estado.md) (#86), seção 9 |
 | REF-101 | ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para revisar as telas do protótipo no Figma, apontando o que faltava nelas e os pontos dos casos de uso ainda não desenhados, a partir da issue #96. Questão: Apêndice II, Seção II.12. | [PIhc-01 a PIhc-31](../arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) (#96), seção 12 |
 | REF-102 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os diagramas DCD-01 a DCD-08 e o dicionário DDC-01 a DDC-08 a partir da issue #99, do modelo ER (#52), do dicionário de dados (#53) e do DPac (#90). Questão: Apêndice II, Seção II.13. | [DCD – Diagramas conceituais](../arquitetura/5-modelagem/n3-componentes/DCD_Diagramas_Conceituais.md) (#99), Referências; [DDC – Dicionários de classes](../arquitetura/5-modelagem/n3-componentes/DDC_Dicionarios_de_Classes.md) (#99), Referências |
+| REF-103 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar o EOBD e os scripts SQL a partir da issue #102, do DDC (#99), das decisões arquiteturais (#80) e do DPac (#90). Questão: Apêndice II, Seção II.14. | [EOBD – Esquemas operacionais](../arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md) (#102), Referências |
 
 ---
 
@@ -195,3 +197,4 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 | 1.6 | 08/12/2026 | Isadora Yasmim da Silva | REF-99: uso de IA nos DPac (#90); DPac acrescentado em "Usada em" da REF-01, REF-26 e REF-30; REF-100: uso de IA na revisão do PR #130 |
 | 1.7 | 08/12/2026 | Júlia de Souza Nascimento | REF-101: uso de IA na revisão das telas do PIhc (#96) |
 | 1.8 | 08/12/2026 | Ana Luísa Pereira dos Santos | REF-102: uso de IA no ECBD (DCD e DDC, #99) |
+| 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | REF-78: documentação do PostgreSQL 17; REF-103: uso de IA no EOBD (#102) |
