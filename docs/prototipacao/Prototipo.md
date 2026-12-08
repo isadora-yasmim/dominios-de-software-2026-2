@@ -2,7 +2,7 @@
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
 **Disciplina:** Domínios de Software (INF0296, 2026/2) · 1ª Etapa: Levantamento de Requisitos
-**Issue:** #50 · **Versão:** 1.3 · **Data:** 18/11/2026
+**Issue:** #50 e #96 · **Versão:** 1.4 · **Data:** 08/12/2026
 **Responsáveis:** Júlia de Souza Nascimento e Verônica Ribeiro Oliveira Palmeira
 **Ferramenta:** Figma
 **Base:** [Lista Geral de Requisitos](../analise/Lista_Geral_Requisitos.md) (#45) e [Diagrama de Casos de Uso](../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md) (#47)
@@ -15,6 +15,7 @@
 | 1.1 | 17/11/2026 | Revisão final (#55): quantidade de telas e fluxos, com a numeração `T-xx` da matriz | Verônica Ribeiro Oliveira Palmeira |
 | 1.2 | 18/11/2026 | Cabeçalho padronizado; seção sobre o papel do protótipo e as limitações conhecidas | Verônica Ribeiro Oliveira Palmeira |
 | 1.3 | 18/11/2026 | Telas T-52 a T-54 (UC-03, UC-04, UC-28); anotações corrigidas no Figma; refinamento visual (seção 3); telas exportadas para [`telas/`](telas/) e galeria (seção 5) | Verônica Ribeiro Oliveira Palmeira |
+| 1.4 | 08/12/2026 | Telas T-55 a T-63 (#96): T-55 a T-62 para os casos de uso sem tela (UC-07, UC-12, UC-18, UC-27, UC-29, UC-30) e T-63 para o cadastro manual do UC-01; campo Assunto na T-46, exigido pelo dicionário de dados; variantes do menu lateral e do cabeçalho para a encarregada de dados na página Componentes | Júlia de Souza Nascimento |
 
 ## Sumário
 
@@ -42,13 +43,14 @@ O protótipo representa os principais fluxos previstos para o sistema, chamado n
 - resultado consolidado com proteção do anonimato;
 - plano de ação, metas de desenvolvimento e histórico de feedbacks;
 - administração de ciclos, questionários, competências e retenção de dados;
+- relato de colega, avaliação da sessão de feedback, check-in, solicitações de titulares, incidentes de segurança e cadastro manual de pessoa (telas da 2ª etapa);
 - versão para celular.
 
 Este artefato documenta o protótipo. Ele não substitui a especificação de requisitos nem representa uma implementação funcional do sistema.
 
 ## 3. Padrão visual
 
-O protótipo usa um sistema visual único, mantido na página Componentes do Figma, com componentes reutilizáveis (menu lateral por perfil, cabeçalho, botões, campos, status, cartões) e variáveis de cor. Em 18/11/2026 o padrão foi refinado para um visual mais sóbrio, sem alterar o conteúdo das telas.
+O protótipo usa um sistema visual único, mantido na página Componentes do Figma, com componentes reutilizáveis (menu lateral por perfil, inclusive o da encarregada de dados, cabeçalho, botões, campos, status, cartões) e variáveis de cor. Em 18/11/2026 o padrão foi refinado para um visual mais sóbrio, sem alterar o conteúdo das telas.
 
 | Elemento | Padrão |
 |---|---|
@@ -61,7 +63,7 @@ O protótipo usa um sistema visual único, mantido na página Componentes do Fig
 
 ## 4. Telas por fluxo
 
-O protótipo tem **54 telas**: 50 na versão web e 4 na versão para celular. A coluna Requisitos de cada tela está no catálogo da [matriz](../analise/Matriz_Rastreabilidade.md#41-catálogo-das-telas) e na anotação da tela no Figma.
+O protótipo tem **63 telas**: 59 na versão web e 4 na versão para celular. A coluna Requisitos de cada tela está no catálogo da [matriz](../analise/Matriz_Rastreabilidade.md#41-catálogo-das-telas) e na anotação da tela no Figma.
 
 | Fluxo | O que mostra | Telas |
 |---|---|---|
@@ -75,6 +77,7 @@ O protótipo tem **54 telas**: 50 na versão web e 4 na versão para celular. A 
 | Painéis da equipe e da organização | Indicadores consolidados, com mínimo de respondentes | T-39, T-40 |
 | Telas complementares | Direitos do titular, registro de fato, pedido de feedback, cadastro, acessibilidade, sessão e notificações | T-41, T-42, T-43, T-44, T-45, T-46, T-47 |
 | Competências e retenção de dados | Competências do cargo, competências específicas e política de retenção (telas criadas em 18/11/2026) | T-52, T-53, T-54 |
+| Telas da 2ª etapa | Relato de colega, avaliação da sessão, check-in, solicitações de titulares, incidente de segurança, execuções da retenção e cadastro manual de pessoa (seção 17 da página Desktop, criadas em 08/12/2026 para o PIhc, #96) | T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63 |
 | Versão para celular | Painel e feedback informal em 390 px, área visível e página inteira | T-48, T-49, T-50, T-51 |
 
 ## 5. Galeria das telas
@@ -301,6 +304,44 @@ Clique na imagem para abrir em tamanho real. Cada legenda traz o perfil, o caso 
 
 <a href="telas/T-54.jpg"><img src="telas/T-54.jpg" width="720" alt="T-54 – Retenção e finalidades"></a>
 
+### Telas da 2ª etapa
+
+**T-55 · Registrar relato de colega** · Gestor · UC-07 · RF-012, RF-018, RF-064, RN-001, RN-009
+
+<a href="telas/T-55.jpg"><img src="telas/T-55.jpg" width="720" alt="T-55 – Registrar relato de colega"></a>
+
+**T-56 · Confirmar relato de colega** · Gestor · UC-07 · RF-012, RN-001
+
+<a href="telas/T-56.jpg"><img src="telas/T-56.jpg" width="720" alt="T-56 – Confirmar relato de colega"></a>
+
+**T-57 · Avaliar sessão de feedback – receptor** · Colaborador · UC-12 · RF-034, RNF-001, RNF-015
+
+<a href="telas/T-57.jpg"><img src="telas/T-57.jpg" width="720" alt="T-57 – Avaliar sessão de feedback – receptor"></a>
+
+**T-58 · Avaliar sessão de feedback – emissor** · Gestor · UC-12 · RF-034, RNF-001, RNF-015
+
+<a href="telas/T-58.jpg"><img src="telas/T-58.jpg" width="720" alt="T-58 – Avaliar sessão de feedback – emissor"></a>
+
+**T-59 · Registrar check-in** · Gestor · UC-18 · RF-018, RF-023, RF-036, RF-041
+
+<a href="telas/T-59.jpg"><img src="telas/T-59.jpg" width="720" alt="T-59 – Registrar check-in"></a>
+
+**T-60 · Solicitações de titulares** · Encarregado · UC-27 · RF-056, RF-061, RNF-005
+
+<a href="telas/T-60.jpg"><img src="telas/T-60.jpg" width="720" alt="T-60 – Solicitações de titulares"></a>
+
+**T-61 · Registrar incidente de segurança** · Encarregado · UC-29 · RF-063
+
+<a href="telas/T-61.jpg"><img src="telas/T-61.jpg" width="720" alt="T-61 – Registrar incidente de segurança"></a>
+
+**T-62 · Retenção – execuções da rotina** · Administrador · UC-30 · RF-062, RN-011, RNF-005
+
+<a href="telas/T-62.jpg"><img src="telas/T-62.jpg" width="720" alt="T-62 – Retenção – execuções da rotina"></a>
+
+**T-63 · Adicionar pessoa** · RH, Administrador · UC-01 · RF-001, RF-003, RN-013, RN-016
+
+<a href="telas/T-63.jpg"><img src="telas/T-63.jpg" width="720" alt="T-63 – Adicionar pessoa"></a>
+
 ### Versão para celular
 
 **T-48 · Início – celular (área visível)** · Colaborador · UC-22 · RF-048, RF-049, RNF-027
@@ -327,4 +368,4 @@ O protótipo é a técnica de validação e de elicitação complementar do [pro
 |---|---|
 | Anotações de 9 telas citavam requisitos diferentes dos da lista geral | Corrigidas no Figma em 18/11/2026, conforme a [matriz](../analise/Matriz_Rastreabilidade.md), seção 4.2. As demais anotações foram completadas com todos os requisitos da tela |
 | RF-005, RF-006 e RF-062, de prioridade Must, não tinham tela | Telas T-52, T-53 e T-54, criadas em 18/11/2026 |
-| Casos de uso sem tela própria | UC-07, UC-12, UC-27 e UC-29 (prioridade Should ou Could); UC-30, rotina automática sem interface; UC-18, cujo requisito Must (RF-023, registro dos indicadores) aparece nas telas T-09 e T-30. Todos continuam rastreados pelo caso de uso e pela entidade ([matriz](../analise/Matriz_Rastreabilidade.md), seção 4.1) |
+| Casos de uso sem tela própria: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30 | Telas T-55 a T-62, criadas em 08/12/2026 (#96), e T-63, do cadastro manual do UC-01. Todo caso de uso tem protótipo; a tabela caso de uso → telas está no [PIhc](../arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) |
