@@ -90,7 +90,7 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | 3 | Stack tecnológica e decisões arquiteturais | 3 | `docs/arquitetura/Decisoes_Arquiteturais.md` (a criar) | #80 |
 | **Seções textuais** |||||
 | 4 | Introdução | 1 | — | #81 |
-| 5 | Stakeholders, preocupações e matriz | 2 | — | #82 |
+| 5 | Stakeholders, preocupações e matriz | 2 | `docs/arquitetura/2-stakeholders/Stakeholders_e_Preocupacoes.md` | #82 |
 | 6 | Requisitos não funcionais (ISO/IEC 25010) e mecanismos arquiteturais | 3 | — | #83 |
 | 7 | Ambiente operacional web: papéis, HTTP, ciclo da requisição, sessão e estado | 4 | — | #84, #85, #86 |
 | **N1 – Contexto** |||||
