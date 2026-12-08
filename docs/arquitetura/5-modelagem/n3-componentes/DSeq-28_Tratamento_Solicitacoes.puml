@@ -1,0 +1,59 @@
+' DSeq-28 – Tratamento das solicitações de titulares (UC-27) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-28_Tratamento_Solicitacoes
+!include ../../templates/estilo.puml
+right footer DSeq-28
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Encarregado (DPO) ou RH" as ENC
+participant "AgendadorComTrava" as AGEND
+participant "API de privacidade" as API
+participant "SegurancaSessaoCsrf" as SEG
+participant "PrivacidadeService" as PRIV
+participant "Repositórios de privacidade" as REPO
+participant "DadosDoTitularService" as TIT
+participant "AuditoriaService" as AUD
+participant "NotificacaoService" as NOT
+
+== Aviso de prazo (rotina agendada) ==
+AGEND -> PRIV : verificarPrazosDasSolicitacoes()
+PRIV -> REPO : ler SolicitacaoTitular que vencem em até 3 dias ou já venceram
+opt há solicitação nessa situação
+  PRIV -> NOT : Notificador: avisar o responsável (ou o encarregado e o RH, se não houver)
+  PRIV -> REPO : registrar o atraso no histórico, sem mudar o prazo original (UC27-D04)
+end
+
+== Tratamento ==
+ENC -> API : abre a fila de solicitações
+API -> SEG : validar sessão e perfil (encarregado ou RH)
+API -> PRIV : listarSolicitacoes()
+PRIV -> REPO : ler SolicitacaoTitular ordenada pelo prazo mais próximo
+API --> ENC : fila com destaque para as que vencem em até 3 dias
+
+ENC -> API : seleciona uma solicitação ABERTA
+API -> PRIV : iniciarAnalise(solicitação)
+PRIV -> REPO : registrar o responsável e mudar para EM_ANALISE
+API --> ENC : detalhe, prazo restante e histórico
+
+opt a solicitação exige agir sobre os dados (correção, anonimização, eliminação)
+  ENC -> API : decide e aplica
+  API -> PRIV : aplicarAcao(solicitação, ação)
+  PRIV -> REPO : ler BloqueioLegal do titular
+  alt há BloqueioLegal sobre os dados
+    PRIV -> REPO : manter o dado e registrar o motivo
+  else sem bloqueio
+    PRIV -> TIT : DadosDoTitular: corrigir, anonimizar ou eliminar
+    PRIV -> AUD : Auditoria.registrar(ANONIMIZACAO ou ELIMINACAO) em RegistroAuditoria
+  end
+end
+
+ENC -> API : registra a resposta ao titular
+API -> PRIV : responder(solicitação, resposta, ATENDIDA ou NEGADA)
+PRIV -> REPO : gravar resposta, status e respondida_em
+PRIV -> NOT : Notificador: avisar o titular de que há resposta
+PRIV -> AUD : Auditoria.registrar(ALTERACAO, SolicitacaoTitular)
+API --> ENC : solicitação encerrada
+@enduml

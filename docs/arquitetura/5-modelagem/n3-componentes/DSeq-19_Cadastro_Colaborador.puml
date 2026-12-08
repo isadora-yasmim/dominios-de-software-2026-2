@@ -1,0 +1,37 @@
+' DSeq-19 – Cadastro manual de colaborador (UC-01) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-19_Cadastro_Colaborador
+!include ../../templates/estilo.puml
+right footer DSeq-19
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "RH ou Administrador" as RH
+participant "API de organização" as API
+participant "SegurancaSessaoCsrf" as SEG
+participant "OrganizacaoService" as ORG
+participant "Repositórios de organização" as REPO
+participant "AuditoriaService" as AUD
+participant "NotificacaoService" as NOT
+
+RH -> API : confirma o cadastro (matrícula, nome, e-mail, datas,\ncargo, equipe, gestor direto e perfis)
+API -> SEG : validar sessão, token CSRF e perfil
+SEG --> API : RH ou ADMINISTRADOR com segundo fator concluído
+API -> ORG : cadastrarColaborador(dados)
+ORG -> REPO : ler Cargo e Equipe ativos
+ORG -> REPO : conferir matrícula e e-mail únicos
+ORG -> REPO : conferir que a hierarquia do gestor direto não forma ciclo
+alt dado inválido, repetido ou ciclo na hierarquia
+  ORG --> API : erro por campo (RNF-021)
+  API --> RH : 422 com o campo e como corrigir
+else dados válidos
+  ORG -> REPO : gravar Colaborador ATIVO (marca menor de 18 anos pela data de nascimento)
+  ORG -> REPO : gravar PerfilColaborador (COLABORADOR e os perfis escolhidos)
+  ORG -> AUD : Auditoria.registrar(CRIACAO, Colaborador)
+  ORG -> NOT : Notificador: enviar o convite de primeiro acesso por e-mail
+  ORG --> API : colaborador cadastrado
+  API --> RH : cadastro confirmado
+end
+@enduml

@@ -1,0 +1,43 @@
+' DSeq-25 – Painel de desenvolvimento do colaborador (UC-22) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-25_Painel_Colaborador
+!include ../../templates/estilo.puml
+right footer DSeq-25
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Colaborador" as COL
+participant "API de análise" as API
+participant "SegurancaSessaoCsrf" as SEG
+participant "AnaliseService" as ANA
+participant "OrganizacaoService" as ORG
+participant "AvaliacaoService" as AVAL
+participant "DesenvolvimentoService" as DES
+participant "FeedbackService" as FEED
+participant "CompetenciaService" as COMP
+
+COL -> API : abre o painel e escolhe o período
+API -> SEG : validar sessão
+SEG --> API : sessão do Colaborador
+API -> ANA : painelDoColaborador(usuário, período)
+ANA -> ORG : OrganizacaoService: escopo do usuário (somente o próprio)
+ANA -> AVAL : AvaliacaoService: ResultadoConsolidado dos CicloAvaliacao com resultados liberados
+AVAL --> ANA : resultados com o mínimo de 3 respondentes (RN-005)
+ANA -> DES : DesenvolvimentoService: Meta, Indicador, MedicaoIndicador e PlanoAcao do período
+ANA -> FEED : FeedbackService: Feedback recebidos, sem identidade de emissor confidencial (RN-004)
+ANA -> COMP : CompetenciaService: Competencia, CargoCompetencia e CompetenciaAtribuida
+ANA -> ANA : montar evolução por competência, pontos fortes e a melhorar,\nmetas, planos, período e número de respostas (RNF-007)
+alt não há dados no período
+  ANA --> API : painel vazio com sugestão de outro período
+else há dados
+  ANA --> API : painel com texto alternativo para cada gráfico (RNF-020)
+end
+API --> COL : painel do período
+
+COL -> API : abre um item (meta, plano ou feedback)
+API -> ANA : detalheDoItem(item)
+ANA -> DES : DesenvolvimentoService ou FeedbackService: detalhe e histórico (RF-048)
+API --> COL : detalhe e histórico do item
+@enduml

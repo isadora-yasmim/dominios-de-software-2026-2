@@ -1,0 +1,55 @@
+' DSeq-21 – Registro de check-in (UC-18) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-21_Registro_CheckIn
+!include ../../templates/estilo.puml
+right footer DSeq-21
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Gestor" as GES
+participant "API de desenvolvimento" as API
+participant "DesenvolvimentoService" as DES
+participant "OrganizacaoService" as ORG
+participant "CompetenciaService" as COMP
+participant "Repositórios de desenvolvimento" as REPO
+participant "NotificacaoService" as NOT
+
+opt o Gestor configura o check-in periódico
+  GES -> API : escolhe o colaborador, a frequência e o Questionario
+  API -> DES : configurarCheckIn(colaborador, frequência, questionário)
+  DES -> ORG : OrganizacaoService: o colaborador é da equipe do Gestor?
+  DES -> REPO : gravar ConfiguracaoCheckIn (SEMANAL, QUINZENAL ou MENSAL)
+end
+
+GES -> API : pede os check-ins previstos
+API -> DES : listarCheckInsPrevistos(gestor)
+DES -> ORG : OrganizacaoService: equipe do Gestor
+DES -> REPO : ler CheckIn previstos (de CicloAvaliacao ou de ConfiguracaoCheckIn)
+API --> GES : lista com data prevista e colaborador
+
+GES -> API : escolhe um check-in
+API -> DES : abrirCheckIn(checkIn)
+DES -> REPO : ler Indicador, Meta e PlanoAcao em andamento do colaborador
+DES -> COMP : CompetenciaService: Pergunta do Questionario do período (diferentes das anteriores)
+API --> GES : indicadores, metas, planos e perguntas
+
+loop a cada campo preenchido
+  GES -> API : salva o rascunho
+  API -> DES : salvarRascunho(checkIn, campo)
+  DES -> REPO : gravar o rascunho
+end
+
+GES -> API : conclui e confirma (RNF-015)
+API -> DES : concluirCheckIn(checkIn, medições, respostas)
+alt o indicador já foi encerrado (ciclo consolidado, DSeq-10 da parte 1)
+  DES --> API : recusa novos valores (UC18-D02)
+  API --> GES : 409 com o motivo
+else indicador aberto
+  DES -> REPO : gravar CheckIn (data_realizada), CheckInMeta e CheckInPlano
+  DES -> REPO : gravar MedicaoIndicador (valor, data e autor; sem valor não vira zero, RN-008)
+  DES -> NOT : Notificador: avisar o colaborador (Notificacao do tipo CHECKIN)
+  API --> GES : check-in registrado
+end
+@enduml

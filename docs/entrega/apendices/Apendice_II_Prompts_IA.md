@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.13 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.14 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -661,43 +661,36 @@ corrija os pontos maiores e o que a veronica pediu, além disso resolva os confl
 
 ---
 
-## II.19 Diagramas de sequência de operações de classe (#104)
-<!-- sessao: eb42af56-ebfe-40f6-a5de-bef1c760cf3c -->
+## II.19 DSeq entre componentes, parte 2 (#101)
+<!-- sessao: session_01AMqANZHeFXSFPFoo2iLFPZ -->
 
 | Campo | Valor |
 |---|---|
 | Referência | REF-108 |
-| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Sonnet 5.5. https://claude.com/claude-code |
 | Data de acesso | 08 dez. 2026 |
-| Integrante | Isadora Yasmim da Silva |
-| Artefato | DSeq-31 a DSeq-33 (`docs/arquitetura/5-modelagem/n4-codigo/DSeq-31_Registrar_Feedback.puml`, `DSeq-32_Responder_Avaliacao.puml`, `DSeq-33_Consolidar_Resultados_Ciclo.puml`, imagens em `img/` e `DSeq_Operacoes_de_Classe.md`); DCla-08 e DCla-11 (`DCla_Backend.puml`, `DCla_Backend.md` e imagens) |
-| O que a IA fez | Leu a issue #104, os DCla do backend (#103), os casos de uso UC-08, UC-14 e UC-16, o ADR-10, o DDC (#99) e os DSeq entre componentes do PR #141 (#100), criou a branch da issue a partir da `origin/main` e redigiu os três diagramas de sequência das operações `registrarFeedback`, `responderAvaliacao` e `consolidarResultadosCiclo` em PlantUML, com as classes do componente, as chamadas a outros componentes, as transações e as exceções com o status HTTP, e a descrição com os insumos para os contratos (#105), as decisões D-01 a D-09 e as inconsistências I-01 a I-04. Acrescentou ao DCla-11 a operação `medicoesDoCiclo` e ao DCla-08 os parâmetros `questionarios` e `medicoes` de `ConsolidadorResultados.consolidar`, e gerou as imagens com o PlantUML 1.2026.10 (mensagem 1). Depois, registrou a mensagem 2 nesta seção, fez o commit e abriu o PR da issue (mensagem 2). Por fim, aplicou a revisão da Verônica no PR #143: mesclou a `main` com o PR #141, resolveu os conflitos em `Referencias.md` (REF-01, REF-26 e REF-55 com as duas listas de "Usada em"; versão 1.12) e no Apêndice II (versão 1.14) e ligou a citação dos DSeq entre componentes ao arquivo já mesclado (mensagem 3). Depois, respondeu no PR #143 o comentário da revisora, dizendo como cada ponto foi atendido (mensagem 4) |
+| Integrante | Ana Luísa Pereira dos Santos |
+| Artefato | DSeq-15 a DSeq-29 e `DSeq_Componentes_Parte_2.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; linha 16 do `README.md` |
+| O que a IA fez | Leu o guia de padrões, os DCmp, o DDC, o EOBD, os ADR-06 a ADR-13 e os casos de uso UC-01, UC-02, UC-18 a UC-23, UC-25, UC-27 e UC-30. Propôs os 15 diagramas de sequência entre componentes (login em quatro diagramas, organização, desenvolvimento, painéis e privacidade), escreveu o código PlantUML, gerou as imagens e a descrição consolidada e montou a tabela de cobertura das classes do ECBD. Apontou na descrição as pendências que dependem do grupo |
 
 **Mensagem 1**
 
 ```text
-implemente a issue 104
+DSeq entre componentes – Autenticação, organização, planos, painéis e LGPD
+ #101
+
+Login com verificação em duas etapas;
+Cadastro e importação por planilha (UC-01, UC-02);
+Criar e acompanhar plano de ação, metas e check-in (UC-18 a UC-21);
+Consultar painéis (UC-22, UC-23);
+Pedido de titular e aplicação da política de retenção (UC-25, UC-27, UC-30);
+Toda classe do ECBD aparece em algum DSeq (consistência, item e) – conferir junto com DSeq entre componentes – Feedback e ciclo de avaliação #100.
+
+Artefato: DSeq entre componentes – parte 2.
+Autor(a): Ana Luísa Pereira dos Santos · Revisor(a): Davi Augusto Ferreira de Carvalho
+
+vamos fazer essa
 ```
-
-**Mensagem 2** (resposta à pergunta "Quer que eu faça o commit e abra o PR com `Closes #104`, com a Verônica como revisora?")
-
-```text
-sim, pode fazer o commit e abrir o PR
-```
-
-**Mensagem 3**
-
-```text
-arrume o que a veronica pediu e os conflitos
-```
-
-**Mensagem 4**
-
-```text
-sim, responda o comentário da veronica
-```
-
----
 
 ## Histórico de revisões
 
@@ -717,4 +710,4 @@ sim, responda o comentário da veronica
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
 | 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.16 e II.18: diagramas de classes dos componentes e revisão do PR #140 (issue #103) |
 | 1.13 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.17: diagramas de sequência entre componentes, parte 1, e ajustes da revisão do PR #141 (issue #100) |
-| 1.14 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.19: diagramas de sequência de operações de classe (issue #104) |
+| 1.14 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.19: DSeq entre componentes, parte 2 (issue #101) |

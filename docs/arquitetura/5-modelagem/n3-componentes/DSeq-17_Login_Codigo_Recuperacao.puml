@@ -1,0 +1,36 @@
+' DSeq-17 – Login: código de recuperação · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-17_Login_Codigo_Recuperacao
+!include ../../templates/estilo.puml
+right footer DSeq-17
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Usuário" as U
+participant "API de organização" as API
+participant "SegurancaSessaoCsrf" as SEG
+participant "AuthService" as AUTH
+participant "Repositórios de organização" as REPO
+
+U -> API : informa um código de recuperação (T-02)
+API -> SEG : validar sessão e token CSRF
+SEG --> API : sessão do Colaborador com segundo fator pendente
+API -> AUTH : verificarCodigoRecuperacao(sessão, código)
+AUTH -> REPO : ler Colaborador e os códigos de recuperação ainda não usados
+REPO --> AUTH : Colaborador e hashes dos códigos
+alt conta em espera
+  AUTH --> API : recusado, informa a espera restante
+  API --> U : 401 com o tempo de espera
+else o hash do código confere com um código não usado
+  AUTH -> REPO : marcar o código como usado (uso único)
+  AUTH -> REPO : zerar falhas_login_consecutivas e login_bloqueado_ate
+  AUTH -> SEG : elevarSessao (novo identificador, segundoFatorConcluido = verdadeiro)
+  SEG --> AUTH : novo identificador opaco
+  API --> U : novo cookie SESSION e acesso concedido
+else nenhum código confere
+  AUTH -> REPO : somar 1 em falhas_login_consecutivas e\ndefinir login_bloqueado_ate (30 s até 1 h)
+  API --> U : 401 código inválido
+end
+@enduml
