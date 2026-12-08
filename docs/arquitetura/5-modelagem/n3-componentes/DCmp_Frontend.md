@@ -1,7 +1,7 @@
 # Diagramas de componentes do frontend
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #98 · **Autora:** Júlia de Souza Nascimento · **Revisora:** Isadora Yasmim da Silva
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #98 · **Autora:** Júlia de Souza Nascimento · **Revisora:** Isadora Yasmim da Silva
 
 | Item | Descrição |
 |---|---|
@@ -64,7 +64,7 @@ Cada área tem um componente `Rotas<Area>`, que registra as rotas da área no ro
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-01, ADR-02, ADR-08, ADR-09; RF-003, RF-040; RNF-006, RNF-012, RNF-021, RNF-028; UC-31; T-47; PIhc-31; DPac-03, DImp-01, DCmp-01, DCmp-08, DCmp-09 |
 | Fonte | [`DCmp-11_Nucleo.puml`](DCmp-11_Nucleo.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 1 – Componentes do pacote `nucleo` (DCmp-11).**
 
@@ -85,7 +85,7 @@ O `nucleo` é a base comum da SPA. O `ClienteApi` é a única saída para a rede
 | `ClienteApi` | Faz as chamadas HTTPS à API `/api/v1` com o cookie de sessão do mesmo domínio; envia o cabeçalho `X-XSRF-TOKEN` em `POST`, `PUT`, `PATCH` e `DELETE` (ADR-08); converte as respostas de erro no formato *Problem Details* em mensagens para a tela (RNF-021); ao receber `401`, publica um evento interno de sessão expirada, consumido pela `SessaoUsuario`, que limpa o estado e inicia o fluxo de login | — |
 | `SessaoUsuario` | Guarda em memória o usuário, os perfis acumulados (RF-003) e se o segundo fator foi concluído, a partir da sessão consultada na API de organização (DCmp-01). Ao expirar a sessão (1 h de inatividade ou 24 h, RNF-006), limpa o estado e leva ao login guardando a rota de volta; o rascunho já está no servidor (RNF-012) | — |
 | `Roteador` | Registra as rotas que cada área informa, carrega as telas sob demanda e aplica a guarda de rota por perfil, só por usabilidade (ADR-09) | — |
-| `LeiauteAplicacao` | Cabeçalho, menu lateral por perfil (inclusive o da encarregada de dados), área de conteúdo e links fixos para o aviso de privacidade (RF-053) e para a declaração de acessibilidade (T-45) | Todas as telas autenticadas |
+| `LeiauteAplicacao` | Cabeçalho, menu lateral por perfil (inclusive o do Encarregado (DPO)), área de conteúdo e links fixos para o aviso de privacidade (T-04, RF-053) e para a declaração de acessibilidade (T-45), que levam à rota pelo `Roteador` | Todas as telas autenticadas |
 | `CentralNotificacoes` | Lista as notificações internas, com o contador de não lidas no cabeçalho, e marca como lidas pela API de notificação (DCmp-08) | T-47 (PIhc-31) |
 
 ### Interfaces
@@ -95,7 +95,7 @@ O `nucleo` é a base comum da SPA. O `ClienteApi` é a única saída para a rede
 | Direção | Interface | Contrato | Fornecedor |
 |---|---|---|---|
 | Fornecida | `ClienteApi` | Um cliente tipado por módulo da API (organização, competências, feedback, avaliação, desenvolvimento, análise, privacidade e notificação), gerado do OpenAPI 3 | `ClienteApi` |
-| Fornecida | `Sessao` | Consulta do usuário conectado, perfis e situação do segundo fator; a própria `SessaoUsuario` executa o carregamento ou recarregamento após a autenticação | `SessaoUsuario` |
+| Fornecida | `Sessao` | Consulta do usuário conectado, perfis e situação do segundo fator, só para leitura das telas; a própria `SessaoUsuario` carrega ou recarrega a sessão depois da autenticação | `SessaoUsuario` |
 | Fornecida | `Navegacao` | Registro das rotas de uma área (com os perfis que as veem) e navegação entre áreas | `Roteador` |
 | Requerida | API REST `/api/v1` (OpenAPI 3) | Endpoints dos componentes "API de ..." dos DCmp-01 a DCmp-08; sessão e CSRF validados por `SegurancaSessaoCsrf` (DCmp-09) | `trilha-api` (DImp-01) |
 | Requerida | `ComponentesVisuais` | Componentes visuais do leiaute e da central de notificações | `componentes` (DCmp-12) |
@@ -104,6 +104,7 @@ O `nucleo` é a base comum da SPA. O `ClienteApi` é a única saída para a rede
 
 - **Tipos gerados do OpenAPI.** O ADR-02 cita essa possibilidade. Ela foi adotada para que uma mudança no contrato da API apareça como erro de compilação na SPA, e não como erro em produção (RNF-028).
 - **Mensagens de erro.** O `ClienteApi` traduz o *Problem Details* (ADR-01) em mensagem e, quando há, em erro por campo, que o `CampoFormulario` (DCmp-12) mostra junto do campo (RNF-021).
+- **Quantidade de elementos.** O diagrama tem dez elementos principais (cinco componentes e cinco interfaces), um acima do limite de 7 ± 2. As três interfaces fornecidas (`ClienteApi`, `Sessao` e `Navegacao`) são as que os DCmp-13 a DCmp-19 usam, e a API REST e os `ComponentesVisuais` são as dependências externas do pacote; por isso nenhuma foi retirada. Para não carregar a figura, o uso dos `ComponentesVisuais` aparece como uma única dependência do pacote, como nas áreas.
 - **Rascunho.** Não há componente de rascunho no `nucleo`. Cada formulário que tem rascunho (feedback, resposta de avaliação, check-in) chama o endpoint de rascunho do seu módulo pelo `ClienteApi` a cada campo alterado, e mostra o `IndicadorSalvamento` (DCmp-12).
 
 ### Rastreabilidade
@@ -199,7 +200,7 @@ O pacote reúne os componentes visuais do sistema visual do protótipo. Eles nã
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-07, ADR-08, ADR-13; RF-003, RF-064, RF-065, RN-009; RNF-006, RNF-021, RNF-022; T-01, T-02, T-03, T-45; DPac-03, DCmp-01, DCmp-11 |
 | Fonte | [`DCmp-13_Acesso.puml`](DCmp-13_Acesso.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 3 – Componentes da área `acesso` (DCmp-13).**
 
@@ -229,7 +230,6 @@ A área tem as telas que vêm antes da sessão. O login e a verificação em dua
 | Direção | Interface | Contrato | Fornecedor |
 |---|---|---|---|
 | Requerida | `ClienteApi` | API de organização: autenticação, segundo fator e URL configurada do canal de denúncias | `nucleo` (DCmp-11) |
-| Requerida | `Sessao` | Carregar a sessão depois do segundo fator | `nucleo` (DCmp-11) |
 | Requerida | `Navegacao` | Registro das rotas públicas e ida à rota de volta depois do login | `nucleo` (DCmp-11) |
 | Requerida | `ComponentesVisuais` | Campos, mensagens e botões | `componentes` (DCmp-12) |
 
@@ -264,7 +264,7 @@ A área tem as telas que vêm antes da sessão. O login e a verificação em dua
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-09; RF-001, RF-002, RF-003, RF-005 a RF-009; RN-013, RN-014, RN-016; UC-01 a UC-05; T-37, T-44, T-52, T-53, T-63; PIhc-01 a PIhc-05; DPac-03, DCmp-01, DCmp-02, DCmp-11 |
 | Fonte | [`DCmp-14_Administracao.puml`](DCmp-14_Administracao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 4 – Componentes da área `administracao` (DCmp-14).**
 
@@ -327,7 +327,7 @@ A área reúne as telas de configuração usadas por RH, Administrador e Gestor.
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-02, ADR-10; RF-011 a RF-021, RF-031, RF-034, RF-037 a RF-039, RF-048, RF-064; RN-001 a RN-004, RN-009; RNF-012, RNF-013, RNF-015, RNF-024, RNF-027; UC-06 a UC-12, UC-22; T-08 a T-13, T-25, T-26, T-42, T-43, T-46, T-50, T-51, T-55 a T-58; PIhc-06 a PIhc-12, PIhc-22; DPac-03, DCmp-03, DCmp-06, DCmp-11 |
 | Fonte | [`DCmp-15_Feedback.puml`](DCmp-15_Feedback.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 5 – Componentes da área `feedback` (DCmp-15).**
 
@@ -347,9 +347,9 @@ No feedback formal (T-09), a lista de ciclos e objetivos vem da própria API de 
 
 | Componente | Responsabilidade | Telas (PIhc) |
 |---|---|---|
-| `RotasFeedback` | Registra as rotas da área e leva, pela `Navegacao`, ao plano de ação oferecido depois do envio (T-13) | — |
+| `RotasFeedback` | Registra as rotas da área | — |
 | `FatosERelatos` | Registro do fato observado pelo próprio colaborador e do relato de colega pelo gestor, com a confirmação do relato; o relato mostra o atalho para o canal de denúncias (RF-064) | T-42, T-55, T-56 (PIhc-06, PIhc-07) |
-| `FormularioFeedback` | Feedback informal e formal, no computador e no celular: fato obrigatório, competências, visibilidade, rascunho a cada campo, alerta de termo ofensivo e confirmação do envio | T-08 a T-13, T-50, T-51 (PIhc-08) |
+| `FormularioFeedback` | Feedback informal e formal, no computador e no celular: fato obrigatório, competências, visibilidade, rascunho a cada campo, alerta de termo ofensivo e confirmação do envio; depois do envio (T-13), leva pela `Navegacao` ao plano de ação (T-20), passando o feedback de origem | T-08 a T-13, T-50, T-51 (PIhc-08) |
 | `PedidoDeFeedback` | Pedido de feedback fora do ciclo, com tema e prazo | T-43 (PIhc-09) |
 | `FeedbacksRecebidosEEnviados` | Lista e detalhe do feedback, com as versões e a réplica do receptor | T-25, T-26 (PIhc-10, PIhc-22) |
 | `SessoesDeFeedback` | Agendamento da sessão e avaliação da sessão pelo receptor e pelo emissor | T-46, T-57, T-58 (PIhc-11, PIhc-12) |
@@ -398,7 +398,7 @@ No feedback formal (T-09), a lista de ciclos e objetivos vem da própria API de 
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-02, ADR-10; RF-019, RF-022 a RF-030, RF-032, RF-033, RF-035, RF-040; RN-003, RN-004, RN-005, RN-007, RN-008; RNF-005, RNF-007, RNF-012, RNF-014, RNF-015; UC-13 a UC-17, UC-22; T-14 a T-19, T-28 a T-36, T-38; PIhc-13 a PIhc-17; DPac-03, DCmp-04, DCmp-11 |
 | Fonte | [`DCmp-16_Avaliacao.puml`](DCmp-16_Avaliacao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 6 – Componentes da área `avaliacao` (DCmp-16).**
 
@@ -416,7 +416,7 @@ Todas as telas usam a API de avaliação (DCmp-04). O planejamento usa o `Assist
 
 | Componente | Responsabilidade | Telas (PIhc) |
 |---|---|---|
-| `RotasAvaliacao` | Registra as rotas da área por perfil (Gestor e RH para planejar e acompanhar; avaliador convidado para responder) | — |
+| `RotasAvaliacao` | Registra as rotas da área por perfil (Gestor e RH para planejar e acompanhar; RH para moderar, T-38; avaliador convidado para responder; avaliado para ver o resultado, T-19) | — |
 | `PlanejamentoDoCiclo` | Assistente de seis etapas: dados gerais, objetivos e indicadores, competências e questionário, modalidades e privacidade, participantes e datas, revisão e abertura | T-29 a T-34 (PIhc-13) |
 | `AcompanhamentoDoCiclo` | Lista de ciclos, participação por avaliado sem mostrar quem respondeu nas modalidades confidenciais e anônimas, lembrete aos pendentes e encerramento com confirmação | T-28, T-35, T-36 (PIhc-13, PIhc-15, PIhc-16) |
 | `RespostaDeAvaliacao` «confidencial» | Avaliações pendentes, resposta nos modos confidencial e anônimo com rascunho, confirmação e envio | T-14 a T-18 (PIhc-14) |
@@ -465,7 +465,7 @@ Todas as telas usam a API de avaliação (DCmp-04). O planejamento usa o `Assist
 | Revisora | Isadora Yasmim da Silva |
 | Referências | RF-023, RF-036, RF-041 a RF-043, RF-046, RF-047; RN-006; RNF-012; UC-18 a UC-21; T-20 a T-24, T-59, T-64; PIhc-18 a PIhc-21; DPac-03, DCmp-05, DCmp-11 |
 | Fonte | [`DCmp-17_Desenvolvimento.puml`](DCmp-17_Desenvolvimento.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 7 – Componentes da área `desenvolvimento` (DCmp-17).**
 
@@ -528,7 +528,7 @@ Todas as telas usam a API de desenvolvimento (DCmp-05). O plano de ação pode s
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-09; RF-044, RF-048 a RF-051; RN-005; RNF-005, RNF-007, RNF-020, RNF-027; UC-22 a UC-24; T-05, T-06, T-07, T-27, T-39, T-40, T-48, T-49; PIhc-22 a PIhc-24; DPac-03, DCmp-06, DCmp-11 |
 | Fonte | [`DCmp-18_Paineis.puml`](DCmp-18_Paineis.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 8 – Componentes da área `paineis` (DCmp-18).**
 
@@ -591,7 +591,7 @@ Todas as telas são de leitura e usam a API de análise (DCmp-06), que é soment
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-12; RF-053 a RF-063; RN-011, RN-012; RNF-005; UC-25 a UC-30; T-04, T-41, T-54, T-60, T-61, T-62; PIhc-25 a PIhc-30; DPac-03, DCmp-07, DCmp-11 |
 | Fonte | [`DCmp-19_Privacidade.puml`](DCmp-19_Privacidade.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 9 – Componentes da área `privacidade` (DCmp-19).**
 
@@ -601,7 +601,7 @@ Fonte: elaborado pelo grupo (2026), com base no DPac-03 e no PIhc.
 
 ### Descrição
 
-Todas as telas usam a API de privacidade (DCmp-07). A área serve a colaborador, RH, Encarregado (DPO) e Administrador: o colaborador usa o aviso e seus dados; RH e Encarregado usam a fila de solicitações; o Encarregado registra incidentes; o Administrador consulta retenção, finalidades e execuções.
+Todas as telas usam a API de privacidade (DCmp-07). A área serve a colaborador, RH, Encarregado (DPO) e Administrador: o colaborador usa o aviso e seus dados; RH e Encarregado (DPO) usam a fila de solicitações; o Encarregado (DPO) registra incidentes; o Administrador consulta retenção, finalidades e execuções.
 
 ### Componentes
 
@@ -612,7 +612,7 @@ Todas as telas usam a API de privacidade (DCmp-07). A área serve a colaborador,
 | `RotasPrivacidade` | Registra as rotas por perfil; o `Roteador` leva à T-04 no primeiro acesso e quando há nova versão do aviso; mantém T-60 para RH e Encarregado (DPO), T-61 para Encarregado (DPO) e T-62 para Administrador | — |
 | `AvisoPrimeiroAcesso` | Aviso de como os dados são tratados e registro da ciência do colaborador | T-04 (PIhc-25, PIhc-26) |
 | `MeusDados` | Direitos do titular (acesso, correção, portabilidade, eliminação) e consentimentos | T-41 (PIhc-25, PIhc-26) |
-| `SolicitacoesDeTitulares` | Fila de solicitações, com os status do dicionário de dados e o atendimento pela encarregada | T-60 (PIhc-27) |
+| `SolicitacoesDeTitulares` | Fila de solicitações, com os status do dicionário de dados e o atendimento pelo Encarregado (DPO) | T-60 (PIhc-27) |
 | `IncidentesDeSeguranca` | Registro do incidente de segurança e dos titulares afetados | T-61 (PIhc-29) |
 | `RetencaoEFinalidades` | Prazos de retenção e finalidades por categoria de dado e execuções da rotina de retenção | T-54, T-62 (PIhc-28, PIhc-30) |
 
@@ -750,3 +750,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | Versão | Data | Autora | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Júlia de Souza Nascimento | Versão inicial dos DCmp-11 a DCmp-19 (issue #98) |
+| 1.1 | 08/12/2026 | Júlia de Souza Nascimento | Correções da revisão do PR #138: interfaces fornecidas de volta ao DCmp-11 e links fixos do leiaute pelo `Roteador`; `Sessao` só para leitura (DCmp-13); seta `carrega sob demanda` nas áreas; perfis no DCmp-14, DCmp-16 e DCmp-19; navegação ao plano de ação pelo `FormularioFeedback`; grafia "Encarregado (DPO)"; imagens geradas de novo |
