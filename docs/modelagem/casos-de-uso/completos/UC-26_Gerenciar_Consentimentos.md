@@ -1,9 +1,17 @@
 # UC-26 Gerenciar consentimentos
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.0 · **Data:** 08/12/2026
-**Responsável:** Verônica Ribeiro Oliveira Palmeira
+**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.1 · **Data:** 08/12/2026
+**Responsável:** Verônica Ribeiro Oliveira Palmeira · **Revisora:** Ana Luísa Pereira dos Santos
 **Prioridade:** Must · **Área:** Privacidade (LGPD) · [Diagrama](../Diagrama_Casos_de_Uso.md#46-privacidade-lgpd) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
+
+
+## Histórico de revisões
+
+| Versão | Data | Descrição | Autora |
+|---|---|---|---|
+| 1.0 | 08/12/2026 | Versão inicial | Verônica Ribeiro Oliveira Palmeira |
+| 1.1 | 08/12/2026 | Ajustes da revisão (#95): DS-05 retirada das decisões aplicadas, porque o tempo de sessão vale para todos os casos de uso e não é específico deste; DS-07 ligada à variação de uso por navegador (seção 10) | Verônica Ribeiro Oliveira Palmeira |
 
 ---
 
@@ -88,7 +96,7 @@ Objetivo do usuário.
 
 ## 10. Lista de variações de tecnologia e dados
 
-1. Canal web em navegador (RNF-030).
+1. Canal web em navegador, em computador ou celular (RNF-030, DS-07).
 2. Persistência do consentimento com versionamento de termo (RF-055).
 3. Notificação opcional de confirmação dentro do sistema.
 
@@ -113,5 +121,5 @@ Baixa a média. Ocorre no primeiro acesso e quando o titular decide rever prefer
 | Regras de negócio | RN-012, RN-013 |
 | Entidades do modelo ER | `Consentimento`, `TermoConsentimento`, `RegistroAuditoria`, `Colaborador` |
 | Casos de uso relacionados | UC-25 (origem de direitos), UC-27 (pedidos de titular), UC-28 (configuração de finalidades e termos) |
-| Decisões aplicadas | DS-05, DS-07, DS-10 |
+| Decisões aplicadas | DS-07, DS-10 (especificação suplementar) |
 | Fontes | [Lista geral de requisitos](../../../analise/Lista_Geral_Requisitos.md), RF-053, RF-055, RN-012 |

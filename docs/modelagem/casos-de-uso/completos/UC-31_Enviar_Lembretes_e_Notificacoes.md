@@ -1,9 +1,17 @@
 # UC-31 Enviar lembretes e notificações
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.0 · **Data:** 08/12/2026
-**Responsável:** Verônica Ribeiro Oliveira Palmeira
+**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.1 · **Data:** 08/12/2026
+**Responsável:** Verônica Ribeiro Oliveira Palmeira · **Revisora:** Ana Luísa Pereira dos Santos
 **Prioridade:** Should · **Área:** Rotinas automáticas · [Diagrama](../Diagrama_Casos_de_Uso.md#47-rotinas-automáticas) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
+
+
+## Histórico de revisões
+
+| Versão | Data | Descrição | Autora |
+|---|---|---|---|
+| 1.0 | 08/12/2026 | Versão inicial | Verônica Ribeiro Oliveira Palmeira |
+| 1.1 | 08/12/2026 | Ajustes da revisão (#95): histórico de revisões e revisora no cabeçalho | Verônica Ribeiro Oliveira Palmeira |
 
 ---
 

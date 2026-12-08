@@ -1,9 +1,17 @@
 # UC-30 Aplicar política de retenção
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.0 · **Data:** 08/12/2026
-**Responsável:** Verônica Ribeiro Oliveira Palmeira
+**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.1 · **Data:** 08/12/2026
+**Responsável:** Verônica Ribeiro Oliveira Palmeira · **Revisora:** Ana Luísa Pereira dos Santos
 **Prioridade:** Must · **Área:** Rotinas automáticas · [Diagrama](../Diagrama_Casos_de_Uso.md#47-rotinas-automáticas) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
+
+
+## Histórico de revisões
+
+| Versão | Data | Descrição | Autora |
+|---|---|---|---|
+| 1.0 | 08/12/2026 | Versão inicial | Verônica Ribeiro Oliveira Palmeira |
+| 1.1 | 08/12/2026 | Ajustes da revisão (#95): RNF-011 mantido só com a ligação da DS-09 (backups como categoria da política) e explicitado nos requisitos especiais; acrescentados RNF-032 (registros de acesso) e a guarda mínima do registro de incidente (RF-063) | Verônica Ribeiro Oliveira Palmeira |
 
 ---
 
@@ -80,6 +88,9 @@ Objetivo do usuário.
 | Exceção legal | Bloqueio judicial impede eliminação automática (RF-062) |
 | Auditoria | Execução e resultados rastreáveis (RNF-005) |
 | Segurança operacional | Rotina roda com credenciais técnicas controladas e sem expor conteúdo em logs |
+| Cópias de segurança | Os backups são uma categoria da política de retenção: o dado eliminado deixa de existir nos backups quando termina o prazo de guarda deles (DS-09; RNF-011, RF-062) |
+| Registros de acesso | Se o sistema for operado como serviço, a categoria de registros de acesso não é eliminada antes de 6 meses (RNF-032; `CategoriaDado.prazo_retencao_meses`) |
+| Registros de incidente | O registro de incidente não é eliminado antes da sua data de guarda, de no mínimo 5 anos (RF-063; UC29-D04) |
 
 ## 10. Lista de variações de tecnologia e dados
 
@@ -103,10 +114,10 @@ Alta e periódica. É rotina automática recorrente durante toda a vida do siste
 
 | Tipo | Itens |
 |---|---|
-| Requisitos funcionais | RF-062 |
-| Requisitos não funcionais | RNF-005, RNF-011, RNF-031, RNF-034 |
+| Requisitos funcionais | RF-062; RF-063 (guarda do registro de incidente) |
+| Requisitos não funcionais | RNF-005, RNF-011 (backups, pela DS-09), RNF-031, RNF-032, RNF-034 |
 | Regras de negócio | RN-011 |
-| Entidades do modelo ER | `CategoriaDado`, `BloqueioLegal`, `RegistroAuditoria`, `ConfiguracaoOrganizacao` |
-| Casos de uso relacionados | UC-28 (configura política), UC-25/UC-27 (pedidos de titular) |
-| Decisões aplicadas | DS-10 |
+| Entidades do modelo ER | `CategoriaDado`, `BloqueioLegal`, `RegistroAuditoria`, `ConfiguracaoOrganizacao`, `IncidenteSeguranca` |
+| Casos de uso relacionados | UC-28 (configura política), UC-25/UC-27 (pedidos de titular), UC-29 (guarda do registro de incidente) |
+| Decisões aplicadas | DS-09, DS-10 (especificação suplementar); UC29-D04 |
 | Fontes | [Lista geral de requisitos](../../../analise/Lista_Geral_Requisitos.md), RF-062, RN-011 |

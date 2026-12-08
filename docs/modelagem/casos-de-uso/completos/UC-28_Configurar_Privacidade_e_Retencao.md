@@ -1,9 +1,17 @@
 # UC-28 Configurar privacidade e retenção
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.0 · **Data:** 08/12/2026
-**Responsável:** Verônica Ribeiro Oliveira Palmeira
+**Formato:** completo (Larman, cap. 6) · **Issue:** #95 · **Versão:** 1.1 · **Data:** 08/12/2026
+**Responsável:** Verônica Ribeiro Oliveira Palmeira · **Revisora:** Ana Luísa Pereira dos Santos
 **Prioridade:** Must · **Área:** Privacidade (LGPD) · [Diagrama](../Diagrama_Casos_de_Uso.md#46-privacidade-lgpd) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
+
+
+## Histórico de revisões
+
+| Versão | Data | Descrição | Autora |
+|---|---|---|---|
+| 1.0 | 08/12/2026 | Versão inicial | Verônica Ribeiro Oliveira Palmeira |
+| 1.1 | 08/12/2026 | Ajustes da revisão (#95): DS-07 ligada à variação de uso por navegador (seção 10), com o RNF-030 na rastreabilidade | Verônica Ribeiro Oliveira Palmeira |
 
 ---
 
@@ -87,7 +95,7 @@ Objetivo do usuário.
 
 ## 10. Lista de variações de tecnologia e dados
 
-1. Configuração via interface web administrativa (T-54).
+1. Configuração via interface web administrativa (T-54), em navegador, em computador ou celular (RNF-030, DS-07).
 2. Exportação de inventário em formato estruturado para apoio ao RIPD.
 3. Aplicação automática posterior pelo UC-30.
 
@@ -108,9 +116,9 @@ Baixa. Normalmente ocorre na implantação, em mudanças legais/políticas inter
 | Tipo | Itens |
 |---|---|
 | Requisitos funcionais | RF-053, RF-054, RF-062 |
-| Requisitos não funcionais | RNF-001, RNF-005, RNF-016, RNF-031, RNF-034 |
+| Requisitos não funcionais | RNF-001, RNF-005, RNF-016, RNF-030, RNF-031, RNF-034 |
 | Regras de negócio | RN-011, RN-012, RN-013 |
 | Entidades do modelo ER | `CategoriaDado`, `CompartilhamentoDados`, `BloqueioLegal`, `ConfiguracaoOrganizacao`, `RegistroAuditoria` |
 | Casos de uso relacionados | UC-25, UC-27, UC-30 |
-| Decisões aplicadas | DS-07, DS-10 |
+| Decisões aplicadas | DS-07, DS-10 (especificação suplementar) |
 | Fontes | [Lista geral de requisitos](../../../analise/Lista_Geral_Requisitos.md), RF-054, RF-062, RN-011 |
