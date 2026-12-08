@@ -1,7 +1,7 @@
 # Planejamento da 2ª etapa e tabela de autoria e revisão
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado · **Prazo:** 08/12/2026
-**Versão:** 1.3 · **Issue:** #78 · **Autora:** Isadora Yasmim da Silva · **Revisor(a):** Júlia de Souza Nascimento
+**Versão:** 1.4 · **Issue:** #78 · **Autora:** Isadora Yasmim da Silva · **Revisor(a):** Júlia de Souza Nascimento
 
 | Item | Descrição |
 |---|---|
@@ -27,7 +27,7 @@ A revisão de cada item é feita no pull request da issue correspondente: o revi
 
 ## 2. Critérios da distribuição
 
-1. **Carga equilibrada:** cada integrante soma entre 13 e 14 itens, como autor ou como revisor.
+1. **Carga equilibrada:** no planejamento, cada integrante somava entre 13 e 14 itens, como autor ou como revisor. A seção 3 registra quem de fato revisou cada item no PR; os totais reais estão na seção 4.2.
 2. **Revisor que conhece o artefato vizinho:** sempre que possível, o revisor é autor de um artefato que precisa ser coerente com o revisado, para que a revisão confira também o checklist de consistência (Apêndice 2 do enunciado). Exemplos: o autor do DImp revisa o DPac; o autor dos DSeq de operação revisa os contratos; quem fez o dicionário de dados na 1ª etapa revisa os protótipos.
 3. **Revisão cruzada entre os níveis do C4:** quem modela um nível revisa o nível vizinho, o que ajuda a manter os componentes coerentes entre DImp, DPac, DCmp e DCla.
 
@@ -41,15 +41,15 @@ Os identificadores seguem a convenção que será fixada no guia de padrões (#7
 |---|---|---|---|---|---|
 | **Planejamento e padrões** ||||||
 | #78 | Planejamento da 2ª etapa e tabela de autoria e revisão (este documento) | Após os apêndices | Isadora | Júlia | Consolida o PDF que recebe a tabela |
-| #79 | Guia de padrões da arquitetura (`Padroes.md`) | — (uso interno) | Davi | Isadora | Aplica os padrões no DPac, DCmp e DCla |
-| #80 | Decisões arquiteturais e stack (`Decisoes_Arquiteturais.md`) | 3 | Isadora | Verônica | Autora dos RNF e mecanismos (seção 3) |
+| #79 | Guia de padrões da arquitetura (`Padroes.md`) | — (uso interno) | Davi | Júlia | Revisão assumida por Júlia no PR #117; a Isadora estava prevista |
+| #80 | Decisões arquiteturais e stack (`Decisoes_Arquiteturais.md`) | 3 | Isadora | Júlia | Revisão assumida por Júlia no PR #115; a Verônica estava prevista |
 | **Seções textuais** ||||||
 | #81 | Seção 1 – Introdução | 1 | Ana Luísa | Júlia | Visão geral do documento consolidado |
 | #82 | Seção 2 – Stakeholders, preocupações e matriz | 2 | Davi | Ana Luísa | Conduziu a elicitação na 1ª etapa |
 | #83 | Seção 3 – RNF (ISO/IEC 25010) e mecanismos arquiteturais | 3 | Verônica | Isadora | Autora das decisões arquiteturais |
-| #84 | Seção 4.1 – Browser, servidor web, servidor de aplicação e HTTP | 4 | Verônica | Davi | Autor do DImp (nós e protocolos) |
-| #85 | Seção 4.2 – Ciclo completo da requisição e formas de invocação | 4 | Verônica | Davi | Autor do DImp e dos DSeq entre componentes |
-| #86 | Seção 4.3 – Sessão e manutenção de estado | 4 | Verônica | Isadora | Autora da stack (mecanismo de sessão) |
+| #84 | Seção 4.1 – Browser, servidor web, servidor de aplicação e HTTP | 4 | Verônica | Júlia | Revisão assumida por Júlia no PR #121; o Davi estava previsto |
+| #85 | Seção 4.2 – Ciclo completo da requisição e formas de invocação | 4 | Verônica | Júlia | Revisão assumida por Júlia no PR #122; o Davi estava previsto |
+| #86 | Seção 4.3 – Sessão e manutenção de estado | 4 | Verônica | Isadora e Júlia | Autora da stack (mecanismo de sessão); a Júlia também aprovou o PR #123 |
 | **N1 – Contexto** ||||||
 | #87 | DImp-01 – Diagrama de implantação com atores | 5 (N1) | Davi | Isadora | Autora da stack e do DPac |
 | #88 | DPN-01 a DPN-04 – Processos de negócio TO-BE | 5 (N1) | Ana Luísa | Davi | Autor dos DCdu (atores e fluxos) |
@@ -67,15 +67,15 @@ Os identificadores seguem a convenção que será fixada no guia de padrões (#7
 | #98 | DCmp do frontend | 5 (N3) | Júlia | Isadora | Autora do DCmp do backend |
 | #99 | ECBD – DCD/MER e DDC por pacote | 5 (N3) | Ana Luísa | Isadora | Autora do modelo ER da 1ª etapa |
 | #100 | DSeq entre componentes – parte 1 (feedback e ciclo de avaliação) | 5 (N3) | Davi | Verônica | Revisão assumida por Verônica no PR #141; a Ana Luísa, prevista antes, é a autora da parte 2 |
-| #101 | DSeq entre componentes – parte 2 (autenticação, organização, planos, painéis e LGPD) | 5 (N3) | Ana Luísa | Davi | Autor da parte 1 |
+| #101 | DSeq entre componentes – parte 2 (autenticação, organização, planos, painéis e LGPD) | 5 (N3) | Ana Luísa | Isadora | Revisão assumida por Isadora no PR #144; o Davi estava previsto |
 | **N4 – Código** ||||||
 | #102 | EOBD – tabelas, tipos e tamanhos | 5 (N4) | Ana Luísa | Verônica | Confere tamanhos e tipos com os RNF de segurança e LGPD |
-| #103 | DCla – diagramas de classes por componente | 5 (N4) | Isadora | Ana Luísa | Autora do ECBD e do EOBD (classes ↔ tabelas) |
+| #103 | DCla – diagramas de classes por componente | 5 (N4) | Isadora | Verônica | Revisão assumida por Verônica no PR #140; a Ana Luísa estava prevista |
 | #104 | DSeq de operações de classe (3) | 5 (N4) | Isadora | Verônica | Autora dos contratos das mesmas operações |
 | #105 | CTR-01 a CTR-03 – Contratos de operação (Larman, cap. 11) | 5 (N4) | Verônica | Isadora | Autora dos DSeq e do DCla das mesmas operações |
 | **Rastreabilidade, referências e consolidação** ||||||
 | #106 | Matriz de rastreabilidade da arquitetura e verificação de consistência | 2 e apêndice | Davi | Verônica | Analista de qualidade; fará a revisão final |
-| #107 | Referências e apêndice de prompts de IA | Referências e Apêndice II | Isadora | Ana Luísa | Autora do apêndice de reuniões (mesmo formato) |
+| #107 | Referências e apêndice de prompts de IA | Referências e Apêndice II | Isadora | Júlia | Revisão assumida por Júlia no PR #116; a Ana Luísa estava prevista |
 | #108 | Apêndice de reuniões, comunicações e riscos | Apêndice | Ana Luísa | Júlia | Organiza a apresentação e o PDF |
 | #109 | Documento único em PDF | Todas | Júlia | Verônica | Faz a revisão final da arquitetura |
 | #110 | Revisão final da arquitetura e consolidação (`docs/arquitetura/Revisao_Final.md`) | — | Verônica | Júlia | Consolida o PDF com as correções da revisão |
@@ -93,14 +93,14 @@ Nas 34 linhas da seção 3, autor e revisor são pessoas diferentes. A conferên
 
 | Integrante | Usuário no GitHub | Autor(a) | Revisor(a) | Total |
 |---|---|---|---|---|
-| Ana Luísa Pereira dos Santos | `AnaLuisaPS07` | 7 | 6 | 13 |
-| Davi Augusto Ferreira de Carvalho | `DaviAugusto778` | 7 | 6 | 13 |
+| Ana Luísa Pereira dos Santos | `AnaLuisaPS07` | 7 | 4 | 11 |
+| Davi Augusto Ferreira de Carvalho | `DaviAugusto778` | 7 | 3 | 10 |
 | Isadora Yasmim da Silva | `isadora-yasmim` | 7 | 7 | 14 |
-| Júlia de Souza Nascimento | `jusouzn` | 6 | 7 | 13 |
+| Júlia de Souza Nascimento | `jusouzn` | 6 | 13 | 19 |
 | Verônica Ribeiro Oliveira Palmeira | `Veronicapalmeira` | 7 | 8 | 15 |
-| **Total** | | **34** | **34** | **68** |
+| **Total** | | **34** | **35** | **69** |
 
-Todos os integrantes são autores de pelo menos um item e revisores de pelo menos um outro.
+Na #86 houve duas revisoras, por isso a soma de revisões é 35. Todos os integrantes são autores de pelo menos um item e revisores de pelo menos um outro.
 
 ---
 
@@ -123,3 +123,4 @@ Todos os integrantes são autores de pelo menos um item e revisores de pelo meno
 | 1.1 | 19/11/2026 | Isadora Yasmim da Silva | Distribuição confirmada pelo grupo, revisores registrados nas issues e situação das pendências atualizada |
 | 1.2 | 19/11/2026 | Isadora Yasmim da Silva | Servidor do Discord criado; convite à docente aguardando o usuário dela |
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Revisora da #100 passa a ser Verônica Ribeiro Oliveira Palmeira (PR #141); totais da seção 4.2 atualizados |
+| 1.4 | 08/12/2026 | Júlia de Souza Nascimento | Revisores das issues #79, #80, #84, #85, #86, #101, #103 e #107 atualizados conforme as aprovações registradas nos PRs; totais da seção 4.2 recalculados |
