@@ -1,0 +1,39 @@
+' DCmp-15 – Componentes da área feedback · Issue #98 · Autora: Júlia de Souza Nascimento · Revisora: Isadora Yasmim da Silva
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Pacote do DPac-03 (#90) · Descrição em DCmp_Frontend.md
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCmp-15_Feedback
+!include ../../templates/estilo.puml
+right footer DCmp-15
+top to bottom direction
+skinparam componentStyle uml2
+
+package "trilha-web.areas.feedback" as AREA {
+  component "RotasFeedback" as ROTAS
+  component "FatosERelatos\nT-42, T-55, T-56" as FATOS
+  component "FormularioFeedback\nT-08 a T-13, T-50, T-51" as FORM
+  component "PedidoDeFeedback\nT-43" as PEDIDO
+  component "FeedbacksRecebidosEEnviados\nT-25, T-26" as HIST
+  component "SessoesDeFeedback\nT-46, T-57, T-58" as SESSAO
+
+  ROTAS --> FATOS
+  ROTAS --> FORM
+  ROTAS --> PEDIDO
+  ROTAS --> HIST
+  ROTAS --> SESSAO
+}
+
+interface "ClienteApi\n(DCmp-11)" as I_CLI
+interface "Navegacao\n(DCmp-11)" as I_NAV
+interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
+
+ROTAS ..> I_NAV : registra rotas;\nleva ao plano de ação (T-13)
+FATOS ..> I_CLI : API de feedback
+FORM ..> I_CLI : API de feedback: rascunho,\nciclos, termos ofensivos
+PEDIDO ..> I_CLI : API de feedback
+HIST ..> I_CLI : API de análise (histórico);\nAPI de feedback (réplica)
+SESSAO ..> I_CLI : API de feedback
+AREA ..> I_COMP : <<use>>
+@enduml

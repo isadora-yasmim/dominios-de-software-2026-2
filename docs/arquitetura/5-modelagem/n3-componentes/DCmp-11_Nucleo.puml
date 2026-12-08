@@ -1,0 +1,46 @@
+' DCmp-11 – Componentes do pacote nucleo · Issue #98 · Autora: Júlia de Souza Nascimento · Revisora: Isadora Yasmim da Silva
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Pacote do DPac-03 (#90) · Descrição em DCmp_Frontend.md
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCmp-11_Nucleo
+!include ../../templates/estilo.puml
+right footer DCmp-11
+top to bottom direction
+skinparam componentStyle uml2
+
+package "trilha-web.nucleo" as NUC {
+  component "ClienteApi" as CLI
+  component "SessaoUsuario" as SES
+  component "Roteador" as ROT
+  component "LeiauteAplicacao" as LEI
+  component "CentralNotificacoes" as NOTIF
+
+  SES ..> CLI : consulta a sessão atual
+  ROT ..> SES : guarda de rota por perfil
+  LEI ..> SES : menu por perfil
+  LEI ..> NOTIF : contador de não lidas
+  NOTIF ..> CLI : notificações (T-47)
+}
+
+interface "ClienteApi" as I_CLI
+interface "Sessao" as I_SES
+interface "Navegacao" as I_NAV
+CLI - I_CLI : clientes tipados por módulo
+SES - I_SES
+ROT - I_NAV : rotas das áreas
+
+interface "API REST /api/v1 (OpenAPI 3)\nAPIs dos DCmp-01 a DCmp-08" as I_API
+CLI ..> I_API : HTTPS + JSON; cookie SESSION;\nX-XSRF-TOKEN; Problem Details
+
+interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
+NUC ..> I_COMP : <<use>>
+
+note bottom of SES
+  Estado só em memória: nada de sessão
+  ou de conteúdo de feedback no
+  armazenamento do navegador (ADR-02, ADR-08).
+  Ao receber 401, leva ao login (T-01).
+end note
+@enduml

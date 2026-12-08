@@ -1,0 +1,43 @@
+' DCmp-13 – Componentes da área acesso · Issue #98 · Autora: Júlia de Souza Nascimento · Revisora: Isadora Yasmim da Silva
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Pacote do DPac-03 (#90) · Descrição em DCmp_Frontend.md
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCmp-13_Acesso
+!include ../../templates/estilo.puml
+right footer DCmp-13
+top to bottom direction
+skinparam componentStyle uml2
+
+package "trilha-web.areas.acesso" as AREA {
+  component "RotasAcesso" as ROTAS
+  component "TelaLogin\nT-01, T-03" as LOGIN
+  component "VerificacaoDuasEtapas\nT-02" as MFA
+  component "DeclaracaoAcessibilidade\nT-45" as A11Y
+
+  ROTAS --> LOGIN
+  ROTAS --> MFA
+  ROTAS --> A11Y
+}
+
+interface "ClienteApi\n(DCmp-11)" as I_CLI
+interface "Navegacao\n(DCmp-11)" as I_NAV
+interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
+interface "Sessao\n(DCmp-11)" as I_SES
+
+ROTAS ..> I_NAV : registra rotas públicas
+LOGIN ..> I_CLI : API de organização:\nautenticação e URL do canal
+MFA ..> I_CLI : API de organização:\nsegundo fator
+MFA ..> I_SES : carrega a sessão criada
+AREA ..> I_COMP : <<use>>
+
+node "Canal de denúncias (externo)" as DENUNCIA <<externo>>
+LOGIN ..> DENUNCIA : link HTTPS aberto\npelo navegador (RF-064)
+
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente da SPA |
+  |<#F2F2F2> | Sistema externo (estereótipo externo) |
+endlegend
+@enduml
