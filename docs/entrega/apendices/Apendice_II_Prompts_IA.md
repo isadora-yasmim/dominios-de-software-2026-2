@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.9 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.10 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -476,6 +476,43 @@ Branch: `<nº-da-issue>-<descricao-curta>` · PR com `Closes #<nº>` e aprovaç�
 
 ---
 
+## II.14 EOBD – esquemas operacionais de banco de dados (#102)
+<!-- sessao: session_01AMqANZHeFXSFPFoo2iLFPZ -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-103 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Ana Luísa Pereira dos Santos |
+| Artefato | EOBD-01 a EOBD-05, EOBD-07 a EOBD-09 (`docs/arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md`) e scripts SQL em `docs/arquitetura/eobd/`; caminho do EOBD no `README.md` |
+| O que a IA fez | Leu o ADR-05 e os demais ADR, o DPac, o DDC e o dicionário de dados e gerou, por programa, as tabelas do PostgreSQL (tipos, chaves, índices e restrições) e os 12 scripts SQL a partir do DDC, sem alterar classes nem atributos. Acrescentou as tabelas técnicas pedidas pelos ADR (sessões, trava das rotinas, caixa de saída de e-mails e códigos de recuperação), descreveu o tratamento físico do anonimato e aplicou os scripts num banco PostgreSQL local para conferir a sintaxe, as permissões e 23 casos de restrição |
+
+**Mensagem 1**
+
+```text
+EOBD – Esquema operacional de banco de dados
+
+Para cada ECBD de #99.
+
+Tabelas com atributos, tipos e tamanhos no SGBD escolhido em Definir a stack tecnológica e registrar as decisões arquiteturais #80
+
+Chaves primárias, estrangeiras, índices e restrições (NOT NULL, UNIQUE, CHECK)
+
+Tratamento físico do anonimato e de dados pessoais (criptografia, separação de tabelas)
+
+(Opcional) script DDL em docs/arquitetura/eobd/
+Artefato: EOBD
+
+Autor(a): Ana Luísa Pereira dos Santos · Revisor(a): Verônica Ribeiro Oliveira Palmeira (regra 3 do enunciado: a mesma pessoa não pode ser autora e revisora do mesmo item)
+
+Branch: <nº-da-issue>-<descricao-curta> · PR com Closes #<nº> e aprovação de outro integrante.
+
+me ajude a otganizar a implementação dessa issue
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -490,3 +527,4 @@ Branch: `<nº-da-issue>-<descricao-curta>` · PR com `Closes #<nº>` e aprovaç�
 | 1.7 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.12: protótipos de IHC por caso de uso (issue #96) |
 | 1.8 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: mensagem 4, ajustes da revisão do PR #135 |
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
+| 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
