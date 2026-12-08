@@ -750,7 +750,7 @@ package "trilha.avaliacao" {
     + validarCicloFormal(cicloId : UUID, receptorId : UUID) : void
   }
   class ConsolidadorResultados <<serviço>> {
-    + consolidar(ciclo : CicloAvaliacao, respostas : List<RespostaAvaliacao>, minimo : int) : List<ResultadoConsolidado>
+    + consolidar(ciclo : CicloAvaliacao, respostas : List<RespostaAvaliacao>, questionarios : List<QuestionarioResumo>, medicoes : List<MedicaoResumo>, minimo : int) : List<ResultadoConsolidado>
     - agruparAbaixoDoMinimo(linhas : List<ResultadoConsolidado>, minimo : int) : List<ResultadoConsolidado>
     - aplicarPesos(m : ModalidadeCiclo, valores : List<BigDecimal>) : BigDecimal
   }
@@ -998,6 +998,7 @@ package "trilha.desenvolvimento" {
     + configurarCheckIn(req : ConfiguracaoCheckInRequest, ator : UsuarioAutenticado) : ConfiguracaoCheckIn
     + registrarCheckIn(req : CheckInRequest, ator : UsuarioAutenticado) : CheckIn
     + criarIndicadoresDoCiclo(cicloId : UUID, objetivos : List<ObjetivoResumo>) : void
+    + medicoesDoCiclo(cicloId : UUID) : List<MedicaoResumo>
     + agendarCheckInsDoCiclo(cicloId : UUID, avaliadoIds : Set<UUID>) : void
     + lembrarPrazos(hoje : LocalDate) : void
   }

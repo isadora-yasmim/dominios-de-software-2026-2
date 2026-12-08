@@ -1,0 +1,92 @@
+' DSeq-33 – Operação AvaliacaoService.consolidarResultadosCiclo (UC-16) · Issue #104 · Autora: Isadora Yasmim da Silva · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Operacoes_de_Classe.md
+
+@startuml DSeq-33_Consolidar_Resultados_Ciclo
+!include ../../templates/estilo.puml
+right footer DSeq-33
+autonumber
+
+box "Componente avaliacao (DCla-08, DCla-09, DCla-10)"
+  participant ":AvaliacaoService" as AV
+  participant ":CicloAvaliacaoRepository" as CAR
+  participant "ciclo : CicloAvaliacao" as CA
+  participant ":RespostaAvaliacaoRepository" as RR
+  participant ":ConsolidadorResultados" as CONS
+  participant ":ResultadoConsolidadoRepository" as RCR
+end box
+box "Outros componentes"
+  participant ":CompetenciaService\n(DCla-03)" as COMP
+  participant ":DesenvolvimentoService\n(DCla-11)" as DES
+  participant ":OrganizacaoService\n(DCla-01)" as ORG
+end box
+
+[-> AV : consolidarResultadosCiclo(cicloId)
+activate AV
+note left of AV
+  Chamada por encerrarCiclo, depois de
+  ciclo.encerrar(), na mesma transação
+  (DSeq-10). Uma exceção desfaz o
+  encerramento (UC-15, extensão 8a).
+end note
+
+AV -> CAR : findById(cicloId)
+CAR --> AV : ciclo : Optional<CicloAvaliacao>
+alt ciclo inexistente
+  [<-- AV : RegistroNaoEncontradoException (404)
+end
+AV -> CA : estaAberto()
+CA --> AV : boolean
+alt ciclo ainda ABERTO (encerrar() não foi chamado)
+  [<-- AV : ConflitoException (409)
+end
+
+loop para cada m de ciclo.modalidades
+  AV -> RR : findByModalidadeCicloId(m.id)
+  RR --> AV : List<RespostaAvaliacao>
+  note right of RR : inclui as ocultadas pelo RH (UC16-D02)
+  AV -> COMP : buscarQuestionario(m.questionarioId)
+  COMP --> AV : QuestionarioResumo
+  note right of COMP : perguntas com competência e peso
+end
+
+AV -> DES : medicoesDoCiclo(cicloId)
+DES --> AV : List<MedicaoResumo>
+AV -> ORG : obterConfiguracao()
+ORG --> AV : ConfiguracaoOrganizacao
+note right of AV : minimo = minRespondentes da organização (RN-005)
+
+AV -> CONS : consolidar(ciclo, respostas, questionarios, medicoes, minimo)
+activate CONS
+loop para cada avaliado e modalidade
+  CONS -> CONS : aplicarPesos(m, valores)
+  note right of CONS
+    Valor por competência e por indicador com
+    os pesos da modalidade e das perguntas
+    (RF-010, RF-032); texto livre fora do
+    valor (UC16-D03).
+  end note
+end
+CONS -> CONS : agruparAbaixoDoMinimo(linhas, minimo)
+note right of CONS
+  Confidencial ou anônima com numRespostas
+  < m.minRespondentes vai para AGREGADO;
+  AGREGADO < minimo é omitido (RN-005, UC16-D01).
+end note
+CONS --> AV : resultados : List<ResultadoConsolidado>
+deactivate CONS
+
+AV -> RCR : saveAll(resultados)
+note right of AV
+  Respostas não são alteradas (RN-003) e o
+  vínculo confidencial não é lido (ADR-10).
+end note
+
+[<-- AV : resultados
+deactivate AV
+legend right
+  |= Marca |= Significado |
+  | «confidencial» | Classe ou componente que trata dado confidencial ou anônimo (ADR-10) |
+  | «Interface» | Interface de compartilhado (DCla-19) pela qual o componente é chamado |
+  | [-> e [<-- | Mensagem de quem chama a operação e retorno ou exceção a ele |
+endlegend
+@enduml
