@@ -8,7 +8,7 @@
 |---|---|
 | Tipo e natureza | Apêndice de registro de interação da equipe (Seções 10 e 11 do enunciado) |
 | Propósito | Registrar como a equipe se comunicou, o que foi decidido e encaminhado, quem ficou responsável pelo quê e se houve descumprimentos |
-| Público-alvo | Docente e Product Owner (Adriana Silveira Souza) e integrantes da equipe |
+| Público-alvo | Docente e Product Owner (Adriana Silveira de Souza) e integrantes da equipe |
 | Uso no documento final | Apêndice III do PDF (issue #109) |
 
 ## 1. Como a equipe se comunicou
