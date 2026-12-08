@@ -80,42 +80,42 @@ A coluna **Item do enunciado** segue a lista de entregas da 1ª etapa. A confer�
 
 ## 2ª etapa: Arquitetura e Desenho Detalhado
 
-A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema em C4 adaptado (contexto, containers, componentes e código), apoiado nos artefatos da 1ª etapa. Os artefatos ficam em [`docs/arquitetura/`](docs/arquitetura/). Quem é autor e quem é revisor de cada item está na [tabela de autoria e revisão](docs/arquitetura/Autoria_e_Revisao.md). O local de cada artefato será preenchido quando o PR correspondente entrar na `main`.
+A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema em C4 adaptado (contexto, containers, componentes e código), apoiado nos artefatos da 1ª etapa. Os artefatos ficam em [`docs/arquitetura/`](docs/arquitetura/). Quem é autor e quem é revisor de cada item está na [tabela de autoria e revisão](docs/arquitetura/Autoria_e_Revisao.md).
 
 | # | Artefato | Seção do PDF | Local | Issue |
 |---|----------|--------------|-------|-------|
 | **Planejamento e padrões** |||||
 | 1 | Planejamento e tabela artefato × autor × revisor | Após os apêndices | [`Autoria_e_Revisao.md`](docs/arquitetura/Autoria_e_Revisao.md) | #78 |
-| 2 | Guia de padrões da arquitetura | — | `docs/arquitetura/Padroes.md` (a criar) | #79 |
-| 3 | Stack tecnológica e decisões arquiteturais | 3 | `docs/arquitetura/Decisoes_Arquiteturais.md` (a criar) | #80 |
+| 2 | Guia de padrões da arquitetura | — | [`Padroes.md`](docs/arquitetura/Padroes.md) | #79 |
+| 3 | Stack tecnológica e decisões arquiteturais | 3 | [`Decisoes_Arquiteturais.md`](docs/arquitetura/Decisoes_Arquiteturais.md) | #80 |
 | **Seções textuais** |||||
-| 4 | Introdução | 1 | — | #81 |
-| 5 | Stakeholders, preocupações e matriz | 2 | `docs/arquitetura/2-stakeholders/Stakeholders_e_Preocupacoes.md` | #82 |
-| 6 | Requisitos não funcionais (ISO/IEC 25010) e mecanismos arquiteturais | 3 | — | #83 |
-| 7 | Ambiente operacional web: papéis, HTTP, ciclo da requisição, sessão e estado | 4 | — | #84, #85, #86 |
+| 4 | Introdução | 1 | [`Introducao.md`](docs/arquitetura/1-introducao/Introducao.md) | #81 |
+| 5 | Stakeholders, preocupações e matriz | 2 | [`Stakeholders_e_Preocupacoes.md`](docs/arquitetura/2-stakeholders/Stakeholders_e_Preocupacoes.md) | #82 |
+| 6 | Requisitos não funcionais (ISO/IEC 25010) e mecanismos arquiteturais | 3 | [`3-rnf-mecanismos/README.md`](docs/arquitetura/3-rnf-mecanismos/README.md) | #83 |
+| 7 | Ambiente operacional web: papéis, HTTP, ciclo da requisição, sessão e estado | 4 | [`Browser_Servidor_HTTP.md`](docs/arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) · [`Ciclo_Requisicao.md`](docs/arquitetura/4-ambiente-web/Ciclo_Requisicao.md) · [`Sessao_Estado.md`](docs/arquitetura/4-ambiente-web/Sessao_Estado.md) | #84, #85, #86 |
 | **N1 – Contexto** |||||
-| 8 | DImp – diagrama de implantação com atores | 5 | `docs/arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.md` | #87 |
-| 9 | DPN – processos de negócio TO-BE | 5 | — | #88 |
-| 10 | DCdu – diagramas de casos de uso | 5 | `docs/arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.md` | #89 |
+| 8 | DImp – diagrama de implantação com atores | 5 | [`DImp-01_Implantacao.md`](docs/arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.md) | #87 |
+| 9 | DPN – processos de negócio TO-BE | 5 | [`DPN_Processos_TO_BE.md`](docs/arquitetura/5-modelagem/n1-contexto/DPN_Processos_TO_BE.md) | #88 |
+| 10 | DCdu – diagramas de casos de uso | 5 | [`DCdu_Casos_de_Uso.md`](docs/arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.md) | #89 |
 | **N2 – Containers** |||||
-| 11 | DPac – diagrama de pacotes | 5 | `docs/arquitetura/5-modelagem/n2-containers/DPac_Pacotes.md` | #90 |
-| 12 | Casos de uso completos (UC-01 a UC-31) | 5 | — | #91 a #95 |
-| 13 | PIhc – protótipo de IHC por caso de uso | 5 | `docs/arquitetura/pihc/` (a criar) | #96 |
+| 11 | DPac – diagrama de pacotes | 5 | [`DPac_Pacotes.md`](docs/arquitetura/5-modelagem/n2-containers/DPac_Pacotes.md) | #90 |
+| 12 | Casos de uso completos (UC-01 a UC-31) | 5 | [`docs/modelagem/casos-de-uso/completos/`](docs/modelagem/casos-de-uso/completos/) | #91 a #95 |
+| 13 | PIhc – protótipo de IHC por caso de uso | 5 | [`PIhc_Prototipos_IHC.md`](docs/arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) | #96 |
 | **N3 – Componentes** |||||
-| 14 | DCmp – diagramas de componentes do backend e do frontend | 5 | [`DCmp_Backend.md`](docs/arquitetura/5-modelagem/n3-componentes/DCmp_Backend.md) · DCmp do frontend a criar | #97, #98 |
-| 15 | ECBD – esquema conceitual de banco de dados (DCD/MER e DDC) | 5 | `docs/arquitetura/5-modelagem/n3-componentes/DCD_Diagramas_Conceituais.md` e `DDC_Dicionarios_de_Classes.md` | #99 |
+| 14 | DCmp – diagramas de componentes do backend e do frontend | 5 | [`DCmp_Backend.md`](docs/arquitetura/5-modelagem/n3-componentes/DCmp_Backend.md) · [`DCmp_Frontend.md`](docs/arquitetura/5-modelagem/n3-componentes/DCmp_Frontend.md) | #97, #98 |
+| 15 | ECBD – esquema conceitual de banco de dados (DCD/MER e DDC) | 5 | [`DCD_Diagramas_Conceituais.md`](docs/arquitetura/5-modelagem/n3-componentes/DCD_Diagramas_Conceituais.md) · [`DDC_Dicionarios_de_Classes.md`](docs/arquitetura/5-modelagem/n3-componentes/DDC_Dicionarios_de_Classes.md) | #99 |
 | 16 | DSeq entre componentes | 5 | Parte 1 (DSeq-01 a DSeq-12): [`DSeq_Componentes_Parte_1.md`](docs/arquitetura/5-modelagem/n3-componentes/DSeq_Componentes_Parte_1.md) · Parte 2 (DSeq-15 a DSeq-29): [`DSeq_Componentes_Parte_2.md`](docs/arquitetura/5-modelagem/n3-componentes/DSeq_Componentes_Parte_2.md) | #100, #101 |
 | **N4 – Código** |||||
 | 17 | EOBD – esquema operacional de banco de dados | 5 | [`EOBD_Esquemas_Operacionais.md`](docs/arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md) · scripts SQL em [`docs/arquitetura/eobd/`](docs/arquitetura/eobd/) | #102 |
-| 18 | DCla – diagramas de classes por componente | 5 | — | #103 |
-| 19 | DSeq de operações de classe (3) | 5 | — | #104 |
+| 18 | DCla – diagramas de classes por componente | 5 | [`DCla_Backend.md`](docs/arquitetura/5-modelagem/n4-codigo/DCla_Backend.md) · [`DCla_Frontend.md`](docs/arquitetura/5-modelagem/n4-codigo/DCla_Frontend.md) | #103 |
+| 19 | DSeq de operações de classe (3) | 5 | [`DSeq_Operacoes_de_Classe.md`](docs/arquitetura/5-modelagem/n4-codigo/DSeq_Operacoes_de_Classe.md) | #104 |
 | 20 | Contratos de operação (3) | 5 | [`CTR_Contratos_de_Operacao.md`](docs/arquitetura/5-modelagem/n4-codigo/CTR_Contratos_de_Operacao.md) (CTR-01 a CTR-03) | #105 |
 | **Consolidação** |||||
 | 21 | Matriz de rastreabilidade da arquitetura | 2 e apêndice | [`Matriz_Rastreabilidade_Arquitetura.md`](docs/arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) e [CSV](docs/arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.csv), gerados por `scripts/gerar_matriz_arquitetura.py` | #106 |
-| 22 | Referências e apêndice de prompts de IA | Referências e apêndices | — | #107 |
-| 23 | Apêndice de reuniões, comunicações e riscos | Apêndices | — | #108 |
-| 24 | Documento único em PDF | Todas | — | #109 |
-| 25 | Revisão final da arquitetura | — | `docs/arquitetura/Revisao_Final.md` (a criar) | #110 |
+| 22 | Referências e apêndice de prompts de IA | Referências e apêndices | [`Referencias.md`](docs/entrega/Referencias.md) · [`Apendice_II_Prompts_IA.md`](docs/entrega/apendices/Apendice_II_Prompts_IA.md) | #107 |
+| 23 | Apêndice de reuniões, comunicações e riscos | Apêndices | [`Apendice_III_Reunioes_e_Comunicacoes.md`](docs/entrega/apendices/Apendice_III_Reunioes_e_Comunicacoes.md) | #108 |
+| 24 | Documento único em PDF | Todas | [`Documento_Arquitetura.pdf`](docs/entrega/Documento_Arquitetura.pdf) | #109 |
+| 25 | Revisão final da arquitetura | — | Pendente (#110) | #110 |
 | 26 | Apresentação final e avaliação 360º | — | — | #111 |
 
 ---
@@ -143,7 +143,7 @@ docs/
 ├── prototipacao/          Protótipo e telas/
 ├── arquitetura/           2ª etapa: decisões arquiteturais e modelos C4
 └── entrega/               Revisão final, referências consolidadas e apendices/
-scripts/                   Utilitários (verificador de referências)
+scripts/                   Utilitários (verificador de referências e matriz da arquitetura)
 ```
 
 ## Convenções
