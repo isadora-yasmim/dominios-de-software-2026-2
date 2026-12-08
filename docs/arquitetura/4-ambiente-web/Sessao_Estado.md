@@ -1,11 +1,17 @@
 # Seção 4.3 — Sessão e manutenção de estado na aplicação web
 
-**Projeto:** Sistema Web de Feedback e Gestão de Competências  
-**Disciplina:** Domínios de Software (2026/2) · 2ª Entrega: Arquitetura e Desenho Detalhado  
-**Issue:** #86  
-**Versão:** 1.0 · **Data:** 08/12/2026  
-**Autora:** Verônica Ribeiro Oliveira Palmeira  
-**Revisor:** Isadora Yasmim da Silva
+**Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
+**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #86 · **Autora:** Verônica Ribeiro Oliveira Palmeira · **Revisora:** Isadora Yasmim da Silva
+
+| Item | Descrição |
+|---|---|
+| Tipo e natureza | Texto da seção 4 (ambiente operacional web), não é modelo do sistema |
+| Propósito | Explicar como a aplicação mantém estado sobre o HTTP (cookies, sessão no servidor, TOTP, expiração, revogação e CSRF) e por que a solução dos ADR foi escolhida |
+| Público-alvo | Docente/PO, equipe de desenvolvimento e integrantes do grupo |
+| Uso no documento final | Seção 4.3 do PDF |
+| Identificadores | Não define identificadores; cita ADR-07 a ADR-12 e as telas T-01 a T-04 |
+
+---
 
 ## 1. Por que o HTTP precisa de estado
 
