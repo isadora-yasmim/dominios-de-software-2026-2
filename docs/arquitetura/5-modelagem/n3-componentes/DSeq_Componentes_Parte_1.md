@@ -1,7 +1,7 @@
 # Diagramas de sequência entre componentes – parte 1: feedback e ciclo de avaliação
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #100 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Verônica Ribeiro Oliveira Palmeira
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #100 e #106 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 
 | Item | Descrição |
 |---|---|
@@ -111,7 +111,7 @@ O Emissor informa o colaborador observado, a data e a descrição. A requisiçã
 | Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-08; RF-011, RF-013, RF-016, RF-019, RF-021, RF-022, RN-002, RN-003, RN-004, RNF-012, RNF-015, RNF-024; UC08-D01, UC08-D04; ADR-06, ADR-10; DCmp-01, DCmp-03, DCmp-04, DCmp-07, DCmp-08, DCmp-15; T-08 a T-13; PIhc-08 |
 | Fonte | [`DSeq-02_Registrar_Feedback.puml`](DSeq-02_Registrar_Feedback.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 2 – Registrar e enviar feedback (DSeq-02).**
 
@@ -121,7 +121,7 @@ Fonte: elaborado pelo grupo (2026), com base no UC-08, no ADR-06, no ADR-10 e no
 
 ### Descrição
 
-Ao criar o rascunho, `FeedbackService` pergunta a `OrganizacaoService` a direção do feedback e define o modo de identificação (RN-004, UC08-D04). No feedback formal, usa a interface `ConsultaCiclo`, implementada por `AvaliacaoService`, para listar os ciclos em que o receptor é avaliado. Depois, `FormularioFeedback` envia cada campo alterado (RNF-012). Antes da confirmação, a verificação confere os campos obrigatórios e a lista de termos ofensivos e devolve à tela quem verá o conteúdo e a identidade (RF-019).
+Ao criar o rascunho, `FeedbackService` pergunta a `OrganizacaoService` a direção do feedback e define o modo de identificação (RN-004, UC08-D04). Quando o receptor é uma equipe, busca os membros na data do feedback, gravados no envio como `MembroFeedbackEquipe` (M-09). No feedback formal, usa a interface `ConsultaCiclo`, implementada por `AvaliacaoService`, para listar os ciclos em que o receptor é avaliado. Depois, `FormularioFeedback` envia cada campo alterado (RNF-012). Antes da confirmação, a verificação confere os campos obrigatórios e a lista de termos ofensivos e devolve à tela quem verá o conteúdo e a identidade (RF-019).
 
 No envio identificado, uma única transação marca o feedback como enviado, cria a versão 1, grava a auditoria com o Emissor e grava o aviso ao receptor. No envio confidencial, `VinculoConfidencialService` grava antes o vínculo, cifrado com `K_vinculo`, no esquema `confidencial`. Em seguida, o feedback é gravado com `emissor_id` nulo e a auditoria fica sem ator (D-04). O aviso ao receptor não leva conteúdo nem emissor (ADR-06, item 4).
 
@@ -194,7 +194,7 @@ Fonte: elaborado pelo grupo (2026), com base no UC-10, no ADR-09, no ADR-10 e no
 | Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-11, UC-31; RF-037, RF-038, RF-039, RNF-005; UC11-D01, UC11-D02; ADR-06, ADR-13; DCmp-01, DCmp-03, DCmp-07, DCmp-08, DCmp-15; T-46; PIhc-11; DSeq-06 |
 | Fonte | [`DSeq-05_Agendar_Sessao.puml`](DSeq-05_Agendar_Sessao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 5 – Agendar sessão de feedback com notificação (DSeq-05).**
 
@@ -437,7 +437,7 @@ O item e do checklist pede que toda classe do ECBD apareça em algum DSeq, e a p
 
 | Módulo | Classes que aparecem | DSeq | Classes do módulo que ficam para a parte 2 ou para outra interação |
 |---|---|---|---|
-| `feedback` (DDC-03) | `Fato`, `Feedback`, `VersaoFeedback`, `FeedbackFato`, `FeedbackCompetencia`, `TermoOfensivo`, `Replica`, `SolicitacaoFeedback`, `DestinatarioSolicitacao`, `DisponibilidadeAgenda`, `SessaoFeedback`, `ParticipanteSessao` | 01 a 05 | `MembroFeedbackEquipe` (feedback para equipe, UC-08, extensão 3a) e `DestinatarioVisibilidade` (ampliação da visibilidade) |
+| `feedback` (DDC-03) | `Fato`, `Feedback`, `VersaoFeedback`, `FeedbackFato`, `FeedbackCompetencia`, `MembroFeedbackEquipe`, `TermoOfensivo`, `Replica`, `SolicitacaoFeedback`, `DestinatarioSolicitacao`, `DisponibilidadeAgenda`, `SessaoFeedback`, `ParticipanteSessao` | 01 a 05 | `DestinatarioVisibilidade`, que aparece no DSeq-22 da parte 2 |
 | `avaliacao` (DDC-04) | `CicloAvaliacao`, `AvaliadoCiclo`, `ObjetivoCiclo`, `CicloCompetencia`, `ModalidadeCiclo`, `ConviteAvaliacao`, `RespostaAvaliacao`, `ItemResposta`, `ResultadoConsolidado` | 07 a 12 | Nenhuma |
 | `desenvolvimento` (DDC-05) | `Indicador`, `ConfiguracaoCheckIn`, `MedicaoIndicador` | 07, 10 | As demais, na parte 2 (UC-18 a UC-21) |
 | `privacidade` (DDC-07) | `VinculoConfidencial`, `RegistroAuditoria` | 02, 04, 08, 09, 12; todos | As demais, na parte 2 (UC-25, UC-27, UC-30) |
@@ -504,3 +504,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Versão inicial dos DSeq-01 a DSeq-12 (issue #100) |
+| 1.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Conferência da matriz da arquitetura (#106): `MembroFeedbackEquipe` e `TermoOfensivo` nomeados no DSeq-02 e `DisponibilidadeAgenda` no DSeq-05, para que toda classe do ECBD apareça em algum DSeq (item e); Tabela 3 atualizada |

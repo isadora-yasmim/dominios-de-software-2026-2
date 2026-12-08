@@ -2,9 +2,9 @@
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
 **Disciplina:** Domínios de Software (2026/2) · 1ª Etapa: Levantamento de Requisitos
-**Issue:** #49 e #96 · **Versão:** 1.3 · **Data:** 08/12/2026
+**Issue:** #49, #96 e #106 · **Versão:** 1.4 · **Data:** 08/12/2026
 **Responsável:** Davi Augusto Ferreira de Carvalho
-**Artefatos relacionados:** [Matriz_Rastreabilidade.csv](Matriz_Rastreabilidade.csv) (todas as colunas, uma linha por requisito, para filtrar em planilha)
+**Artefatos relacionados:** [Matriz_Rastreabilidade.csv](Matriz_Rastreabilidade.csv) (todas as colunas, uma linha por requisito, para filtrar em planilha) · [Matriz de rastreabilidade da arquitetura](../arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) (#106), que continua esta matriz dos casos de uso até os componentes, as classes, as tabelas e os diagramas de sequência
 
 ## Histórico de revisões
 
@@ -14,6 +14,7 @@
 | 1.1 | 17/11/2026 | Revisão final (#55): textos do RF-003, da RN-005 e da RN-006 conforme a lista geral 1.1, com as novas ligações horizontais do RF-003 (RF-061, RF-063, RNF-001); entidades novas do modelo ER 1.1 na coluna Entidades; situação das pendências na seção 8; tabela 4.2 sem a coluna de página, que divergia da seção 4.1 | Verônica Ribeiro Oliveira Palmeira |
 | 1.2 | 18/11/2026 | Telas exportadas do Figma para o repositório (`prototipacao/telas/`), no lugar dos PDFs; telas T-52 a T-54 (UC-03, UC-04 e UC-28); anotações do Figma corrigidas; cobertura da seção 7 e pendências da seção 8 atualizadas | Verônica Ribeiro Oliveira Palmeira |
 | 1.3 | 08/12/2026 | Telas T-55 a T-64 (#96): T-55 a T-62 para os casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), T-63 para o cadastro manual do UC-01 e T-64 para a confirmação da meta no UC-21. Catálogo, telas por caso de uso, colunas Telas da seção 5 e do CSV e cobertura da seção 7 atualizados | Júlia de Souza Nascimento |
+| 1.4 | 08/12/2026 | Ligação com a matriz de rastreabilidade da arquitetura (#106) no cabeçalho, na seção 3 e na seção 9 | Davi Augusto Ferreira de Carvalho |
 
 ---
 
@@ -69,6 +70,7 @@ Esta matriz segue o **processo de requisitos**, que foi aprovado pelo grupo e us
 | Requisito → tela | [Protótipo no Figma](../prototipacao/Prototipo.md) (#50) | Anotações "requisitos atendidos" de cada tela, conferidas com a lista geral (seção 4) |
 | Requisito → entidade | [Modelo de domínio e ER](../modelagem/modelo-dados/Modelo_Dominio_ER.md) (#52) | Seção 12, entidade × requisito |
 | RNF → característica e verificação | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md) (#51) | Seção 16.1 (RNF) e seção 14 (regras de negócio) |
+| Requisito → arquitetura (PIhc, DCmp, DCla, EOBD, DSeq, CTR) | [Matriz de rastreabilidade da arquitetura](../arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) (#106) | Gerada a partir desta matriz e dos artefatos da 2ª etapa pelo script `scripts/gerar_matriz_arquitetura.py` |
 | Requisito ↔ requisito | Lista geral | Requisitos citados no texto e nas observações de cada requisito, conflitos resolvidos (C-xx, seção 8) e pontos decididos na consolidação (P-xx, seção 9) |
 
 **Códigos das fontes.** Entrevista (`RE`, ou trecho `E01 §n` usado diretamente), Questionário (`RQ`), Pesquisa documental (`RD`), Sistema análogo (`RA`), BPMN AS-IS (`RP`) e Enunciado do trabalho (`ESC`). Como na lista geral, o BPMN foi feito a partir das entrevistas e não conta como fonte independente.
@@ -529,3 +531,4 @@ As tabelas desta página e o CSV foram montados a partir dos artefatos listados 
 2. Atualize a linha do requisito afetado aqui e no CSV, nas colunas correspondentes.
 3. Se surgir uma tela nova, dê a ela o próximo número livre (`T-65` em diante) e inclua-a no catálogo da seção 4.1. Números de tela, como os de requisito, não são reutilizados.
 4. Refaça a verificação da seção 7.
+5. Gere de novo a [matriz da arquitetura](../arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) com `python3 scripts/gerar_matriz_arquitetura.py`, que lê o CSV desta matriz.

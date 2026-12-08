@@ -35,7 +35,7 @@ alt feedback confidencial (UC11-D01)
 else feedback identificado
   FS -> ORG : consultarColaboradores(participantes)
   ORG --> FS : participantes ativos
-  FS -> REPO : buscarDisponibilidade(participantes, próximos dias)
+  FS -> REPO : buscar DisponibilidadeAgenda(participantes, próximos dias)
   REPO --> FS : horários livres informados (UC11-D02)
   FS --> API : horários em comum, ou nenhum
   API --> CLI : 200 OK
