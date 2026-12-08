@@ -35,8 +35,14 @@ O formato completo (*fully dressed*) é o mais detalhado dos três formatos de L
 | UC-19 Criar plano de ação | Ana Luísa Pereira dos Santos | Liga o feedback construtivo ao acompanhamento da melhora, a principal dor do processo atual (D4 nos dois diagramas AS-IS). Ana modelou o BPMN AS-IS (#44) | [UC-19_Criar_Plano_de_Acao.md](completos/UC-19_Criar_Plano_de_Acao.md) | Descrito |
 | UC-08 Registrar feedback | Davi Augusto Ferreira de Carvalho | Núcleo do domínio: emissor, receptor, fatos, tipo e regras de visibilidade. Davi fez o diagrama de casos de uso (#47) e coordena os modelos (seção 4.1) | [UC-08_Registrar_Feedback.md](completos/UC-08_Registrar_Feedback.md) | Descrito |
 | UC-13 Planejar ciclo de avaliação | Júlia de Souza Nascimento | Concentra o feedback formal: objetivos, indicadores, modalidades e modos de identificação. Júlia definiu o processo de requisitos (#31) e analisou o sistema análogo (#40), que tem ciclos de avaliação | [UC-13_Planejar_Ciclo_de_Avaliacao.md](completos/UC-13_Planejar_Ciclo_de_Avaliacao.md) | Descrito |
+| UC-26 Gerenciar consentimentos | Verônica Ribeiro Oliveira Palmeira | Consolida a regra de consentimento opcional (RN-012) e o ciclo de registro/revogação exigido pela LGPD | [UC-26_Gerenciar_Consentimentos.md](completos/UC-26_Gerenciar_Consentimentos.md) | Descrito |
+| UC-27 Tratar solicitações de titulares | Verônica Ribeiro Oliveira Palmeira | Detalha a fila operacional do encarregado e do RH para respostas de titulares (RF-061) | [UC-27_Tratar_Solicitacoes_de_Titulares.md](completos/UC-27_Tratar_Solicitacoes_de_Titulares.md) | Descrito |
+| UC-28 Configurar privacidade e retenção | Verônica Ribeiro Oliveira Palmeira | Define governança de finalidade/base legal e política de retenção que alimenta as rotinas automáticas | [UC-28_Configurar_Privacidade_e_Retencao.md](completos/UC-28_Configurar_Privacidade_e_Retencao.md) | Descrito |
+| UC-29 Registrar incidente de segurança | Verônica Ribeiro Oliveira Palmeira | Especifica resposta operacional a incidentes e identificação de titulares potencialmente afetados (RF-063) | [UC-29_Registrar_Incidente_de_Seguranca.md](completos/UC-29_Registrar_Incidente_de_Seguranca.md) | Descrito |
+| UC-30 Aplicar política de retenção | Verônica Ribeiro Oliveira Palmeira | Formaliza a execução automática da retenção por categoria com exceções de bloqueio legal (RF-062) | [UC-30_Aplicar_Politica_de_Retencao.md](completos/UC-30_Aplicar_Politica_de_Retencao.md) | Descrito |
+| UC-31 Enviar lembretes e notificações | Verônica Ribeiro Oliveira Palmeira | Formaliza a rotina automática de lembretes e notificações com respeito às preferências do usuário | [UC-31_Enviar_Lembretes_e_Notificacoes.md](completos/UC-31_Enviar_Lembretes_e_Notificacoes.md) | Descrito |
 
-Os cinco casos sugeridos na seção 9 do diagrama estão descritos.
+Os casos completos definidos para as etapas 1 e 2 estão descritos.
 
 ---
 
