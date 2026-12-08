@@ -429,7 +429,7 @@ pode corrigir os itens na branch
 | Artefato | Telas do protótipo no Figma (`docs/prototipacao/telas/`) usadas no [PIhc-01 a PIhc-31](../../arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) |
 | O que a IA fez | Revisou as telas feitas pela integrante, apontando o que faltava nelas e os pontos dos casos de uso que ainda não tinham sido desenhados no Figma. As telas foram desenhadas e ajustadas pela integrante no Figma |
 
-**Mensagem 1** (grafia corrigida pela integrante)
+**Mensagem 1** 
 
 ```text
 Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu esqueci de desenhar no Figma.
@@ -446,31 +446,7 @@ Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu 
 | Data de acesso | 08 dez. 2026 |
 | Integrante | Júlia de Souza Nascimento |
 | Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
-| O que a IA fez | Redigiu a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada a partir da issue #98, do DPac-03, dos DCmp do back-end, do PIhc e das decisões arquiteturais. Depois aplicou os ajustes pedidos na revisão da PR #138: perfis, interface de sessão, setas de carregamento, rastreabilidade de requisitos e registro do uso de IA |
-
-**Mensagem 1**
-
-```text
-continue a minha issue 98
-```
-
-**Mensagem 2**
-
-```text
-revisa a minha pr pra ver se tem algo errado coloca qm ficou pra revisar ela como revisor
-```
-
-**Mensagem 3**
-
-```text
-e descreve melhor a pr igual as anteriores do repositorio
-```
-
-**Mensagem 4**
-
-```text
-faz as correcoes que a isa passou
-```
+| O que a IA fez | Aplicou os ajustes pedidos na revisão da PR #138: perfis, interface de sessão, setas de carregamento, rastreabilidade de requisitos e registro do uso de IA |
 
 ---
 
