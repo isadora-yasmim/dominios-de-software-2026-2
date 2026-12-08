@@ -62,8 +62,8 @@
 | REF-19 | IETF. [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) – Common Format and MIME Type for Comma-Separated Values (CSV) Files. 2005. | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Especificação IEEE 830](../especificacao/Especificacao_Requisitos_IEEE830.md) |
 | REF-20 | IETF. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) – The JavaScript Object Notation (JSON) Data Interchange Format. 2017. | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Especificação IEEE 830](../especificacao/Especificacao_Requisitos_IEEE830.md) |
 | REF-21 | IETF. [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238) – TOTP: Time-Based One-Time Password Algorithm. 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80), ADR-08 |
-| REF-22 | IETF. [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265) – HTTP State Management Mechanism (cookies). 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
-| REF-23 | IETF. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) – Problem Details for HTTP APIs. 2023. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
+| REF-22 | IETF. [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265) – HTTP State Management Mechanism (cookies). 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80); [Seção 4.1 — Browser, servidor web e servidor de aplicação](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) |
+| REF-23 | IETF. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) – Problem Details for HTTP APIs. 2023. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80); [Seção 4.1 — Browser, servidor web e servidor de aplicação](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) |
 | REF-24 | OpenAPI Initiative. [OpenAPI Specification](https://spec.openapis.org/oas/latest.html). | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-25 | ABNT. *NBR 14724: Informação e documentação – Trabalhos acadêmicos – Apresentação*. Rio de Janeiro: ABNT, 2011. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 5 (identificação e fonte de figuras e tabelas) |
 | REF-26 | OMG. [Unified Modeling Language (UML), versão 2.5.1](https://www.omg.org/spec/UML/2.5.1). 2017. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 4 (notação dos diagramas) |
@@ -103,6 +103,9 @@
 | REF-53 | RICHARDSON, C. [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-54 | BROWN, S. [The C4 model for visualising software architecture](https://c4model.com/). | [Guia de padrões](../arquitetura/Padroes.md) (#79), seções 1 e 2 (níveis de contexto, containers, componentes e código) |
 | REF-55 | PLANTUML. [Guia de referência da linguagem](https://plantuml.com/guide). | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 4 (ferramenta e estilo dos diagramas) |
+| REF-56 | FIELDING, R. et al. [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110). 2022. Métodos, cabeçalhos e códigos de status HTTP. | [Seção 4.1 — Browser, servidor web e servidor de aplicação](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) |
+| REF-57 | FIELDING, R.; RESCHKE, J. [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111). 2022. Diretivas de cache HTTP. | [Seção 4.1 — Browser, servidor web e servidor de aplicação](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) |
+| REF-58 | WHATWG. [Fetch Standard](https://fetch.spec.whatwg.org/). CORS e processamento de requisições feitas pelo browser. | [Seção 4.1 — Browser, servidor web e servidor de aplicação](../arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md) (#84) |
 
 ---
 
@@ -161,7 +164,7 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 |---|---|---|
 | ISO/IEC/IEEE 12207 (processos de ciclo de vida de software) | Introdução (#81) | Ainda não citada |
 | LARMAN, cap. 11 (contratos de operação) | Contratos CTR-01 a CTR-03 (#105) | Citado no guia de padrões (#79), que define o modelo de contrato; capítulo acrescentado à REF-01. Os contratos (#105) devem citá-lo também |
-| RFC 9110 (semântica do HTTP: métodos, cabeçalhos e status) | Seção 4 – ambiente operacional web (#84, #85) | Ainda não citada |
+| RFC 9110 (semântica do HTTP: métodos, cabeçalhos e status) | Seção 4 – ambiente operacional web (#84, #85) | Citada pela seção 4.1 (#84), REF-56 |
 
 ---
 
