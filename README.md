@@ -103,7 +103,7 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | 13 | PIhc – protótipo de IHC por caso de uso | 5 | `docs/arquitetura/pihc/` (a criar) | #96 |
 | **N3 – Componentes** |||||
 | 14 | DCmp – diagramas de componentes do backend e do frontend | 5 | [`DCmp_Backend.md`](docs/arquitetura/5-modelagem/n3-componentes/DCmp_Backend.md) · DCmp do frontend a criar | #97, #98 |
-| 15 | ECBD – esquema conceitual de banco de dados (DCD/MER e DDC) | 5 | — | #99 |
+| 15 | ECBD – esquema conceitual de banco de dados (DCD/MER e DDC) | 5 | `docs/arquitetura/5-modelagem/n3-componentes/DCD_Diagramas_Conceituais.md` e `DDC_Dicionarios_de_Classes.md` | #99 |
 | 16 | DSeq entre componentes | 5 | — | #100, #101 |
 | **N4 – Código** |||||
 | 17 | EOBD – esquema operacional de banco de dados | 5 | `docs/arquitetura/eobd/` (a criar) | #102 |

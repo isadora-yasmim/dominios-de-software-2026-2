@@ -739,7 +739,7 @@ Cada uma das 64 telas do [PIhc](../n2-containers/PIhc_Prototipos_IHC.md) é impl
 
 **Uso de inteligência artificial**
 
-- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos DCmp-11 a DCmp-19 (`.puml`) e desta descrição a partir da issue #98, do DPac-03, do DCmp do back-end, do PIhc e das decisões arquiteturais. Questão: Apêndice II, Seção II.13 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos DCmp-11 a DCmp-19 (`.puml`) e desta descrição a partir da issue #98, do DPac-03, do DCmp do back-end, do PIhc e das decisões arquiteturais. Questão: Apêndice II, Seção II.14 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
 

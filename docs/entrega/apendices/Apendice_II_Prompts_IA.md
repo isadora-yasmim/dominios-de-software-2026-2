@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.8 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.9 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -437,18 +437,55 @@ Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu 
 
 ---
 
-## II.13 Diagramas de componentes do frontend (#98)
+## II.13 ECBD – diagramas conceituais e dicionários de classes (#99)
+<!-- sessao: session_01AMqANZHeFXSFPFoo2iLFPZ -->
 
 | Campo | Valor |
 |---|---|
 | Referência | REF-102 |
 | Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
 | Data de acesso | 08 dez. 2026 |
-| Integrante | Júlia de Souza Nascimento |
-| Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
-| O que a IA fez | Aplicou os ajustes pedidos na revisão da PR #138: perfis, interface de sessão, setas de carregamento, rastreabilidade de requisitos e registro do uso de IA |
+| Integrante | Ana Luísa Pereira dos Santos |
+| Artefato | DCD-01 a DCD-08 e DDC-01 a DDC-08 (`docs/arquitetura/5-modelagem/n3-componentes/`: `DCD_Diagramas_Conceituais.puml` e `.md`, imagens em `img/` e `DDC_Dicionarios_de_Classes.md`); caminho do ECBD no `README.md` |
+| O que a IA fez | Leu o guia de padrões, o DPac, o modelo ER e o dicionário de dados e gerou, por programa, os sete diagramas conceituais (um por módulo com dados persistentes) e os sete dicionários de classes a partir do ER e do dicionário, sem alterar classes nem atributos. Conferiu que as 56 classes e os atributos do DCD e do DDC são os mesmos, verificou que as imagens do ER já estavam na versão 1.2 e listou as pendências do modelo apontadas por outros artefatos, sem aplicá-las |
+
+**Mensagem 1**
+
+```text
+temos q fazer essa nossa: ECBD – Esquema conceitual de banco de dados (DCD/MER + DDC) #99
+Open
+Open
+[ECBD – Esquema conceitual de banco de dados (DCD/MER + DDC)](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/99#top)
+#99
+Description
+[isadora-yasmim](https://github.com/isadora-yasmim)
+opened [3w ago](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/99#issue-6475080702)
+Owner
+Base: [Modelo_Dominio_ER.md](https://github.com/isadora-yasmim/dominios-de-software-2026-2/blob/main/docs/modelagem/modelo-dados/Modelo_Dominio_ER.md) e [Dicionario_de_Dados.md](https://github.com/isadora-yasmim/dominios-de-software-2026-2/blob/main/docs/Dicionario_de_Dados.md). Um ECBD para cada pacote com dados persistentes em [#90](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/90).
+
+* DCD sem operações ou MER, por área (organização, competências, feedbacks, ciclos, metas/planos, LGPD)
+DDC: descrição de cada classe de dados e de seus atributos
+Toda classe do DCD/MER está no DDC e vice-versa (consistência, item a)
+Regerar as imagens da pasta `img/` (ainda na versão 1.0 do modelo)
+Manter o tratamento do anonimato (seção 10 do modelo ER)
+
+Artefato: ECBD (DCD/MER + DDC)
+Autor(a): Ana Luísa Pereira dos Santos · Revisor(a): Isadora Yasmim da Silva (regra 3 do enunciado: a mesma pessoa não pode ser autora e revisora do mesmo item)
+Branch: `<nº-da-issue>-<descricao-curta>` · PR com `Closes #<nº>` e aprovação de outro integrante.
+```
 
 ---
+
+## II.14 Diagramas de componentes do frontend (#98)
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-103 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Júlia de Souza Nascimento |
+| Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
+| O que a IA fez | Redigiu a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada, e aplicou os ajustes pedidos na revisão da PR #138. |
 
 ## Histórico de revisões
 
@@ -463,4 +500,5 @@ Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu 
 | 1.6 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.10 (diagramas de pacotes, issue #90) e II.11 (revisão do PR #130) |
 | 1.7 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.12: protótipos de IHC por caso de uso (issue #96) |
 | 1.8 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: mensagem 4, ajustes da revisão do PR #135 |
-| 1.9 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.13: diagramas de componentes do frontend (issue #98) |
+| 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
+| 2.0 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.14: diagramas de componentes do frontend (issue #98) |
