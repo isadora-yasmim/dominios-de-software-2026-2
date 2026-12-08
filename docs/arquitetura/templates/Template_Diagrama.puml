@@ -1,0 +1,33 @@
+' <ID> – <Título do diagrama> · Issue #<nº> · Autor(a): <Nome> · Revisor(a): <Nome>
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+'
+' Como usar este template:
+'   1. Copie para docs/arquitetura/5-modelagem/<nivel>/ e renomeie para <ID>_<Titulo_Curto>.puml
+'   2. Troque XXX-01_Titulo_Curto (nome da imagem) e XXX-01 (rodapé) pelo ID do item
+'   3. Apague o exemplo e a linha da legenda que não usar
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml XXX-01_Titulo_Curto
+!include ../../templates/estilo.puml
+right footer XXX-01
+
+' ---------- conteúdo do diagrama (exemplo) ----------
+actor "Colaborador" as COL
+node "Servidor de aplicação" as APP
+database "PostgreSQL" as BD <<confidencial>>
+node "Serviço de e-mail" as SMTP <<externo>>
+
+COL --> APP : HTTPS
+APP --> BD : JDBC/TLS
+APP --> SMTP : SMTP/TLS
+
+' ---------- legenda (obrigatória com estereótipos ou cores) ----------
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Elemento do sistema |
+  |<#F2F2F2> | Sistema externo (estereótipo externo) |
+  |<#FBE5D6> | Dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
