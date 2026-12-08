@@ -1,7 +1,7 @@
 # Guia de padrões da arquitetura
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #79 e #89 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
+**Versão:** 1.2 · **Data:** 08/12/2026 · **Issue:** #79, #89 e #82 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
 
 | Item | Descrição |
 |---|---|
@@ -9,7 +9,7 @@
 | Propósito | Fixar, antes da modelagem, como cada item da arquitetura é identificado, descrito, desenhado e apresentado, para que o documento único seja consistente, rastreável e fácil de navegar |
 | Público-alvo | Autores e revisores das issues #81 a #111 |
 | Uso no documento final | Não entra no PDF. Orienta todos os artefatos das seções 1 a 5 e é a base do checklist de revisão (seção 9) |
-| Identificadores | Define os prefixos `DImp`, `DPN`, `DCdu`, `DPac`, `PIhc`, `DCmp`, `DCD`, `DDC`, `DSeq`, `EOBD`, `DCla` e `CTR` (seção 2) |
+| Identificadores | Define os prefixos `DImp`, `DPN`, `DCdu`, `DPac`, `PIhc`, `DCmp`, `DCD`, `DDC`, `DSeq`, `EOBD`, `DCla`, `CTR`, `PI` e `PC` (seção 2) |
 
 ---
 
@@ -103,6 +103,8 @@ Todo item da seção 5 tem um identificador único no formato **`<Prefixo>-<nn>`
 | `EOBD` | Esquema operacional de banco de dados (tabelas, tipos e tamanhos) | N4 | `EOBD-mm`, com `mm` = número do módulo (Tabela 2) | #102 |
 | `DCla` | Diagrama de classes de um componente | N4 | `DCla-01` em diante, na ordem dos módulos da Tabela 2 | #103 |
 | `CTR` | Contrato de operação (Larman, cap. 11) | N4 | `CTR-01` a `CTR-03`; `CTR-0n` corresponde a `DSeq-3n` | #105 |
+| `PI` | Parte interessada (stakeholder) | Seção 2 | `PI-01` em diante | #82 |
+| `PC` | Preocupação (concern) de parte interessada | Seção 2 | `PC-01` em diante | #82 |
 
 **Tabela 2 – Número de cada módulo.** Usa os módulos propostos no ADR-01 (#80). Se o DPac-01 (#90) mudar a lista, esta tabela é atualizada no mesmo PR.
 
@@ -362,3 +364,4 @@ A lista consolidada do projeto está em [Referências](../entrega/Referencias.md
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Versão inicial: estrutura de pastas, identificadores, cabeçalho padrão, estilo PlantUML, regras de figuras e tabelas e templates (issue #79) |
 | 1.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 3: cor de caso de uso de outra área (DCdu); seção 4.1: fonte do DCdu na pasta n1-contexto (issue #89) |
+| 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 1 e cabeçalho: prefixos `PI` e `PC` da seção 2 (issue #82) |

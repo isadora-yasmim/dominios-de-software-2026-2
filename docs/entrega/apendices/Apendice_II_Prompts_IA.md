@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.3 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.4 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -284,6 +284,38 @@ Pode começar, e instalei o plantuml em C:\Program Files\plantuml, testei o coma
 
 ---
 
+## II.8 Seção 2 – Partes interessadas e preocupações (#82)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-97 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | Seção 2 (`docs/arquitetura/2-stakeholders/Stakeholders_e_Preocupacoes.md`) e prefixos `PI` e `PC` no guia de padrões |
+| O que a IA fez | Verificou as entradas da issue no repositório (mensagem 1) e redigiu a seção: partes interessadas, preocupações e matriz parte interessada × preocupação × requisito × modelo, a partir do Documento Visão, da Lista Geral e das decisões arquiteturais (mensagem 2). Depois, aplicou os ajustes pedidos na revisão do PR #128 (mensagem 3) |
+
+**Mensagem 1**
+
+```text
+Verifique se está tudo correto para começar a issue https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/82
+```
+
+**Mensagem 2**
+
+```text
+Pode começar agora
+```
+
+**Mensagem 3**
+
+```text
+Analise as mudanças pedidas em https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/128
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -292,3 +324,4 @@ Pode começar, e instalei o plantuml em C:\Program Files\plantuml, testei o coma
 | 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.5: guia de padrões da arquitetura (issue #79) |
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |
+| 1.4 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.8: partes interessadas e preocupações (issue #82) |
