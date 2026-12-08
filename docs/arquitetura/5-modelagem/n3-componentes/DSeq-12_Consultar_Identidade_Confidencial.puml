@@ -1,0 +1,65 @@
+' DSeq-12 – Consultar a identidade do emissor confidencial (ADR-10, item 6) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-12_Consultar_Identidade_Confidencial
+!include ../../templates/estilo.puml
+right footer DSeq-12
+autonumber
+
+actor "RH" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "Moderacao\n(DCmp-16)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de avaliação\n(DCmp-04)" as API
+  participant "AvaliacaoService\n(DCmp-04)" as AV
+  participant "VinculoConfidencialService\n(DCmp-07)" as VINC <<confidencial>>
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "Repositórios de avaliação\n(DCmp-04)" as REPO
+end box
+
+note over UI : A ação ainda não existe na tela nem\nem caso de uso próprio (D-10).
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+ATOR -> UI : pede a identidade do emissor de uma resposta,\ninformando a justificativa
+UI -> CLI : consultarIdentidade(respostaId, justificativa)
+CLI -> API : POST /api/v1/respostas/{id}/identidade
+API -> API : endpoint restrito ao perfil RH (ADR-09)
+API -> AV : consultarIdentidade(usuario, respostaId, justificativa)
+AV -> REPO : buscar(RespostaAvaliacao, modalidade)
+REPO --> AV : avaliado e modo de identificação
+alt modo anônimo ou identificado
+  AV --> API : não há vínculo a consultar
+  API --> CLI : 404 Not Found
+else o usuário RH é o avaliado (RN-004)
+  AV --> API : recusa
+  API --> CLI : 403 Forbidden
+else modo confidencial e RH autorizado
+  AV -> VINC : consultarIdentidade(usuario, RESPOSTA, respostaId, justificativa)
+  VINC -> ORG : consultarPerfis(usuario)
+  ORG --> VINC : perfil RH confirmado
+  VINC -> AUD : registrar(CONSULTA_IDENTIDADE, RESPOSTA, respostaId,\njustificativa, ator = RH)
+  alt auditoria não gravada
+    AUD --> VINC : falha
+    VINC --> AV : recusa, sem ler o vínculo (RNF-003)
+    AV --> API : erro
+    API --> CLI : 503 Problem Details
+  else auditoria gravada antes da leitura (ADR-12)
+    AUD --> VINC : registro gravado
+    VINC -> VINC : lê e decifra o vínculo com K_vinculo\n(papel app_confidencial)
+    VINC --> AV : emissorId
+    AV -> ORG : consultarColaborador(emissorId)
+    ORG --> AV : nome e cargo
+    AV --> API : identidade do emissor
+    API --> CLI : 200 OK
+    CLI --> UI : identidade, só na tela, sem guardar no navegador
+  end
+end
+legend right
+  |= Marca |= Significado |
+  | «confidencial» | Componente que trata o vínculo confidencial (ADR-10) |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

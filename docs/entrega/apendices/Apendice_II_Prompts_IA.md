@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.10 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.13 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -590,6 +590,51 @@ sim, pode fazer o commit e abrir o PR
 
 ---
 
+## II.17 Diagramas de sequência entre componentes – parte 1 (#100)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-106 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | `DSeq-01` a `DSeq-12` (`.puml`) e `DSeq_Componentes_Parte_1.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; uso da REF-106 nas referências |
+| O que a IA fez | Leu a issue, o guia de padrões, os DCmp do back-end e do front-end, o ECBD, o EOBD, os casos de uso UC-06 a UC-16 e UC-31 e as decisões arquiteturais. Redigiu os doze diagramas de sequência, a tabela de mensagens entre componentes, a tabela de classes do ECBD e as decisões e inconsistências encontradas (mensagem 1). As imagens foram geradas pelo integrante com o comando do guia de padrões. Depois, verificou o PR #141: refez o commit sobre a `main` reescrita e trocou a revisora para Verônica Ribeiro Oliveira Palmeira, como ela pediu na revisão, inclusive na tabela de autoria (mensagem 2). Por fim, renumerou o registro para REF-106 e II.17, como combinado com o PR #140, e verificou se era preciso refazer o histórico local por causa da reescrita da `main` (mensagens 3 e 4) |
+
+**Mensagem 1**
+
+```text
+Faça a issue https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/100
+```
+
+**Mensagem 2**
+
+```text
+Verifique o estado da https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/141
+```
+
+**Mensagem 3**
+
+```text
+Ela colocou outro comentario, verifique se foi corrigido Mais uma correção, além do nome da revisora: esta PR e a [#140](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140) (DCla, [#103](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/103)) usavam a mesma numeração. Combinamos lá que a [#140](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140) fica com a REF-105, a seção II.16 e as versões 1.10 do `Referencias.md` e 1.12 do `Apendice_II_Prompts_IA.md`. A Isa já deixou a REF-106 e a II.17 reservadas para esta PR.
+Então, aqui, por favor:
+
+* `Referencias.md`: REF-105 → REF-106, e a linha do histórico passa para a versão 1.11;
+* `Apendice_II_Prompts_IA.md`: seção II.16 → II.17, e a linha do histórico passa para a versão 1.13;
+* trocar as menções a REF-105 e II.16 no `DSeq_Componentes_Parte_1.md` (seção 18) e na descrição da PR.
+
+Depois do merge da [#140](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/140) vai dar conflito nesses dois arquivos. Na resolução, é só manter as duas entradas, cada uma com o seu número.
+```
+
+**Mensagem 4**
+
+```text
+outra coisa, minha colega recomendou dar git reset --hard para corrigir um erro que ela tinha cometido (fez o claude aparecer como colaborador), veja se precisa fazer isso aqui tambem
+```
+
+---
+
 ## II.18 Revisão e correção do PR dos diagramas de classes (#103, PR #140)
 <!-- sessao: dc496c7d-91d9-432d-b35b-91fbf364b8a6 -->
 
@@ -659,4 +704,5 @@ sim, pode fazer o commit e abrir o PR
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
 | 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.16 e II.18: diagramas de classes dos componentes e revisão do PR #140 (issue #103) |
-| 1.13 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.19: diagramas de sequência de operações de classe (issue #104) |
+| 1.13 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.17: diagramas de sequência entre componentes, parte 1, e ajustes da revisão do PR #141 (issue #100) |
+| 1.14 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.19: diagramas de sequência de operações de classe (issue #104) |

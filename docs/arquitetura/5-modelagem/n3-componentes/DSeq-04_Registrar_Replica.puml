@@ -1,0 +1,76 @@
+' DSeq-04 – Registrar réplica (UC-10) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-04_Registrar_Replica
+!include ../../templates/estilo.puml
+right footer DSeq-04
+autonumber
+
+actor "Receptor" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "FeedbacksRecebidosEEnviados\n(DCmp-15)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de feedback\n(DCmp-03)" as API
+  participant "FeedbackService\n(DCmp-03)" as FS
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "VinculoConfidencialService\n(DCmp-07)" as VINC <<confidencial>>
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "NotificacaoService\n«Notificador» (DCmp-08)" as NOT
+  participant "Repositórios de feedback\n(DCmp-03)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+ATOR -> UI : abre um feedback recebido
+UI -> CLI : obterFeedback(id)
+CLI -> API : GET /api/v1/feedbacks/{id}
+API -> FS : obterFeedback(usuario, id)
+FS -> ORG : consultarRelacao(usuario, receptor)
+ORG --> FS : receptor, gestor direto, RH ou nenhuma
+alt usuário fora do público do feedback (ADR-09)
+  FS --> API : não encontrado
+  API --> CLI : 404 Not Found
+else usuário autorizado
+  FS -> REPO : buscar(Feedback, versão vigente, fatos e réplicas)
+  REPO --> FS : feedback
+  FS --> API : feedback, sem emissor se confidencial
+  API --> CLI : 200 OK
+  CLI --> UI : feedback e réplicas
+end
+ATOR -> UI : escreve a réplica
+loop a cada campo alterado (RNF-012)
+  UI -> CLI : salvarRascunhoReplica(id, texto)
+  CLI -> API : PUT /api/v1/feedbacks/{id}/replicas/rascunho
+  API -> FS : salvarRascunhoReplica(usuario, id, texto)
+  FS -> REPO : atualizar(rascunho da réplica)
+end
+ATOR -> UI : confirma o envio
+UI -> CLI : enviarReplica(id)
+CLI -> API : POST /api/v1/feedbacks/{id}/replicas
+API -> FS : enviarReplica(usuario, id)
+FS -> FS : confere que o usuário é o receptor e o texto não está vazio
+group transação (esquema trilha)
+  FS -> REPO : salvar(Replica, criada_em)
+  FS -> AUD : registrar(CRIACAO, Replica, ator = Receptor)
+  alt feedback identificado
+    FS -> NOT : notificar(emissor, REPLICA_RECEBIDA)
+  else feedback confidencial (UC10-D02, D-03)
+    FS -> VINC : avisarEmissor(FEEDBACK, feedbackId, REPLICA_RECEBIDA)
+    VINC -> VINC : lê o vínculo (papel app_confidencial)
+    VINC -> AUD : registrar(CONSULTA_IDENTIDADE, finalidade = aviso, ator = sistema)
+    VINC -> NOT : notificar(emissor, REPLICA_RECEBIDA)
+    VINC --> FS : aviso registrado, sem devolver o emissor
+  end
+end
+FS --> API : réplica registrada
+API --> CLI : 201 Created
+CLI --> UI : feedback com a nova réplica
+UI --> ATOR : mostra a réplica abaixo do texto do emissor
+legend right
+  |= Marca |= Significado |
+  | «confidencial» | Componente que trata o vínculo confidencial (ADR-10) |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

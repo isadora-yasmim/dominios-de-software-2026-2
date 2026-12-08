@@ -1,0 +1,66 @@
+' DSeq-11 – Liberar e consultar os resultados do ciclo (UC-15, UC-22) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-11_Liberar_Resultados
+!include ../../templates/estilo.puml
+right footer DSeq-11
+autonumber
+
+actor "Gestor ou RH" as ATOR
+actor "Avaliado" as AVD
+box "SPA React + TypeScript (navegador)"
+  participant "AcompanhamentoDoCiclo\n(DCmp-16)" as UI
+  participant "ResultadoDoCiclo\n(DCmp-16)" as RES
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de avaliação\n(DCmp-04)" as API
+  participant "AvaliacaoService\n(DCmp-04)" as AV
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "NotificacaoService\n«Notificador» (DCmp-08)" as NOT
+  participant "Repositórios de avaliação\n(DCmp-04)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+== Liberação (UC-15, passos 10 a 13) ==
+ATOR -> UI : pede para liberar e confirma que nenhuma\nresposta poderá mais ser ocultada (UC15-D01)
+UI -> CLI : liberarResultados(cicloId)
+CLI -> API : POST /api/v1/ciclos/{id}/liberacao
+API -> AV : liberarResultados(usuario, cicloId)
+alt ciclo não está ENCERRADO
+  AV --> API : conflito de situação
+  API --> CLI : 409 Problem Details
+else ciclo ENCERRADO
+  group transação (esquema trilha)
+    AV -> REPO : marcar RESULTADOS_LIBERADOS e resultados_liberados_em
+    AV -> AUD : registrar(ALTERACAO, CicloAvaliacao RESULTADOS_LIBERADOS, ator)
+    loop cada avaliado
+      AV -> NOT : notificar(avaliado, RESULTADOS_LIBERADOS)
+    end
+  end
+  API --> CLI : 200 OK
+  CLI --> UI : ciclo com resultados liberados
+end
+
+== Consulta pelo avaliado (T-19) ==
+AVD -> RES : abre o resultado do ciclo
+RES -> CLI : obterResultado(cicloId)
+CLI -> API : GET /api/v1/ciclos/{id}/resultado
+API -> AV : obterResultado(usuario, cicloId)
+alt resultados ainda não liberados ou usuário não é o avaliado (ADR-09)
+  AV --> API : não encontrado
+  API --> CLI : 404 Not Found
+else autorizado
+  AV -> REPO : buscar ResultadoConsolidado do avaliado
+  REPO --> AV : valores, número de respostas e categoria AGREGADO
+  AV --> API : só o resultado consolidado; nenhum ItemResposta\nde modalidade não identificada (ADR-10, item 7)
+  API --> CLI : 200 OK
+  CLI --> RES : resultado
+  RES --> AVD : resultado com mínimo de respondentes e comparação\ncom a autoavaliação (GraficoComTabela, DCmp-12)
+end
+legend right
+  |= Marca |= Significado |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

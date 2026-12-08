@@ -233,7 +233,7 @@ A tabela resume o que cada diagrama cria, altera e associa, para orientar as pó
 - [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) (#80): ADR-05, ADR-06, ADR-09, ADR-10 e ADR-11.
 - Casos de uso completos [UC-08](../../../modelagem/casos-de-uso/completos/UC-08_Registrar_Feedback.md), [UC-14](../../../modelagem/casos-de-uso/completos/UC-14_Responder_Avaliacao.md) e [UC-16](../../../modelagem/casos-de-uso/completos/UC-16_Consolidar_Resultados_do_Ciclo.md).
 - [Dicionários de classes](../n3-componentes/DDC_Dicionarios_de_Classes.md) (#99): DDC-03, DDC-04 e DDC-07.
-- DSeq entre componentes, parte 1 (#100): DSeq-02, DSeq-08, DSeq-09 e DSeq-10.
+- [DSeq entre componentes, parte 1](../n3-componentes/DSeq_Componentes_Parte_1.md) (#100): DSeq-02, DSeq-08, DSeq-09 e DSeq-10; decisões D-04, D-07, D-08 e D-09 e inconsistência I-03.
 
 **Uso de inteligência artificial**
 
