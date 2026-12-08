@@ -633,7 +633,7 @@ As sugestões de horários livres da tela de sessão de feedback (T-46) são cal
 **Uso de inteligência artificial**
 
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para redigir a primeira versão deste documento a partir da issue #80 e dos artefatos da 1ª etapa. Questão: Apêndice II, Seção II.3 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
-- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e acrescentar ao ADR-01 a nota que aponta para a lista definitiva de módulos do DPac-02. Questão: Apêndice II, Seção II.8 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e acrescentar ao ADR-01 a nota que aponta para a lista definitiva de módulos do DPac-02. Questão: Apêndice II, Seção II.11 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../entrega/Referencias.md).
 

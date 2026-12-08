@@ -1,7 +1,7 @@
 # DCdu – Diagramas de casos de uso
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 2.0 · **Data:** 08/12/2026 · **Issue:** #89 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Júlia de Souza Nascimento
+**Versão:** 2.1 · **Data:** 08/12/2026 · **Issue:** #89 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Júlia de Souza Nascimento
 
 | Item | Descrição |
 |---|---|
@@ -29,7 +29,7 @@
 
 Os oito diagramas são os da 1ª etapa (#47, corrigidos em #55), agora identificados como DCdu-01 a DCdu-08. A descrição de cada ator, de cada caso de uso e das relações `include` e `extend`, a cobertura dos requisitos funcionais e o que ficou fora dos diagramas continuam no [diagrama de casos de uso da 1ª etapa](../../../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md), que agora mostra estas mesmas imagens. Este documento não repete essas tabelas: ele registra os identificadores e a revisão feita na 2ª etapa.
 
-- O retângulo é a fronteira do sistema e os pacotes do DCdu-01 são as sete áreas, as mesmas dos módulos do ADR-01.
+- O retângulo é a fronteira do sistema e os pacotes do DCdu-01 são as sete áreas de negócio. Elas não coincidem exatamente com os módulos do back-end: o DPac-02 (#90) separa as notificações em `notificacao` e coloca o UC-18 (check-in) em `desenvolvimento`.
 - A seta vazada de Gestor para Colaborador é generalização: o Gestor pode fazer tudo o que o Colaborador faz.
 - `<<include>>` é obrigatório (todo encerramento de ciclo consolida os resultados); `<<extend>>` é opcional (por exemplo, a moderação só acontece quando há resposta inadequada).
 - O estereótipo `<<tempo>>` marca o Relógio do sistema, que dispara casos de uso sem uma pessoa como iniciadora.
@@ -242,7 +242,7 @@ O Relógio do sistema aplica a política de retenção e envia lembretes e notif
 
 | Decisão | Efeito nos casos de uso |
 |---|---|
-| ADR-01 a ADR-05 (estilo, SPA, Nginx, Spring Boot, PostgreSQL) | Nenhum. São decisões técnicas; as sete áreas dos diagramas coincidem com os módulos do ADR-01 |
+| ADR-01 a ADR-05 (estilo, SPA, Nginx, Spring Boot, PostgreSQL) | Nenhum. São decisões técnicas. As sete áreas dos diagramas partem dos módulos propostos no ADR-01; a lista definitiva de módulos é a do DPac-02 (#90) |
 | ADR-06 (notificações e rotinas automáticas) | **Divergência de texto, sem mudança nos diagramas.** O ADR-06 diz que as rotinas automáticas "abrem e encerram ciclos e consolidam resultados". Nos casos de uso, o encerramento é feito pelo Gestor ou pelo RH (UC-15) e inclui a consolidação (UC-16); só a abertura na data planejada é automática (extensão do UC-13 completo). O DPN-02 também mostra o encerramento feito por uma pessoa. Os diagramas foram mantidos, e o texto do ADR-06 deve ser ajustado (seção 5) |
 | ADR-07 e ADR-08 (autenticação com TOTP e sessão) | Nenhum. Login, segundo fator, códigos de recuperação e redefinição de senha são passos para chegar aos objetivos, e não objetivos: continuam fora dos diagramas, como pré-condição de todos os casos de uso (seção 8 do diagrama da 1ª etapa) |
 | ADR-09 (autorização por perfil e escopo) | Nenhum. Os perfis do ADR-09 são os atores dos diagramas |
@@ -305,3 +305,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 |---|---|---|---|
 | 1.0 | 17/11/2026 | Davi Augusto Ferreira de Carvalho | Diagramas de casos de uso da 1ª etapa (#47), corrigidos em #55 |
 | 2.0 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Identificadores DCdu-01 a DCdu-08, estilo do guia de padrões, revisão frente às decisões arquiteturais e consistência com o DImp-01 (issue #89) |
+| 2.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Áreas do DCdu × módulos do DPac-02 (revisão do PR #130) |

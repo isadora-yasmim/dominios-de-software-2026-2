@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.4 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.6 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -258,19 +258,12 @@ Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://gith
 
 ---
 
-## II.7 Diagramas de pacotes (#90)
-<!-- sessao: adc1d86b-9ae6-4405-8d32-30368fd43de5 -->
 ## II.7 Diagramas de casos de uso (#89)
 <!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
 
 | Campo | Valor |
 |---|---|
 | Referência | REF-96 |
-| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
-| Data de acesso | 08 dez. 2026 |
-| Integrante | Isadora Yasmim da Silva |
-| Artefato | DPac-01 a DPac-03 (`docs/arquitetura/5-modelagem/n2-containers/DPac-0n_*.puml`, imagens em `img/` e `DPac_Pacotes.md`); Tabela 1 e Tabela 2 do guia de padrões (`docs/arquitetura/Padroes.md`); citações de DCmp em `docs/arquitetura/3-rnf-mecanismos/README.md`, `docs/arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md` e `Sessao_Estado.md` |
-| O que a IA fez | Atualizou a `main` local, criou a branch da issue e redigiu os três diagramas de pacotes e sua descrição a partir da issue #90, dos ADR-01 a ADR-13, do modelo ER, dos casos de uso e do protótipo. Propôs a lista definitiva de módulos (com notificações em módulo próprio, check-ins em `desenvolvimento` e vínculo confidencial em `privacidade`, para evitar ciclos), as regras de dependência e a numeração dos pacotes usada pelos DCmp, ECBD e EOBD, e atualizou a Tabela 2 do guia de padrões (mensagem 1). Depois, alinhou à nova numeração as citações de DCmp das seções 3 e 4 e corrigiu, na issue #97, a lista de sistemas externos conforme o ADR-13 (mensagem 2). Por fim, gerou as imagens com o PlantUML 1.2026.10, baixado pela integrante, como pede a seção 4.1 do guia de padrões (mensagem 3), e fez o commit e abriu o PR da issue (mensagem 4) |
 | Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
 | Data de acesso | 08 dez. 2026 |
 | Integrante | Davi Augusto Ferreira de Carvalho |
@@ -280,52 +273,12 @@ Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://gith
 **Mensagem 1**
 
 ```text
-implemente a issue 90, mas antes atualize a main local
-```
-
-**Mensagem 2** (resposta aos pontos de atenção apontados ao fim da mensagem 1: versão do PlantUML, números de DCmp nas seções 3 e 4 e sistema externo "calendário" na issue #97)
-
-```text
-vamos corrigir esses pontos de atenção primeiro
-```
-
-**Mensagem 3**
-
-```text
-já baixei o jar, pode gerar as imagens
-```
-
-**Mensagem 4** (resposta à pergunta "Quer que eu faça o commit, o push e abra o PR com `Closes #90`?")
-
-```text
-sim, pode fazer o commit e abrir o PR
-```
-
----
-
-## II.8 Revisão do PR dos diagramas de pacotes (#90, PR #130)
-<!-- sessao: f2243633-7ded-4d56-be8a-e18aae4dd4d6 -->
-
-| Campo | Valor |
-|---|---|
-| Referência | REF-97 |
-| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
-| Data de acesso | 08 dez. 2026 |
-| Integrante | Isadora Yasmim da Silva |
-| Artefato | DPac-01 a DPac-03 (`docs/arquitetura/5-modelagem/n2-containers/`: `.puml`, imagens em `img/` e `DPac_Pacotes.md`); `docs/arquitetura/Padroes.md`; ADR-01 em `docs/arquitetura/Decisoes_Arquiteturais.md`; citações do DPac em `docs/arquitetura/3-rnf-mecanismos/README.md`, `docs/arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md` e `Sessao_Estado.md` |
-| O que a IA fez | Revisou o PR #130, conferindo os DPac com o modelo ER, o protótipo, os casos de uso, o ADR-01, o guia de padrões e o DImp-01, e apontou os problemas encontrados (mensagem 1). Depois, aplicou as correções na branch: interface `ConsultaCiclo` para o feedback formal (D-07), `analise` entre os módulos usados pela área `feedback` do front-end, citações entre arquivos pelo identificador ou pela seção (regra 3 da seção 5.4 do guia de padrões), DCD-08 e DDC-08 na D-05, nota no ADR-01 apontando para o DPac-02, seta `notificacao → compartilhado` e legenda no DPac-02 e posição da seta da API no DPac-01 e no DPac-03, com as imagens geradas de novo no PlantUML (mensagem 2) |
-
-**Mensagem 1**
-
-```text
-revise a pr 130
 Analise se está tudo certo para fazer a issue 89
 ```
 
 **Mensagem 2**
 
 ```text
-pode corrigir os itens na branch
 Pode começar, e instalei o plantuml em C:\Program Files\plantuml, testei o comando java -jar plantuml-1.2026.10.jar -testdot e deu certo
 ```
 
@@ -361,6 +314,68 @@ Pode começar agora
 Analise as mudanças pedidas em https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/128
 ```
 
+## II.10 Diagramas de pacotes (#90)
+<!-- sessao: adc1d86b-9ae6-4405-8d32-30368fd43de5 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-99 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Isadora Yasmim da Silva |
+| Artefato | DPac-01 a DPac-03 (`docs/arquitetura/5-modelagem/n2-containers/DPac-0n_*.puml`, imagens em `img/` e `DPac_Pacotes.md`); Tabela 1 e Tabela 2 do guia de padrões (`docs/arquitetura/Padroes.md`); citações de DCmp em `docs/arquitetura/3-rnf-mecanismos/README.md`, `docs/arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md` e `Sessao_Estado.md` |
+| O que a IA fez | Atualizou a `main` local, criou a branch da issue e redigiu os três diagramas de pacotes e sua descrição a partir da issue #90, dos ADR-01 a ADR-13, do modelo ER, dos casos de uso e do protótipo. Propôs a lista definitiva de módulos (com notificações em módulo próprio, check-ins em `desenvolvimento` e vínculo confidencial em `privacidade`, para evitar ciclos), as regras de dependência e a numeração dos pacotes usada pelos DCmp, ECBD e EOBD, e atualizou a Tabela 2 do guia de padrões (mensagem 1). Depois, alinhou à nova numeração as citações de DCmp das seções 3 e 4 e corrigiu, na issue #97, a lista de sistemas externos conforme o ADR-13 (mensagem 2). Por fim, gerou as imagens com o PlantUML 1.2026.10, baixado pela integrante, como pede a seção 4.1 do guia de padrões (mensagem 3), e fez o commit e abriu o PR da issue (mensagem 4) |
+
+**Mensagem 1**
+
+```text
+implemente a issue 90, mas antes atualize a main local
+```
+
+**Mensagem 2** (resposta aos pontos de atenção apontados ao fim da mensagem 1: versão do PlantUML, números de DCmp nas seções 3 e 4 e sistema externo "calendário" na issue #97)
+
+```text
+vamos corrigir esses pontos de atenção primeiro
+```
+
+**Mensagem 3**
+
+```text
+já baixei o jar, pode gerar as imagens
+```
+
+**Mensagem 4** (resposta à pergunta "Quer que eu faça o commit, o push e abra o PR com `Closes #90`?")
+
+```text
+sim, pode fazer o commit e abrir o PR
+```
+
+---
+
+## II.11 Revisão do PR dos diagramas de pacotes (#90, PR #130)
+<!-- sessao: f2243633-7ded-4d56-be8a-e18aae4dd4d6 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-100 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Isadora Yasmim da Silva |
+| Artefato | DPac-01 a DPac-03 (`docs/arquitetura/5-modelagem/n2-containers/`: `.puml`, imagens em `img/` e `DPac_Pacotes.md`); `docs/arquitetura/Padroes.md`; ADR-01 em `docs/arquitetura/Decisoes_Arquiteturais.md`; citações do DPac em `docs/arquitetura/3-rnf-mecanismos/README.md`, `docs/arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md` e `Sessao_Estado.md` |
+| O que a IA fez | Revisou o PR #130, conferindo os DPac com o modelo ER, o protótipo, os casos de uso, o ADR-01, o guia de padrões e o DImp-01, e apontou os problemas encontrados (mensagem 1). Depois, aplicou as correções na branch: interface `ConsultaCiclo` para o feedback formal (D-07), `analise` entre os módulos usados pela área `feedback` do front-end, citações entre arquivos pelo identificador ou pela seção (regra 3 da seção 5.4 do guia de padrões), DCD-08 e DDC-08 na D-05, nota no ADR-01 apontando para o DPac-02, seta `notificacao → compartilhado` e legenda no DPac-02 e posição da seta da API no DPac-01 e no DPac-03, com as imagens geradas de novo no PlantUML (mensagem 2) |
+
+**Mensagem 1**
+
+```text
+revise a pr 130
+```
+
+**Mensagem 2**
+
+```text
+pode corrigir os itens na branch
+```
+
 ---
 
 ## Histórico de revisões
@@ -370,6 +385,6 @@ Analise as mudanças pedidas em https://github.com/isadora-yasmim/dominios-de-so
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial com as seções II.1 a II.4 (issue #107) |
 | 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.5: guia de padrões da arquitetura (issue #79) |
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |
-| 1.3 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.7: diagramas de pacotes (issue #90); seção II.8: revisão do PR #130 |
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |
 | 1.4 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.8: partes interessadas e preocupações (issue #82) |
+| 1.6 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.10 (diagramas de pacotes, issue #90) e II.11 (revisão do PR #130 |
