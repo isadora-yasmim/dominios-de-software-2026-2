@@ -73,7 +73,7 @@ Dentro da fronteira está o **Sistema Web de Feedback e Gestão de Competências
 
 ## 4. Casos de uso
 
-Formato resumido de Larman: um parágrafo com o cenário principal. A descrição completa de cinco deles, um por integrante, está em [Casos de Uso Completos](Casos_de_Uso_Completos.md) (#48).
+Formato resumido de Larman: um parágrafo com o cenário principal. As descrições completas estão em [Casos de Uso Completos](Casos_de_Uso_Completos.md): cinco da 1ª etapa (#48) e as da 2ª etapa, por área (#91 a #95).
 
 ### 4.1 Organização e parâmetros
 
