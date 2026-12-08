@@ -1,11 +1,17 @@
 # Seção 4.1 — Browser, servidor web, servidor de aplicação e HTTP
 
-**Projeto:** Sistema Web de Feedback e Gestão de Competências  
-**Disciplina:** Domínios de Software (2026/2) · 2ª Entrega: Arquitetura e Desenho Detalhado  
-**Issue:** #84  
-**Versão:** 1.0 · **Data:** 08/12/2026  
-**Autora:** Verônica Ribeiro Oliveira Palmeira  
-**Revisor:** Davi Augusto Ferreira de Carvalho
+**Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
+**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #84 · **Autora:** Verônica Ribeiro Oliveira Palmeira · **Revisor:** Davi Augusto Ferreira de Carvalho
+
+| Item | Descrição |
+|---|---|
+| Tipo e natureza | Texto da seção 4 (ambiente operacional web), não é modelo do sistema |
+| Propósito | Explicar o papel do browser, do servidor web (Nginx) e do servidor de aplicação (Spring Boot/Tomcat) e a estrutura do HTTP usada pela aplicação |
+| Público-alvo | Docente/PO, equipe de desenvolvimento e integrantes do grupo |
+| Uso no documento final | Seção 4.1 do PDF |
+| Identificadores | Não define identificadores; cita ADR-02 a ADR-04 e requisitos da lista geral |
+
+---
 
 ## 1. Objetivo e base
 
