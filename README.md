@@ -114,7 +114,7 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | 21 | Matriz de rastreabilidade da arquitetura | 2 e apêndice | [`Matriz_Rastreabilidade_Arquitetura.md`](docs/arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) e [CSV](docs/arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.csv), gerados por `scripts/gerar_matriz_arquitetura.py` | #106 |
 | 22 | Referências e apêndice de prompts de IA | Referências e apêndices | [`Referencias.md`](docs/entrega/Referencias.md) · [`Apendice_II_Prompts_IA.md`](docs/entrega/apendices/Apendice_II_Prompts_IA.md) | #107 |
 | 23 | Apêndice de reuniões, comunicações e riscos | Apêndices | [`Apendice_III_Reunioes_e_Comunicacoes.md`](docs/entrega/apendices/Apendice_III_Reunioes_e_Comunicacoes.md) | #108 |
-| 24 | Documento único em PDF | Todas | [`Documento_Arquitetura.pdf`](docs/entrega/Documento_Arquitetura.pdf) | #109 |
+| 24 | Documento único em PDF | Todas | [Documento de Arquitetura e Desenho Detalhado (PDF, Google Drive)](https://drive.google.com/file/d/16YNr13RC24UsT86TwFCB-b2MP_RacHPU/view?usp=sharing) | #109 |
 | 25 | Revisão final da arquitetura | — | Pendente (#110) | #110 |
 | 26 | Apresentação final e avaliação 360º | — | — | #111 |
 
