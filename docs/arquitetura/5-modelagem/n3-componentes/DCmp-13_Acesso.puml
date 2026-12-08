@@ -16,20 +16,18 @@ package "trilha-web.areas.acesso" as AREA {
   component "VerificacaoDuasEtapas\nT-02" as MFA
   component "DeclaracaoAcessibilidade\nT-45" as A11Y
 
-  ROTAS --> LOGIN
-  ROTAS --> MFA
-  ROTAS --> A11Y
+  ROTAS ..> LOGIN : carrega sob demanda
+  ROTAS ..> MFA : carrega sob demanda
+  ROTAS ..> A11Y : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI
 interface "Navegacao\n(DCmp-11)" as I_NAV
 interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
-interface "Sessao\n(DCmp-11)" as I_SES
 
 ROTAS ..> I_NAV : registra rotas públicas
 LOGIN ..> I_CLI : API de organização:\nautenticação e URL do canal
 MFA ..> I_CLI : API de organização:\nsegundo fator
-MFA ..> I_SES : carrega a sessão criada
 AREA ..> I_COMP : <<use>>
 
 node "Canal de denúncias (externo)" as DENUNCIA <<externo>>

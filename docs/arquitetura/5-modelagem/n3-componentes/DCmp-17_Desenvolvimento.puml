@@ -16,9 +16,9 @@ package "trilha-web.areas.desenvolvimento" as AREA {
   component "Metas\nT-23, T-24, T-64" as METAS
   component "CheckIns\nT-59" as CHECK
 
-  ROTAS --> PLANOS
-  ROTAS --> METAS
-  ROTAS --> CHECK
+  ROTAS ..> PLANOS : carrega sob demanda
+  ROTAS ..> METAS : carrega sob demanda
+  ROTAS ..> CHECK : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI

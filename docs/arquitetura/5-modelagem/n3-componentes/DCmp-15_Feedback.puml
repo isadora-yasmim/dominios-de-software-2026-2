@@ -18,21 +18,22 @@ package "trilha-web.areas.feedback" as AREA {
   component "FeedbacksRecebidosEEnviados\nT-25, T-26" as HIST
   component "SessoesDeFeedback\nT-46, T-57, T-58" as SESSAO
 
-  ROTAS --> FATOS
-  ROTAS --> FORM
-  ROTAS --> PEDIDO
-  ROTAS --> HIST
-  ROTAS --> SESSAO
+  ROTAS ..> FATOS : carrega sob demanda
+  ROTAS ..> FORM : carrega sob demanda
+  ROTAS ..> PEDIDO : carrega sob demanda
+  ROTAS ..> HIST : carrega sob demanda
+  ROTAS ..> SESSAO : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI
 interface "Navegacao\n(DCmp-11)" as I_NAV
 interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
 
-ROTAS ..> I_NAV : registra rotas;\nleva ao plano de ação (T-13)
+ROTAS ..> I_NAV : registra rotas
 FATOS ..> I_CLI : API de feedback
 FORM ..> I_CLI : API de feedback: rascunho,\nciclos, termos ofensivos
 PEDIDO ..> I_CLI : API de feedback
+FORM ..> I_NAV : leva à T-20,\npassando o feedback de origem
 HIST ..> I_CLI : API de análise (histórico);\nAPI de feedback (réplica)
 SESSAO ..> I_CLI : API de feedback
 AREA ..> I_COMP : <<use>>

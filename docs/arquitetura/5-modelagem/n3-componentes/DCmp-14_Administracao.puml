@@ -17,10 +17,10 @@ package "trilha-web.areas.administracao" as AREA {
   component "CompetenciasDaEquipe\nT-53" as EQUIPE
   component "Questionarios\nT-37" as QUEST
 
-  ROTAS --> USU
-  ROTAS --> CARGO
-  ROTAS --> EQUIPE
-  ROTAS --> QUEST
+  ROTAS ..> USU : carrega sob demanda
+  ROTAS ..> CARGO : carrega sob demanda
+  ROTAS ..> EQUIPE : carrega sob demanda
+  ROTAS ..> QUEST : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI

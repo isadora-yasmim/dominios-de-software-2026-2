@@ -35,7 +35,7 @@
 
 ## Convenções e escopo
 
-Cada diagrama detalha um pacote do DPac-03, com o número fixado na Tabela 5 do DPac e na seção 2 do [guia de padrões](../../Padroes.md): `nucleo` (11), `componentes` (12) e as sete áreas `acesso`, `administracao`, `feedback`, `avaliacao`, `desenvolvimento`, `paineis` e `privacidade` (13 a 19). Todos os componentes pertencem ao artefato "SPA React + TypeScript" do DImp-01, servido pelo Nginx e executado no navegador.
+Cada diagrama detalha um pacote do DPac-03, com o número fixado no DPac-03 e na seção 2 do [guia de padrões](../../Padroes.md): `nucleo` (11), `componentes` (12) e as sete áreas `acesso`, `administracao`, `feedback`, `avaliacao`, `desenvolvimento`, `paineis` e `privacidade` (13 a 19). Todos os componentes pertencem ao artefato "SPA React + TypeScript" do DImp-01, servido pelo Nginx e executado no navegador.
 
 A notação é a mesma do [DCmp do back-end](DCmp_Backend.md): a ligação sólida de uma interface a um componente indica que ele a fornece, e a seta tracejada indica que ele a usa. O rótulo de cada seta para `ClienteApi` diz qual API do back-end aquela tela usa, com o nome do componente de API do DCmp correspondente (por exemplo, "API de feedback", do DCmp-03).
 
@@ -82,10 +82,10 @@ O `nucleo` é a base comum da SPA. O `ClienteApi` é a única saída para a rede
 
 | Componente | Responsabilidade | Telas (PIhc) |
 |---|---|---|
-| `ClienteApi` | Faz as chamadas HTTPS à API `/api/v1` com o cookie de sessão do mesmo domínio; envia o cabeçalho `X-XSRF-TOKEN` em `POST`, `PUT`, `PATCH` e `DELETE` (ADR-08); converte as respostas de erro no formato *Problem Details* em mensagens para a tela (RNF-021); ao receber `401`, avisa a `SessaoUsuario` | — |
+| `ClienteApi` | Faz as chamadas HTTPS à API `/api/v1` com o cookie de sessão do mesmo domínio; envia o cabeçalho `X-XSRF-TOKEN` em `POST`, `PUT`, `PATCH` e `DELETE` (ADR-08); converte as respostas de erro no formato *Problem Details* em mensagens para a tela (RNF-021); ao receber `401`, publica um evento interno de sessão expirada, consumido pela `SessaoUsuario`, que limpa o estado e inicia o fluxo de login | — |
 | `SessaoUsuario` | Guarda em memória o usuário, os perfis acumulados (RF-003) e se o segundo fator foi concluído, a partir da sessão consultada na API de organização (DCmp-01). Ao expirar a sessão (1 h de inatividade ou 24 h, RNF-006), limpa o estado e leva ao login guardando a rota de volta; o rascunho já está no servidor (RNF-012) | — |
 | `Roteador` | Registra as rotas que cada área informa, carrega as telas sob demanda e aplica a guarda de rota por perfil, só por usabilidade (ADR-09) | — |
-| `LeiauteAplicacao` | Cabeçalho, menu lateral por perfil (inclusive o da encarregada de dados), área de conteúdo e link para a declaração de acessibilidade (T-45) | Todas as telas autenticadas |
+| `LeiauteAplicacao` | Cabeçalho, menu lateral por perfil (inclusive o da encarregada de dados), área de conteúdo e links fixos para o aviso de privacidade (RF-053) e para a declaração de acessibilidade (T-45) | Todas as telas autenticadas |
 | `CentralNotificacoes` | Lista as notificações internas, com o contador de não lidas no cabeçalho, e marca como lidas pela API de notificação (DCmp-08) | T-47 (PIhc-31) |
 
 ### Interfaces
@@ -95,7 +95,7 @@ O `nucleo` é a base comum da SPA. O `ClienteApi` é a única saída para a rede
 | Direção | Interface | Contrato | Fornecedor |
 |---|---|---|---|
 | Fornecida | `ClienteApi` | Um cliente tipado por módulo da API (organização, competências, feedback, avaliação, desenvolvimento, análise, privacidade e notificação), gerado do OpenAPI 3 | `ClienteApi` |
-| Fornecida | `Sessao` | Usuário conectado, perfis e situação do segundo fator, só para leitura das telas | `SessaoUsuario` |
+| Fornecida | `Sessao` | Consulta do usuário conectado, perfis e situação do segundo fator; a própria `SessaoUsuario` executa o carregamento ou recarregamento após a autenticação | `SessaoUsuario` |
 | Fornecida | `Navegacao` | Registro das rotas de uma área (com os perfis que as veem) e navegação entre áreas | `Roteador` |
 | Requerida | API REST `/api/v1` (OpenAPI 3) | Endpoints dos componentes "API de ..." dos DCmp-01 a DCmp-08; sessão e CSRF validados por `SegurancaSessaoCsrf` (DCmp-09) | `trilha-api` (DImp-01) |
 | Requerida | `ComponentesVisuais` | Componentes visuais do leiaute e da central de notificações | `componentes` (DCmp-12) |
@@ -262,7 +262,7 @@ A área tem as telas que vêm antes da sessão. O login e a verificação em dua
 | Público-alvo | Equipe de desenvolvimento (front-end) |
 | Autora | Júlia de Souza Nascimento |
 | Revisora | Isadora Yasmim da Silva |
-| Referências | ADR-09; RF-001, RF-002, RF-003, RF-005 a RF-009; RN-001, RN-013, RN-014, RN-016; UC-01 a UC-05; T-37, T-44, T-52, T-53, T-63; PIhc-01 a PIhc-05; DPac-03, DCmp-01, DCmp-02, DCmp-11 |
+| Referências | ADR-09; RF-001, RF-002, RF-003, RF-005 a RF-009; RN-013, RN-014, RN-016; UC-01 a UC-05; T-37, T-44, T-52, T-53, T-63; PIhc-01 a PIhc-05; DPac-03, DCmp-01, DCmp-02, DCmp-11 |
 | Fonte | [`DCmp-14_Administracao.puml`](DCmp-14_Administracao.puml) |
 | Versão | 1.0 (08/12/2026) |
 
@@ -274,7 +274,7 @@ Fonte: elaborado pelo grupo (2026), com base no DPac-03 e no PIhc.
 
 ### Descrição
 
-A área reúne as telas de configuração usadas por RH, Administrador e Gestor. As telas de pessoas e estrutura usam a API de organização (DCmp-01), e as de competências e questionários, a API de competências (DCmp-02), como prevê a Tabela 4 do DPac.
+A área reúne as telas de configuração usadas por RH, Administrador e Gestor. As telas de pessoas e estrutura usam a API de organização (DCmp-01), e as de competências e questionários, a API de competências (DCmp-02), como prevê o DPac-03.
 
 ### Componentes
 
@@ -282,7 +282,7 @@ A área reúne as telas de configuração usadas por RH, Administrador e Gestor.
 
 | Componente | Responsabilidade | Telas (PIhc) |
 |---|---|---|
-| `RotasAdministracao` | Registra as rotas da área, visíveis para RH, Administrador e, na T-53, Gestor | — |
+| `RotasAdministracao` | Registra as rotas da área, visíveis para RH e Administrador; na T-53 a rota é usada pelo Gestor e na T-37 pelos perfis RH e Gestor (RF-008) | — |
 | `UsuariosEEstrutura` | Lista de pessoas e estrutura, cadastro manual e importação de planilha CSV com o relatório de linhas rejeitadas | T-44, T-63 (PIhc-01, PIhc-02) |
 | `CompetenciasDosCargos` | Competências e níveis esperados de cada cargo | T-52 (PIhc-03) |
 | `CompetenciasDaEquipe` | Competências específicas atribuídas pelo gestor à sua equipe | T-53 (PIhc-04) |
@@ -337,7 +337,7 @@ Fonte: elaborado pelo grupo (2026), com base no DPac-03 e no PIhc.
 
 ### Descrição
 
-É a área com mais telas. Quase todas usam a API de feedback (DCmp-03). A exceção é a lista de feedbacks recebidos e enviados, que é parte do painel do colaborador (UC-22) e por isso lê o histórico pela API de análise (DCmp-06), como prevê a Tabela 4 do DPac; a réplica, nessa mesma tela, é gravada pela API de feedback.
+É a área com mais telas. Quase todas usam a API de feedback (DCmp-03). A exceção é a lista de feedbacks recebidos e enviados, que é parte do painel do colaborador (UC-22) e por isso lê o histórico pela API de análise (DCmp-06), como prevê o DPac-03; a réplica, nessa mesma tela, é gravada pela API de feedback.
 
 No feedback formal (T-09), a lista de ciclos e objetivos vem da própria API de feedback, que a obtém de `avaliacao` pela interface `ConsultaCiclo` (D-07 do DPac). A tela não chama a API de avaliação.
 
@@ -366,7 +366,7 @@ No feedback formal (T-09), a lista de ciclos e objetivos vem da própria API de 
 
 ### Decisões e observações
 
-- **Telas T-55 a T-58.** A Tabela 4 do DPac foi escrita antes do PIhc e lista as 54 telas da 1ª etapa. As telas do relato de colega (T-55, T-56, UC-07) e da avaliação da sessão (T-57, T-58, UC-12) entram nesta área porque os seus casos de uso são do módulo `feedback`.
+- **Telas T-55 a T-58.** O DPac-03 foi escrito antes do PIhc e lista as 54 telas da 1ª etapa. As telas do relato de colega (T-55, T-56, UC-07) e da avaliação da sessão (T-57, T-58, UC-12) entram nesta área porque os seus casos de uso são do módulo `feedback`.
 - **Identidade no feedback confidencial.** A tela não recebe a identidade do emissor de um feedback confidencial, nem a guarda: o vínculo fica no back-end (ADR-10, regra 6 do DPac). Por isso nenhum componente desta área tem o estereótipo `<<confidencial>>`.
 
 ### Rastreabilidade
@@ -435,8 +435,8 @@ Todas as telas usam a API de avaliação (DCmp-04). O planejamento usa o `Assist
 
 ### Decisões e observações
 
-- **`RespostaDeAvaliacao` com estereótipo `<<confidencial>>`.** A Tabela 3 do guia de padrões usa essa cor para o elemento que trata conteúdo confidencial ou anônimo (ADR-10). Na SPA, esse é o componente que trata o texto da resposta antes do envio. A marca lembra que ele não pode registrar o conteúdo em log do navegador, guardá-lo em `localStorage` ou enviá-lo a outro endpoint além do da própria resposta.
-- **Resultado do ciclo.** A T-19 fica nesta área, como na Tabela 4 do DPac, embora o avaliado chegue a ela pelo painel (UC-22). A tela recebe só o `ResultadoConsolidado`, nunca as respostas individuais (ADR-10, item 7).
+- **`RespostaDeAvaliacao` com estereótipo `<<confidencial>>`.** A paleta do guia de padrões usa essa cor para o elemento que trata conteúdo confidencial ou anônimo (ADR-10). Na SPA, esse é o componente que trata o texto da resposta antes do envio. A marca lembra que ele não pode registrar o conteúdo em log do navegador, guardá-lo em `localStorage` ou enviá-lo a outro endpoint além do da própria resposta.
+- **Resultado do ciclo.** A T-19 fica nesta área, conforme o DPac-03, embora o avaliado chegue a ela pelo painel (UC-22). A tela recebe só o `ResultadoConsolidado`, nunca as respostas individuais (ADR-10, item 7).
 
 ### Rastreabilidade
 
@@ -463,7 +463,7 @@ Todas as telas usam a API de avaliação (DCmp-04). O planejamento usa o `Assist
 | Público-alvo | Equipe de desenvolvimento (front-end) |
 | Autora | Júlia de Souza Nascimento |
 | Revisora | Isadora Yasmim da Silva |
-| Referências | RF-018, RF-023, RF-036, RF-041 a RF-043, RF-046, RF-047; RN-006; RNF-012; UC-18 a UC-21; T-20 a T-24, T-59, T-64; PIhc-18 a PIhc-21; DPac-03, DCmp-05, DCmp-11 |
+| Referências | RF-023, RF-036, RF-041 a RF-043, RF-046, RF-047; RN-006; RNF-012; UC-18 a UC-21; T-20 a T-24, T-59, T-64; PIhc-18 a PIhc-21; DPac-03, DCmp-05, DCmp-11 |
 | Fonte | [`DCmp-17_Desenvolvimento.puml`](DCmp-17_Desenvolvimento.puml) |
 | Versão | 1.0 (08/12/2026) |
 
@@ -601,7 +601,7 @@ Fonte: elaborado pelo grupo (2026), com base no DPac-03 e no PIhc.
 
 ### Descrição
 
-Todas as telas usam a API de privacidade (DCmp-07). A área serve a três perfis: o colaborador (aviso no primeiro acesso e meus dados), a encarregada de dados (solicitações de titulares e incidentes) e o Administrador (retenção e finalidades, e o acompanhamento das execuções da rotina de retenção).
+Todas as telas usam a API de privacidade (DCmp-07). A área serve a colaborador, RH, Encarregado (DPO) e Administrador: o colaborador usa o aviso e seus dados; RH e Encarregado usam a fila de solicitações; o Encarregado registra incidentes; o Administrador consulta retenção, finalidades e execuções.
 
 ### Componentes
 
@@ -609,7 +609,7 @@ Todas as telas usam a API de privacidade (DCmp-07). A área serve a três perfis
 
 | Componente | Responsabilidade | Telas (PIhc) |
 |---|---|---|
-| `RotasPrivacidade` | Registra as rotas por perfil; o `Roteador` leva à T-04 no primeiro acesso e quando há nova versão do aviso | — |
+| `RotasPrivacidade` | Registra as rotas por perfil; o `Roteador` leva à T-04 no primeiro acesso e quando há nova versão do aviso; mantém T-60 para RH e Encarregado (DPO), T-61 para Encarregado (DPO) e T-62 para Administrador | — |
 | `AvisoPrimeiroAcesso` | Aviso de como os dados são tratados e registro da ciência do colaborador | T-04 (PIhc-25, PIhc-26) |
 | `MeusDados` | Direitos do titular (acesso, correção, portabilidade, eliminação) e consentimentos | T-41 (PIhc-25, PIhc-26) |
 | `SolicitacoesDeTitulares` | Fila de solicitações, com os status do dicionário de dados e o atendimento pela encarregada | T-60 (PIhc-27) |
@@ -638,8 +638,8 @@ Todas as telas usam a API de privacidade (DCmp-07). A área serve a três perfis
 | Requisito ou decisão | Elemento do diagrama |
 |---|---|
 | RF-053, RF-055, RN-012 (aviso e ciência) | `AvisoPrimeiroAcesso` |
-| RF-055 a RF-060 (direitos do titular e consentimentos) | `MeusDados` |
-| RF-056, RF-061, RNF-005 (atendimento das solicitações) | `SolicitacoesDeTitulares` |
+| RF-056 a RF-060 (direitos do titular e consentimentos) | `MeusDados` |
+| RF-061, RNF-005 (atendimento das solicitações) | `SolicitacoesDeTitulares` |
 | RF-063 (incidente de segurança) | `IncidentesDeSeguranca` |
 | RF-054, RF-062, RN-011 (retenção) | `RetencaoEFinalidades` |
 
@@ -647,7 +647,7 @@ Todas as telas usam a API de privacidade (DCmp-07). A área serve a três perfis
 
 ## Interfaces consumidas da API do back-end
 
-A SPA usa a API por um único caminho: o `ClienteApi` do DCmp-11. A tabela abaixo mostra, para cada área, quais componentes "API de ..." do [DCmp do back-end](DCmp_Backend.md) ela usa. O nome do módulo da API é o mesmo da Tabela 4 do DPac.
+A SPA usa a API por um único caminho: o `ClienteApi` do DCmp-11. A tabela abaixo mostra, para cada área, quais componentes "API de ..." do [DCmp do back-end](DCmp_Backend.md) ela usa. O nome do módulo da API é o mesmo da tabela de módulos do DPac-03.
 
 **Tabela 28 – APIs do back-end usadas por cada pacote do front-end.** Serve para conferir as ligações entre os DCmp do front-end e do back-end e para os DSeq entre componentes.
 
@@ -713,13 +713,13 @@ Cada uma das 64 telas do [PIhc](../n2-containers/PIhc_Prototipos_IHC.md) é impl
 
 | Verificação | Tratamento |
 |---|---|
-| Um DCmp por pacote do front-end (Tabela 5 do DPac) | DCmp-11 (`nucleo`), DCmp-12 (`componentes`) e DCmp-13 a DCmp-19 (as sete áreas, na ordem do DPac-03) |
+| Um DCmp por pacote do front-end (DPac-03) | DCmp-11 (`nucleo`), DCmp-12 (`componentes`) e DCmp-13 a DCmp-19 (as sete áreas, na ordem do DPac-03) |
 | Implantação (DImp-01) | Todos os componentes pertencem ao artefato "SPA React + TypeScript", servido pelo Nginx e executado no navegador |
 | Dependências (regra 7 do DPac) | Áreas usam `nucleo` e `componentes`; `nucleo` usa `componentes`; nenhuma área usa outra; só o `ClienteApi` chama a API |
-| Persistência (Tabela 5 do DPac) | Nenhum componente acessa banco ou guarda dado persistente no navegador |
+| Persistência (DPac-03) | Nenhum componente acessa banco ou guarda dado persistente no navegador |
 | Ligação com o back-end | Os rótulos "API de ..." usam os nomes dos componentes de API dos DCmp-01 a DCmp-08 (Tabela 28) |
 | Sistemas externos (ADR-13) | Só o canal de denúncias, por link aberto pelo navegador (DCmp-13). O serviço de e-mail não tem ligação com a SPA |
-| Telas (PIhc) | As 64 telas estão ligadas a um único componente (Tabela 29), inclusive as T-55 a T-64, criadas depois da Tabela 4 do DPac |
+| Telas (PIhc) | As 64 telas estão ligadas a um único componente (Tabela 29), inclusive as T-55 a T-64, criadas depois da primeira versão do DPac-03 |
 
 ---
 
