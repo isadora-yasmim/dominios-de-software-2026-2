@@ -106,7 +106,7 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | 15 | ECBD – esquema conceitual de banco de dados (DCD/MER e DDC) | 5 | `docs/arquitetura/5-modelagem/n3-componentes/DCD_Diagramas_Conceituais.md` e `DDC_Dicionarios_de_Classes.md` | #99 |
 | 16 | DSeq entre componentes | 5 | — | #100, #101 |
 | **N4 – Código** |||||
-| 17 | EOBD – esquema operacional de banco de dados | 5 | `docs/arquitetura/eobd/` (a criar) | #102 |
+| 17 | EOBD – esquema operacional de banco de dados | 5 | [`EOBD_Esquemas_Operacionais.md`](docs/arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md) · scripts SQL em [`docs/arquitetura/eobd/`](docs/arquitetura/eobd/) | #102 |
 | 18 | DCla – diagramas de classes por componente | 5 | — | #103 |
 | 19 | DSeq de operações de classe (3) | 5 | — | #104 |
 | 20 | Contratos de operação (3) | 5 | — | #105 |
