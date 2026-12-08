@@ -560,7 +560,7 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 | Data de acesso | 08 dez. 2026 |
 | Integrante | Júlia de Souza Nascimento |
 | Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
-| O que a IA fez | Redigiu a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada, e aplicou os ajustes pedidos na revisão da PR #138. |
+| O que a IA fez | Explicou a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada, e aplicou os ajustes pedidos na revisão da PR #138. |
 
 ---
 
