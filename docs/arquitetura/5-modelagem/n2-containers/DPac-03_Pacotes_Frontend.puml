@@ -1,0 +1,57 @@
+' DPac-03 – Pacotes do front-end (SPA) · Issue #90 · Autora: Isadora Yasmim da Silva · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Decisões: ADR-01, ADR-02 e ADR-08
+' As telas de cada área estão na Tabela 4 do DPac_Pacotes.md.
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DPac-03_Pacotes_Frontend
+!include ../../templates/estilo.puml
+right footer DPac-03
+set separator none
+
+package "trilha-web (SPA React + TypeScript)" as WEB {
+
+  package "areas" as AREAS {
+    package "DCmp-13" as acesso
+    package "DCmp-14" as administracao
+    package "DCmp-15" as feedback
+    package "DCmp-16" as avaliacao
+    package "DCmp-17" as desenvolvimento
+    package "DCmp-18" as paineis
+    package "DCmp-19" as privacidade
+  }
+
+  package "DCmp-11" as nucleo
+  package "DCmp-12" as componentes
+}
+
+package "trilha-api\n(DPac-01)" as JAR {
+  package "controladores REST\nde cada módulo" as api
+}
+
+' ---------- posição (sem significado UML) ----------
+componentes -[hidden]down-> JAR
+
+' ---------- dependências ----------
+AREAS ..> nucleo : <<use>>
+AREAS ..> componentes : <<use>>
+nucleo ..> componentes : <<use>>
+nucleo ..> api : \t<<use>>\n\tHTTPS + JSON\n\t/api/v1
+
+note as N1
+  Uma área não usa outra: a navegação
+  entre áreas passa pelo roteador do nucleo.
+  Nenhum pacote guarda dado persistente;
+  o conteúdo de feedback não vai para o
+  armazenamento do navegador (ADR-02, ADR-08).
+end note
+
+' ---------- legenda ----------
+legend right
+  |= Símbolo |= Significado |
+  | DCmp-nn | Pacote com componentes (gera um DCmp) |
+  | «use» | O pacote de origem usa elementos do pacote de destino |
+  |<#FFF2CC> | Nota |
+endlegend
+@enduml
