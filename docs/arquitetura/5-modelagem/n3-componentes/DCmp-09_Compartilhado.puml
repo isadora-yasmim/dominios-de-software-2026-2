@@ -1,0 +1,31 @@
+@startuml DCmp-09_Compartilhado
+!include ../../templates/estilo.puml
+right footer DCmp-09
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.compartilhado" {
+  component "SegurancaSessaoCsrf" as SEC
+  component "TratamentoErros" as ERR
+  component "CriptografiaCampos" as CRIP
+  component "AgendadorComTrava" as SCHED
+  interface "Auditoria" as AUD
+  interface "Notificador" as NOT
+  interface "DadosDoTitular" as TITULAR
+  interface "ConsultaCiclo" as CIC
+}
+database "PostgreSQL 17\nesquema trilha\ntabelas técnicas" as DB
+SCHED --> DB : JDBC/TLS; papel app; trava atômica
+note bottom of SEC
+  O pacote declara os contratos transversais.
+  Privacidade fornece Auditoria; notificação fornece
+  Notificador; módulos com dados pessoais fornecem
+  DadosDoTitular; avaliação fornece ConsultaCiclo.
+  Compartilhado apenas declara os contratos.
+end note
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml

@@ -1,0 +1,35 @@
+@startuml DCmp-08_Notificacao
+!include ../../templates/estilo.puml
+right footer DCmp-08
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.notificacao" {
+  component "API de notificação" as API
+  component "NotificacaoService" as APP
+  component "AdaptadorSMTP" as SMTP_ADAPTER
+  component "Repositório de notificações e caixa de saída" as REPO
+  interface "NotificacaoService" as I_NOTIF
+  APP - I_NOTIF : fornece consulta de notificações
+  interface "Auditoria" as AUD
+  interface "DadosDoTitular" as TITULAR
+  interface "Notificador" as NOT
+  interface "OrganizacaoService" as ORG
+  API --> APP : DTOs / consultas
+  APP --> REPO : preferências e caixa de saída
+  APP --> SMTP_ADAPTER : entrega pendências
+  APP ..> AUD : registra operações
+  APP - TITULAR : implementa exportação e eliminação
+  APP - NOT : implementa envio de notificações
+  APP ..> ORG : consulta destinatários e perfis
+}
+database "PostgreSQL 17\nesquema trilha" as DB
+REPO --> DB : JDBC/TLS; papel app
+node "Serviço de e-mail (externo)" as EMAIL <<externo>>
+SMTP_ADAPTER --> EMAIL : SMTP com TLS
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml
