@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.7 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.8 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -314,6 +314,46 @@ Pode começar agora
 Analise as mudanças pedidas em https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/128
 ```
 
+---
+
+## II.9 Casos de uso completos UC-15 a UC-18 (#93)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-98 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | `docs/modelagem/casos-de-uso/completos/UC-15` a `UC-18` e as linhas correspondentes em `Casos_de_Uso_Completos.md` |
+| O que a IA fez | Verificou as entradas da issue e propôs três decisões de especificação (mensagem 1): liberação dos resultados no UC-15, encerramento só por pessoa e aviso ao emissor conforme o modo de identificação. O integrante concordou com as três, e a IA redigiu os quatro casos de uso no modelo do grupo (mensagem 2). Depois, atualizou a branch com a `main` e resolveu os conflitos nas referências, no Apêndice II e no índice dos casos de uso (mensagem 3). Por fim, aplicou os ajustes pedidos na revisão do PR #135: novo merge com a `main` mantendo todas as linhas do índice, passo 1 do UC-16 e extensão 10a do UC-15 (mensagem 4) |
+
+**Mensagem 1**
+
+```text
+Veja se está tudo em ordem para começar a https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/93
+```
+
+**Mensagem 2**
+
+```text
+Concordo com as tres, pode começar
+```
+
+**Mensagem 3**
+
+```text
+Atualize para eu abrir a pr
+```
+
+**Mensagem 4**
+
+```text
+Veja as mudanças que minha colega pediu no pr https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/135
+```
+
+---
+
 ## II.10 Diagramas de pacotes (#90)
 <!-- sessao: adc1d86b-9ae6-4405-8d32-30368fd43de5 -->
 
@@ -406,5 +446,7 @@ Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu 
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |
 | 1.4 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.8: partes interessadas e preocupações (issue #82) |
-| 1.6 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.10 (diagramas de pacotes, issue #90) e II.11 (revisão do PR #130 |
+| 1.5 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: casos de uso completos UC-15 a UC-18 (issue #93) |
+| 1.6 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.10 (diagramas de pacotes, issue #90) e II.11 (revisão do PR #130) |
 | 1.7 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.12: protótipos de IHC por caso de uso (issue #96) |
+| 1.8 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: mensagem 4, ajustes da revisão do PR #135 |
