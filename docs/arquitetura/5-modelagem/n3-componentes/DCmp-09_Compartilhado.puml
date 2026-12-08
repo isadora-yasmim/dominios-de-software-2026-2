@@ -13,13 +13,13 @@ package "trilha.compartilhado" {
   interface "DadosDoTitular" as TITULAR
   interface "ConsultaCiclo" as CIC
 }
-database "PostgreSQL 17\nesquema trilha\ntabelas tecnicas" as DB
-SCHED --> DB : JDBC/TLS; papel app; trava atomica
+database "PostgreSQL 17\nesquema trilha\ntabelas técnicas" as DB
+SCHED --> DB : JDBC/TLS; papel app; trava atômica
 note bottom of SEC
   O pacote declara os contratos transversais.
-  Privacidade fornece Auditoria; notificacao fornece
-  Notificador; modulos com dados pessoais fornecem
-  DadosDoTitular; avaliacao fornece ConsultaCiclo.
+  Privacidade fornece Auditoria; notificação fornece
+  Notificador; módulos com dados pessoais fornecem
+  DadosDoTitular; avaliação fornece ConsultaCiclo.
   Compartilhado apenas declara os contratos.
 end note
 legend right

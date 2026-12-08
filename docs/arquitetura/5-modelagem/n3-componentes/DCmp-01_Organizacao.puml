@@ -4,13 +4,13 @@ right footer DCmp-01
 top to bottom direction
 skinparam componentStyle uml2
 package "trilha.organizacao" {
-  component "API organizacao" as API
+  component "API de organização" as API
   component "Aplicação e domínio\nAuthService\nOrganizacaoService" as APP
   component "Repositórios\nColaborador, PerfilColaborador, Cargo, Equipe, ImportacaoCadastro, ConfiguracaoOrganizacao" as REPO
   API --> APP : DTOs / comandos
   APP --> REPO : persistência
   interface "OrganizacaoService" as I_ORG
-  APP - I_ORG : fornece servicos de organizacao
+  APP - I_ORG : fornece serviços de organização
   interface "Auditoria" as AUD
   APP ..> AUD : requer registro de auditoria
   interface "DadosDoTitular" as TITULAR

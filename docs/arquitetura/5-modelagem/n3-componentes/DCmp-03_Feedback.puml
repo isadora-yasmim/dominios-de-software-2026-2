@@ -4,13 +4,13 @@ right footer DCmp-03
 top to bottom direction
 skinparam componentStyle uml2
 package "trilha.feedback" {
-  component "API feedback" as API
+  component "API de feedback" as API
   component "Aplicação e domínio\nFeedbackService" as APP
   component "Repositórios\nFato, Feedback, VersaoFeedback, Replica, SolicitacaoFeedback, SessaoFeedback" as REPO
   API --> APP : DTOs / comandos
   APP --> REPO : persistência
   interface "FeedbackService" as I_FEEDBACK
-  APP - I_FEEDBACK : fornece servicos de feedback
+  APP - I_FEEDBACK : fornece serviços de feedback
   interface "Auditoria" as AUD
   APP ..> AUD : requer registro de auditoria
   interface "DadosDoTitular" as TITULAR

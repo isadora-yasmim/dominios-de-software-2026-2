@@ -4,27 +4,27 @@ right footer DCmp-06
 top to bottom direction
 skinparam componentStyle uml2
 package "trilha.analise" {
-  component "API analise" as API
+  component "API de análise" as API
   component "AnaliseService" as APP
   API --> APP : DTOs / consultas
   interface "AnaliseService" as I_ANALISE
-  APP - I_ANALISE : fornece consultas de analise
+  APP - I_ANALISE : fornece consultas de análise
   interface "Auditoria" as AUD
   interface "OrganizacaoService" as ORG
   interface "AvaliacaoService" as AVAL
   interface "DesenvolvimentoService" as DEV
   interface "FeedbackService" as FEEDBACK
   interface "CompetenciaService" as COMP
-  APP ..> AUD : registra exportacoes e acessos
+  APP ..> AUD : registra exportações e acessos
   APP ..> ORG : aplica escopo e perfis
   APP ..> AVAL : consulta resultados consolidados
   APP ..> DEV : consulta metas e indicadores
-  APP ..> FEEDBACK : consulta historico de feedbacks
-  APP ..> COMP : consulta nomes de competencias
+  APP ..> FEEDBACK : consulta histórico de feedbacks
+  APP ..> COMP : consulta nomes de competências
 }
 note bottom of APP
-  Somente leitura. Sem repositorios nem esquema proprio;
-  acessa os dados pelos servicos dos modulos de origem.
+  Somente leitura. Sem repositórios nem esquema próprio;
+  acessa os dados pelos serviços dos módulos de origem.
 end note
 legend right
   |= Símbolo |= Significado |

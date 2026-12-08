@@ -4,13 +4,13 @@ right footer DCmp-05
 top to bottom direction
 skinparam componentStyle uml2
 package "trilha.desenvolvimento" {
-  component "API desenvolvimento" as API
+  component "API de desenvolvimento" as API
   component "Aplicação e domínio\nDesenvolvimentoService" as APP
   component "Repositórios\nMeta, Indicador, MedicaoIndicador, CheckIn, PlanoAcao, AcaoPlano" as REPO
   API --> APP : DTOs / comandos
   APP --> REPO : persistência
   interface "DesenvolvimentoService" as I_DEV
-  APP - I_DEV : fornece servicos de desenvolvimento
+  APP - I_DEV : fornece serviços de desenvolvimento
   interface "Auditoria" as AUD
   APP ..> AUD : requer registro de auditoria
   interface "DadosDoTitular" as TITULAR

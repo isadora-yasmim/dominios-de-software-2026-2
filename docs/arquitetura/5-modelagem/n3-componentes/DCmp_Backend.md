@@ -62,19 +62,19 @@ Autentica usuários; administra colaboradores, cargos, equipes, hierarquia, perf
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API organizacao` | Valida formato HTTP, converte DTOs e delega autenticação e operações de organização à aplicação. | Sem acesso direto ao banco; delega à aplicação |
-| `AutenticacaoService` (Componente de aplicação) | Valida credenciais e segundo fator; cria a sessão autenticada. | `trilha` |
+| `API de organização` | Valida formato HTTP, converte DTOs e delega autenticação e operações de organização à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `AuthService` (Componente de aplicação) | Valida credenciais e segundo fator; cria a sessão autenticada. | `trilha` |
 | `OrganizacaoService` (Componente de aplicação) | Mantém colaboradores, cargos, equipes, hierarquia, perfis, importações e configuração. | `trilha` |
-| `ConfiguracaoOrganizacao` (configuração consumida pela SPA) | Guarda a URL do canal de denúncias para que o cliente abra o link HTTPS; não inicia chamadas do backend ao canal. | `trilha` |
-| `Repositorios de organizacao` (Componente de persistência) | Lê e grava as entidades do pacote. | `trilha` |
+| `URL configurada do canal` (artefato) | Valor da `ConfiguracaoOrganizacao` consumido pela SPA para abrir o link HTTPS; o backend não chama o canal. | `trilha` |
+| `Repositórios de organização` (Componente de persistência) | Lê e grava as entidades do pacote. | `trilha` |
 
 #### Interfaces
 
 | Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
 | Fornecida | `OrganizacaoService` | API interna usada pelos módulos para consultar e administrar estrutura, colaboradores e perfis. | `OrganizacaoService` |
-| Fornecida | `DadosDoTitular` | Exporta, anonimiza ou elimina os dados de organização sob responsabilidade do pacote. | `DadosDoTitularService` |
-| Requerida | `Auditoria` | Registra alterações de cadastro, importação e configuração. | `compartilhado` |
+| Fornecida | `DadosDoTitular` | Exporta, anonimiza ou elimina os dados de organização sob responsabilidade do pacote. | `OrganizacaoService` |
+| Requerida | `Auditoria` | Registra alterações de cadastro, importação e configuração. | `AuditoriaService` (`privacidade`) |
 
 #### Decisões e observações
 
@@ -84,7 +84,7 @@ Autentica usuários; administra colaboradores, cargos, equipes, hierarquia, perf
 
 | Elementos relacionados | Aplicação |
 |---|---|
-| Cadastro, acesso e importação | `AuthService`, `OrganizacaoService`, `ConfiguracaoOrganizacao` e contrato `DadosDoTitular`. |
+| Cadastro, acesso e importação | `AuthService`, `OrganizacaoService`, repositório de `ConfiguracaoOrganizacao` e artefato da URL; contrato `DadosDoTitular`. |
 
 ### DCmp-02 – Competências
 
@@ -115,18 +115,18 @@ Mantém o catálogo de competências, sua associação a cargos e pessoas e os q
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API competencias` | Valida requisições e delega operações de competências e questionários à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `API de competências` | Valida requisições e delega operações de competências e questionários à aplicação. | Sem acesso direto ao banco; delega à aplicação |
 | `CompetenciaService` (Componente de aplicação) | Mantém competências, associações e questionários. | `trilha` |
-| `Repositorios de competencias` (Componente de persistência) | Lê e grava entidades do catálogo e dos questionários. | `trilha` |
+| `Repositórios de competências` (Componente de persistência) | Lê e grava entidades do catálogo e dos questionários. | `trilha` |
 
 #### Interfaces
 
 | Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
 | Fornecida | `CompetenciaService` | Consulta e manutenção de competências e questionários por outros módulos. | `CompetenciaService` |
-| Fornecida | `DadosDoTitular` | Atende pedidos de exportação, anonimização e eliminação dos dados atribuídos a pessoas. | `DadosDoTitularService` |
+| Fornecida | `DadosDoTitular` | Atende pedidos de exportação, anonimização e eliminação dos dados atribuídos a pessoas. | `CompetenciaService` |
 | Requerida | `OrganizacaoService` | Consulta cargos, colaboradores e perfis para validar atribuições. | `organizacao` |
-| Requerida | `Auditoria` | Registra alterações no catálogo e nas atribuições. | `compartilhado` |
+| Requerida | `Auditoria` | Registra alterações no catálogo e nas atribuições. | `AuditoriaService` (`privacidade`) |
 
 #### Decisões e observações
 
@@ -167,21 +167,21 @@ Registra fatos e feedbacks, versões e réplicas; gerencia solicitações, sess�
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API feedback` | Recebe comandos e consultas de feedback, valida DTOs e delega as regras à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `API de feedback` | Recebe comandos e consultas de feedback, valida DTOs e delega as regras à aplicação. | Sem acesso direto ao banco; delega à aplicação |
 | `FeedbackService` (Componente de aplicação) | Executa fluxos de fatos, feedbacks, réplicas, pedidos e sessões. | `trilha` |
-| `Repositorios de feedback` (Componente de persistência) | Lê e grava entidades e vínculos do pacote. | `trilha` |
+| `Repositórios de feedback` (Componente de persistência) | Lê e grava entidades e vínculos do pacote. | `trilha` |
 
 #### Interfaces
 
 | Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
 | Fornecida | `FeedbackService` | Serviços públicos de fatos, feedbacks, solicitações e sessões. | `FeedbackService` |
-| Fornecida | `DadosDoTitular` | Atende direitos do titular sobre fatos, feedbacks, pedidos e sessões. | `DadosDoTitularService` |
+| Fornecida | `DadosDoTitular` | Atende direitos do titular sobre fatos, feedbacks, pedidos e sessões. | `FeedbackService` |
 | Requerida | `OrganizacaoService` | Consulta pessoas, hierarquia e perfis para escopo e autorização. | `organizacao` |
 | Requerida | `CompetenciaService` | Consulta competências vinculadas a fatos e feedbacks. | `competencias` |
-| Requerida | `ConsultaCiclo` | Lista e valida ciclos elegíveis para feedback formal. | `avaliacao, via contrato de compartilhado` |
+| Requerida | `ConsultaCiclo` | Lista e valida ciclos elegíveis para feedback formal. | `AvaliacaoService` (`avaliacao`); contrato declarado em `compartilhado` |
 | Requerida | `VinculoConfidencialService` | Grava o vínculo de feedback confidencial sem expor a identidade no conteúdo. | `privacidade` |
-| Requerida | `Notificador` | Solicita notificações e lembretes de sessões e pedidos. | `compartilhado` |
+| Requerida | `Notificador` | Solicita notificações e lembretes de sessões e pedidos. | `NotificacaoService` (`notificacao`) |
 
 #### Decisões e observações
 
@@ -222,24 +222,24 @@ Planeja e acompanha ciclos, convites, respostas, consolidação e moderação; i
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API avaliacao` | Recebe comandos e consultas do ciclo, valida DTOs e delega a execução da avaliação à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `API de avaliação` | Recebe comandos e consultas do ciclo, valida DTOs e delega a execução da avaliação à aplicação. | Sem acesso direto ao banco; delega à aplicação |
 | `AvaliacaoService` (Componente de aplicação) | Planeja ciclos, emite convites, recebe respostas, consolida resultados e modera respostas. | `trilha` |
-| `Repositorios de avaliacao` (Componente de persistência) | Lê e grava ciclos, convites, respostas e resultados consolidados. | `trilha` |
+| `Repositórios de avaliação` (Componente de persistência) | Lê e grava ciclos, convites, respostas e resultados consolidados. | `trilha` |
 
 #### Interfaces
 
 | Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
 | Fornecida | `AvaliacaoService` | Serviços públicos para ciclos, convites, respostas e consolidação. | `AvaliacaoService` |
-| Fornecida | `ConsultaCiclo` | Consulta ciclos e objetivos elegíveis para o feedback formal. | `feedback, contrato declarado em compartilhado` |
-| Fornecida | `DadosDoTitular` | Atende pedidos sobre dados de avaliação sob responsabilidade do pacote. | `DadosDoTitularService` |
+| Fornecida | `ConsultaCiclo` | Consulta ciclos e objetivos elegíveis para o feedback formal. | `AvaliacaoService` (este pacote); contrato declarado em `compartilhado` |
+| Fornecida | `DadosDoTitular` | Atende pedidos sobre dados de avaliação sob responsabilidade do pacote. | `AvaliacaoService` |
 | Requerida | `OrganizacaoService` | Valida organização, hierarquia, participantes e perfis. | `organizacao` |
 | Requerida | `DesenvolvimentoService` | Cria indicadores dos objetivos e agenda check-ins do ciclo. | `desenvolvimento` |
 | Requerida | `FeedbackService` | Consulta fatos e feedbacks do período durante a resposta à avaliação. | `feedback` |
 | Requerida | `CompetenciaService` | Consulta competências e questionários do ciclo. | `competencias` |
 | Requerida | `VinculoConfidencialService` | Grava ou consulta o vínculo das respostas confidenciais. | `privacidade` |
-| Requerida | `Auditoria` | Registra ações auditáveis do ciclo. | `compartilhado` |
-| Requerida | `Notificador` | Solicita convites e lembretes. | `compartilhado` |
+| Requerida | `Auditoria` | Registra ações auditáveis do ciclo. | `AuditoriaService` (`privacidade`) |
+| Requerida | `Notificador` | Solicita convites e lembretes. | `NotificacaoService` (`notificacao`) |
 
 #### Decisões e observações
 
@@ -280,21 +280,21 @@ Mantém metas, indicadores e medições, configura check-ins e acompanha planos 
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API desenvolvimento` | Recebe comandos e consultas de metas, indicadores, check-ins e planos e os delega à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `API de desenvolvimento` | Recebe comandos e consultas de metas, indicadores, check-ins e planos e os delega à aplicação. | Sem acesso direto ao banco; delega à aplicação |
 | `DesenvolvimentoService` (Componente de aplicação) | Mantém metas, indicadores, check-ins e planos de ação. | `trilha` |
-| `Repositorios de desenvolvimento` (Componente de persistência) | Lê e grava entidades e medições do pacote. | `trilha` |
+| `Repositórios de desenvolvimento` (Componente de persistência) | Lê e grava entidades e medições do pacote. | `trilha` |
 
 #### Interfaces
 
 | Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
 | Fornecida | `DesenvolvimentoService` | Serviços públicos de metas, indicadores, check-ins e planos. | `DesenvolvimentoService` |
-| Fornecida | `DadosDoTitular` | Atende pedidos sobre metas, medições, check-ins e planos. | `DadosDoTitularService` |
+| Fornecida | `DadosDoTitular` | Atende pedidos sobre metas, medições, check-ins e planos. | `DesenvolvimentoService` |
 | Requerida | `OrganizacaoService` | Valida colaboradores, equipes, hierarquia e perfis. | `organizacao` |
 | Requerida | `FeedbackService` | Obtém feedback construtivo que pode originar plano de ação. | `feedback` |
 | Requerida | `CompetenciaService` | Consulta competências opcionais associadas a metas. | `competencias` |
-| Requerida | `Auditoria` | Registra alterações auditáveis. | `compartilhado` |
-| Requerida | `Notificador` | Solicita lembretes de check-ins e planos. | `compartilhado` |
+| Requerida | `Auditoria` | Registra alterações auditáveis. | `AuditoriaService` (`privacidade`) |
+| Requerida | `Notificador` | Solicita lembretes de check-ins e planos. | `NotificacaoService` (`notificacao`) |
 
 #### Decisões e observações
 
@@ -335,7 +335,7 @@ Produz histórico, painéis individuais, de equipe e de organização e exporta�
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API analise` | Expõe consultas de painéis, histórico e exportação; não oferece operações de escrita de domínio. | Sem acesso direto ao banco; delega à aplicação |
+| `API de análise` | Expõe consultas de painéis, histórico e exportação; não oferece operações de escrita de domínio. | Sem acesso direto ao banco; delega à aplicação |
 | `AnaliseService` (Componente de aplicação) | Monta painéis, tendências, histórico e exportações com dados dos módulos de origem. | `Sem esquema próprio; somente leitura via serviços` |
 
 #### Interfaces
@@ -348,7 +348,7 @@ Produz histórico, painéis individuais, de equipe e de organização e exporta�
 | Requerida | `DesenvolvimentoService` | Lê metas, indicadores, medições e planos. | `desenvolvimento` |
 | Requerida | `FeedbackService` | Lê histórico de feedbacks recebidos e enviados. | `feedback` |
 | Requerida | `CompetenciaService` | Lê nomes e dados de competências para as consultas. | `competencias` |
-| Requerida | `Auditoria` | Registra consultas e exportações conforme as regras de acesso. | `compartilhado` |
+| Requerida | `Auditoria` | Registra consultas e exportações conforme as regras de acesso. | `AuditoriaService` (`privacidade`) |
 
 #### Decisões e observações
 
@@ -389,12 +389,12 @@ Gerencia inventário, consentimentos, direitos, retenção, incidentes, auditori
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API privacidade` | Expõe os endpoints de privacidade e delega solicitações à aplicação, sem devolver o vínculo fora das regras autorizadas. | Sem acesso direto ao banco; delega à aplicação |
+| `API de privacidade` | Expõe os endpoints de privacidade e delega solicitações à aplicação, sem devolver o vínculo fora das regras autorizadas. | Sem acesso direto ao banco; delega à aplicação |
 | `PrivacidadeService` (Componente de aplicação) | Gerencia consentimentos, direitos do titular, retenção e incidentes. | `trilha (papel app)` |
 | `AuditoriaService` (Componente de aplicação) | Grava e consulta a trilha de auditoria; implementa `Auditoria`. | `auditoria (papel app: INSERT/SELECT)` |
 | `DadosDoTitularService` (Componente de aplicação) | Coordena as operações de exportação, anonimização e eliminação nos módulos; implementa `DadosDoTitular`. | `Sem persistência própria` |
 | `VinculoConfidencialService` (Componente confidencial) | Criptografa, grava e consulta vínculos; única unidade que recebe `K_vinculo`. | `confidencial (papel app_confidencial)` |
-| `Repositorios de privacidade` (Componentes de persistência) | Acessam consentimentos, solicitações, incidentes e auditoria. | `trilha/auditoria; nunca confidencial` |
+| `Repositórios de privacidade` (Componentes de persistência) | Acessam consentimentos, solicitações, incidentes e auditoria. | `trilha/auditoria; nunca confidencial` |
 | `RepositorioVinculoConfidencial` (Componente de persistência confidencial) | Acessa exclusivamente a entidade `VinculoConfidencial`. | `confidencial (papel app_confidencial)` |
 
 #### Interfaces
@@ -405,7 +405,7 @@ Gerencia inventário, consentimentos, direitos, retenção, incidentes, auditori
 | Fornecida | `VinculoConfidencialService` | Grava e consulta vínculos confidenciais com controle de autorização e auditoria. | `VinculoConfidencialService` |
 | Fornecida | `Auditoria` | Registra operações auditáveis e consultas ao vínculo antes de devolver qualquer dado. | `AuditoriaService → esquema auditoria; app com INSERT/SELECT` |
 | Fornecida | `DadosDoTitular` | Coordena pedidos de titulares com os módulos que guardam os dados. | `DadosDoTitularService; sem persistência própria` |
-| Requerida | `OrganizacaoService` | Valida perfis e escopo das solicitações e consultas. | `organizacao` |
+| Requerida | `OrganizacaoService` | Valida perfis e escopo das solicitações e consultas. | `OrganizacaoService` (`organizacao`) |
 
 #### Decisões e observações
 
@@ -447,10 +447,10 @@ Mantém notificações internas e preferências, grava e processa a caixa de sa�
 
 | Componente | Responsabilidade | Persistência |
 |---|---|---|
-| `API notificacao` | Expõe a leitura de notificações e preferências; os pedidos de envio entram pelo contrato Notificador. | Sem acesso direto ao banco; delega à aplicação |
+| `API de notificação` | Expõe a leitura de notificações e preferências; os pedidos de envio entram pelo contrato Notificador. | Sem acesso direto ao banco; delega à aplicação |
 | `NotificacaoService` (Componente de aplicação) | Cria e consulta notificações, aplica preferências e processa a caixa de saída. | `trilha (papel app)` |
 | `AdaptadorSMTP` (Adaptador de saída) | Entrega mensagens ao provedor contratado por SMTP com TLS; não envia conteúdo de feedback nem identidade do emissor. | `Sem persistência; lê a caixa de saída por NotificacaoService` |
-| `Repositorio de notificacoes` (Componente de persistência) | Lê e grava notificações, preferências e mensagens da caixa de saída. | `trilha (papel app)` |
+| `Repositório de notificações` (Componente de persistência) | Lê e grava notificações, preferências e mensagens da caixa de saída. | `trilha (papel app)` |
 
 #### Interfaces
 
@@ -460,7 +460,7 @@ Mantém notificações internas e preferências, grava e processa a caixa de sa�
 | Fornecida | `Notificador` | Aceita pedidos de aviso e lembrete dos módulos do domínio. | `NotificacaoService` |
 | Fornecida | `DadosDoTitular` | Atende pedidos sobre notificações e preferências. | `NotificacaoService` |
 | Requerida | `OrganizacaoService` | Resolve destinatários e preferências associadas aos colaboradores. | `organizacao` |
-| Requerida | `Auditoria` | Registra operações auditáveis de notificação. | `compartilhado` |
+| Requerida | `Auditoria` | Registra operações auditáveis de notificação. | `AuditoriaService` (`privacidade`) |
 
 #### Decisões e observações
 

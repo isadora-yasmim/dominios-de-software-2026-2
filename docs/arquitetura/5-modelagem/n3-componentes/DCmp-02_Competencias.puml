@@ -4,18 +4,18 @@ right footer DCmp-02
 top to bottom direction
 skinparam componentStyle uml2
 package "trilha.competencias" {
-  component "API competencias" as API
+  component "API de competências" as API
   component "CompetenciaService" as APP
-  component "Repositorios de competencias e questionarios" as REPO
+  component "Repositórios de competências e questionários" as REPO
   API --> APP : DTOs / comandos
-  APP --> REPO : persistencia
+  APP --> REPO : persistência
   interface "CompetenciaService" as I_COMP
-  APP - I_COMP : fornece servicos de competencias
+  APP - I_COMP : fornece serviços de competências
   interface "Auditoria" as AUD
   interface "DadosDoTitular" as TITULAR
   interface "OrganizacaoService" as ORGANIZACAO
   APP ..> AUD : requer registro de auditoria
-  APP - TITULAR : implementa exportacao e eliminacao
+  APP - TITULAR : implementa exportação e eliminação
   APP ..> ORGANIZACAO : consulta cargos e perfis
 }
 database "PostgreSQL 17\nesquema trilha" as DB
