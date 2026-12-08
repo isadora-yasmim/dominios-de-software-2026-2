@@ -67,7 +67,7 @@ O sistema cobre o ciclo completo do feedback dentro de uma organização. Ele pe
 | 3 | Requisitos não funcionais pela ISO/IEC 25010 e mecanismos arquiteturais | [3-rnf-mecanismos](../3-rnf-mecanismos/README.md) e [Decisões arquiteturais](../Decisoes_Arquiteturais.md) | #83, #80 |
 | 4.1 | Browser, servidor web, servidor de aplicação e HTTP | [Browser_Servidor_HTTP.md](../4-ambiente-web/Browser_Servidor_HTTP.md) | #84 |
 | 4.2 | Ciclo completo de uma requisição e formas de invocação | [Ciclo_Requisicao.md](../4-ambiente-web/Ciclo_Requisicao.md) | #85 |
-| 4.3 | Sessão e manutenção de estado | [4-ambiente-web](../4-ambiente-web/) | #86 |
+| 4.3 | Sessão e manutenção de estado | [Sessao_Estado.md](../4-ambiente-web/Sessao_Estado.md) | #86 |
 | 5, N1 | Contexto: diagrama de implantação, processos de negócio TO-BE e casos de uso | [n1-contexto](../5-modelagem/n1-contexto/) | #87, #88, #89 |
 | 5, N2 | Containers: diagrama de pacotes, casos de uso completos e protótipos de IHC | [n2-containers](../5-modelagem/n2-containers/), [Casos de uso completos](../../modelagem/casos-de-uso/Casos_de_Uso_Completos.md) e [telas](../../prototipacao/telas/) | #90 a #96 |
 | 5, N3 | Componentes: diagramas de componentes, ECBD e diagramas de sequência entre componentes | [n3-componentes](../5-modelagem/n3-componentes/) | #97 a #101 |
@@ -129,7 +129,7 @@ Os identificadores já usados na 1ª etapa continuam valendo: `RF`, `RNF`, `RN`,
 | LGPD | Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) |
 | N1 a N4 | Níveis do C4 adaptado: contexto, containers, componentes e código |
 | PIhc | Protótipo de IHC |
-| PO | *Product Owner* (a professora Adriana Silveira Souza) |
+| PO | *Product Owner* (a professora Adriana Silveira de Souza) |
 | REST | *Representational State Transfer*: estilo de API sobre HTTP |
 | RF | Requisito funcional |
 | RH | Recursos humanos |
@@ -145,7 +145,7 @@ Os identificadores já usados na 1ª etapa continuam valendo: `RF`, `RNF`, `RN`,
 
 ## 1.5 Referências
 
-- LARMAN, C. *Utilizando UML e Padrões: uma introdução à análise e ao projeto orientados a objetos e ao desenvolvimento iterativo*. 3. ed. Porto Alegre: Bookman, 2007. Cap. 7 (Documento Visão) e cap. 11 (contratos de operação).
+- LARMAN, C. *Utilizando UML e Padrões: uma introdução à análise e ao projeto orientados a objetos e ao desenvolvimento iterativo*. 3. ed. Porto Alegre: Bookman, 2007. Cap. 7 (Documento Visão).
 - BROWN, S. [The C4 model for visualising software architecture](https://c4model.com/). Níveis de contexto, containers, componentes e código.
 
 **Fontes internas do projeto**
