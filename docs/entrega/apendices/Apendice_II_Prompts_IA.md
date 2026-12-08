@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.2 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.3 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -258,6 +258,32 @@ Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://gith
 
 ---
 
+## II.7 Diagramas de casos de uso (#89)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-96 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | DCdu-01 a DCdu-08 (`docs/arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.puml` e `.md`), com ajustes no diagrama de casos de uso da 1ª etapa, no guia de padrões, na revisão final da 1ª etapa e no README |
+| O que a IA fez | Verificou o que a issue pedia e o que já estava feito, comparou os casos de uso com as decisões arquiteturais e com o DImp-01 (mensagem 1), moveu e adaptou o `.puml` ao guia de padrões e redigiu a descrição dos DCdu (mensagem 2). As imagens PNG foram geradas pelo integrante no PlantUML, a partir do `.puml` |
+
+**Mensagem 1**
+
+```text
+Analise se está tudo certo para fazer a issue 89
+```
+
+**Mensagem 2**
+
+```text
+Pode começar, e instalei o plantuml em C:\Program Files\plantuml, testei o comando java -jar plantuml-1.2026.10.jar -testdot e deu certo
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -265,3 +291,4 @@ Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://gith
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial com as seções II.1 a II.4 (issue #107) |
 | 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.5: guia de padrões da arquitetura (issue #79) |
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |
+| 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |

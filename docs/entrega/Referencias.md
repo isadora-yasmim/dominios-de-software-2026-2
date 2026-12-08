@@ -1,7 +1,7 @@
 # Referências
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.2 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.3 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -159,6 +159,7 @@ Os prompts completos, na ordem em que foram enviados, estão no [Apêndice II](a
 | REF-93 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para consolidar esta lista a partir das seções de referências dos artefatos, redigir o Apêndice II a partir dos registros das sessões e escrever o verificador de referências. Questão: Apêndice II, Seção II.4. | Esta lista, [Apêndice II](apendices/Apendice_II_Prompts_IA.md) e [`scripts/verificar_referencias.py`](../../scripts/verificar_referencias.py) |
 | REF-94 | ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 07 dez. 2026. Usado para redigir a primeira versão do guia de padrões da arquitetura, do estilo PlantUML e dos templates a partir da issue #79 e dos artefatos das issues #78 e #80. Questão: Apêndice II, Seção II.5. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 10 |
 | REF-95 | ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão do DImp-01 e de sua descrição a partir da issue #87 e das decisões arquiteturais (#80). Questão: Apêndice II, Seção II.6. | [DImp-01](../arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.md) (#87), Referências |
+| REF-96 | ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para revisar os diagramas de casos de uso frente às decisões arquiteturais e para redigir a descrição dos DCdu e a adaptação do `.puml` ao guia de padrões, a partir da issue #89. Questão: Apêndice II, Seção II.7. | [DCdu-01 a DCdu-08](../arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.md) (#89), Referências |
 
 ---
 
@@ -181,3 +182,4 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial: referências consolidadas dos artefatos da 1ª etapa e das decisões arquiteturais (#80), com os usos de IA registrados no Apêndice II (issue #107) |
 | 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Referências do guia de padrões (#79): REF-25, REF-26, REF-54, REF-55 e REF-94; cap. 11 acrescentado à REF-01 |
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | REF-95: uso de IA no DImp-01 (#87) |
+| 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | REF-96: uso de IA nos DCdu (#89) |
