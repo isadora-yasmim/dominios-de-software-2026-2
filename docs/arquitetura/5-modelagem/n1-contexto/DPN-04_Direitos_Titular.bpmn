@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_DPN_04" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1"><participant id="Participant_1" name="DPN-04 · Direitos do titular, LGPD (TO-BE)" processRef="Process_1" /></collaboration>
+  <process id="Process_1" isExecutable="false">
+    <laneSet id="LaneSet_1">
+      <lane id="Lane_CO" name="Colaborador (titular)">
+        <flowNodeRef>s</flowNodeRef>
+        <flowNodeRef>av</flowNodeRef>
+        <flowNodeRef>ped</flowNodeRef>
+        <flowNodeRef>fim1</flowNodeRef>
+        <flowNodeRef>rec</flowNodeRef>
+        <flowNodeRef>fim2</flowNodeRef>
+      </lane>
+      <lane id="Lane_SIS" name="Sistema">
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>mostra</flowNodeRef>
+        <flowNodeRef>fila</flowNodeRef>
+        <flowNodeRef>exec</flowNodeRef>
+        <flowNodeRef>env</flowNodeRef>
+      </lane>
+      <lane id="Lane_DPO" name="DPO ou RH">
+        <flowNodeRef>trat</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>just</flowNodeRef>
+        <flowNodeRef>resp</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="s" name="Quer exercer um direito sobre seus dados">
+      <outgoing>Flow_1</outgoing>
+    </startEvent>
+    <userTask id="av" name="Consultar o aviso de privacidade (UC-25)">
+      <incoming>Flow_1</incoming>
+      <outgoing>Flow_2</outgoing>
+    </userTask>
+    <userTask id="ped" name="Registrar o pedido de direito (UC-25)">
+      <incoming>Flow_2</incoming>
+      <outgoing>Flow_3</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw1" name="Pedido de acesso simples?">
+      <incoming>Flow_3</incoming>
+      <outgoing>Flow_4</outgoing>
+      <outgoing>Flow_5</outgoing>
+    </exclusiveGateway>
+    <serviceTask id="mostra" name="Mostrar os dados na hora (UC-25, RF-056)">
+      <incoming>Flow_4</incoming>
+      <outgoing>Flow_6</outgoing>
+    </serviceTask>
+    <serviceTask id="fila" name="Registrar na fila, com prazo e responsável (UC-27, RF-061)">
+      <incoming>Flow_5</incoming>
+      <outgoing>Flow_7</outgoing>
+    </serviceTask>
+    <endEvent id="fim1" name="Titular acessou os dados">
+      <incoming>Flow_6</incoming>
+    </endEvent>
+    <userTask id="trat" name="Analisar o pedido (UC-27)">
+      <incoming>Flow_7</incoming>
+      <outgoing>Flow_8</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Pedido pode ser atendido?">
+      <incoming>Flow_8</incoming>
+      <outgoing>Flow_9</outgoing>
+      <outgoing>Flow_10</outgoing>
+    </exclusiveGateway>
+    <serviceTask id="exec" name="Corrigir, exportar, anonimizar ou eliminar os dados (UC-25, RF-057 a RF-059)">
+      <incoming>Flow_9</incoming>
+      <outgoing>Flow_11</outgoing>
+    </serviceTask>
+    <userTask id="just" name="Registrar a justificativa da recusa (UC-27)">
+      <incoming>Flow_10</incoming>
+      <outgoing>Flow_12</outgoing>
+    </userTask>
+    <userTask id="resp" name="Registrar a resposta ao titular (UC-27)">
+      <incoming>Flow_11</incoming>
+      <incoming>Flow_12</incoming>
+      <outgoing>Flow_13</outgoing>
+    </userTask>
+    <serviceTask id="env" name="Enviar a resposta ao titular (UC-27)">
+      <incoming>Flow_13</incoming>
+      <outgoing>Flow_14</outgoing>
+    </serviceTask>
+    <userTask id="rec" name="Receber a resposta (UC-25)">
+      <incoming>Flow_14</incoming>
+      <outgoing>Flow_15</outgoing>
+    </userTask>
+    <endEvent id="fim2" name="Pedido encerrado">
+      <incoming>Flow_15</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_1" name="" sourceRef="s" targetRef="av" />
+    <sequenceFlow id="Flow_2" name="" sourceRef="av" targetRef="ped" />
+    <sequenceFlow id="Flow_3" name="" sourceRef="ped" targetRef="gw1" />
+    <sequenceFlow id="Flow_4" name="Sim" sourceRef="gw1" targetRef="mostra" />
+    <sequenceFlow id="Flow_5" name="Não" sourceRef="gw1" targetRef="fila" />
+    <sequenceFlow id="Flow_6" name="" sourceRef="mostra" targetRef="fim1" />
+    <sequenceFlow id="Flow_7" name="" sourceRef="fila" targetRef="trat" />
+    <sequenceFlow id="Flow_8" name="" sourceRef="trat" targetRef="gw2" />
+    <sequenceFlow id="Flow_9" name="Sim" sourceRef="gw2" targetRef="exec" />
+    <sequenceFlow id="Flow_10" name="Não" sourceRef="gw2" targetRef="just" />
+    <sequenceFlow id="Flow_11" name="" sourceRef="exec" targetRef="resp" />
+    <sequenceFlow id="Flow_12" name="" sourceRef="just" targetRef="resp" />
+    <sequenceFlow id="Flow_13" name="" sourceRef="resp" targetRef="env" />
+    <sequenceFlow id="Flow_14" name="" sourceRef="env" targetRef="rec" />
+    <sequenceFlow id="Flow_15" name="" sourceRef="rec" targetRef="fim2" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1"><bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+    <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true"><dc:Bounds x="20" y="40" width="2134" height="520" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_CO_di" bpmnElement="Lane_CO" isHorizontal="true"><dc:Bounds x="46" y="40" width="2108" height="150" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_SIS_di" bpmnElement="Lane_SIS" isHorizontal="true"><dc:Bounds x="46" y="190" width="2108" height="210" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_DPO_di" bpmnElement="Lane_DPO" isHorizontal="true"><dc:Bounds x="46" y="400" width="2108" height="160" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="164" y="97" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="122" y="138" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="av_di" bpmnElement="av"><dc:Bounds x="284" y="75" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="ped_di" bpmnElement="ped"><dc:Bounds x="452" y="75" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gw1_di" bpmnElement="gw1"><dc:Bounds x="662" y="271" width="48" height="48" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="mostra_di" bpmnElement="mostra"><dc:Bounds x="788" y="207" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="fila_di" bpmnElement="fila"><dc:Bounds x="788" y="303" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="fim1_di" bpmnElement="fim1"><dc:Bounds x="1121" y="97" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1079" y="138" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="trat_di" bpmnElement="trat"><dc:Bounds x="956" y="440" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gw2_di" bpmnElement="gw2"><dc:Bounds x="1166" y="456" width="48" height="48" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="exec_di" bpmnElement="exec"><dc:Bounds x="1292" y="255" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="just_di" bpmnElement="just"><dc:Bounds x="1292" y="440" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="resp_di" bpmnElement="resp"><dc:Bounds x="1460" y="440" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="env_di" bpmnElement="env"><dc:Bounds x="1628" y="255" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="rec_di" bpmnElement="rec"><dc:Bounds x="1796" y="75" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="fim2_di" bpmnElement="fim2"><dc:Bounds x="2012" y="97" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1970" y="138" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="200" y="115" /><di:waypoint x="284" y="115" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="416" y="115" /><di:waypoint x="452" y="115" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="584" y="115" /><di:waypoint x="604" y="115" /><di:waypoint x="604" y="205" /><di:waypoint x="686" y="205" /><di:waypoint x="686" y="271" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="686" y="271" /><di:waypoint x="686" y="247" /><di:waypoint x="788" y="247" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="686" y="319" /><di:waypoint x="686" y="343" /><di:waypoint x="788" y="343" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="920" y="247" /><di:waypoint x="1067" y="247" /><di:waypoint x="1067" y="115" /><di:waypoint x="1121" y="115" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="920" y="343" /><di:waypoint x="938" y="343" /><di:waypoint x="938" y="480" /><di:waypoint x="956" y="480" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1088" y="480" /><di:waypoint x="1166" y="480" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1190" y="456" /><di:waypoint x="1190" y="295" /><di:waypoint x="1292" y="295" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1214" y="480" /><di:waypoint x="1292" y="480" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1424" y="295" /><di:waypoint x="1526" y="295" /><di:waypoint x="1526" y="440" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1424" y="480" /><di:waypoint x="1460" y="480" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="1592" y="480" /><di:waypoint x="1598" y="480" /><di:waypoint x="1598" y="295" /><di:waypoint x="1628" y="295" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1760" y="295" /><di:waypoint x="1778" y="295" /><di:waypoint x="1778" y="115" /><di:waypoint x="1796" y="115" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="1928" y="115" /><di:waypoint x="2012" y="115" /></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
