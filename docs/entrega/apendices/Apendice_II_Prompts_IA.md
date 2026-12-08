@@ -486,14 +486,26 @@ Branch: `<nº-da-issue>-<descricao-curta>` · PR com `Closes #<nº>` e aprovaç�
 | Data de acesso | 08 dez. 2026 |
 | Integrante | Ana Luísa Pereira dos Santos |
 | Artefato | EOBD-01 a EOBD-05, EOBD-07 a EOBD-09 (`docs/arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md`) e scripts SQL em `docs/arquitetura/eobd/`; caminho do EOBD no `README.md` |
-| O que a IA fez | Leu o ADR-05 e os demais ADR, o DPac, o DDC e o dicionário de dados e gerou, por programa, as tabelas do PostgreSQL (tipos, chaves, índices e restrições) e os 12 scripts SQL a partir do DDC, sem alterar classes nem atributos. Acrescentou as tabelas técnicas pedidas pelos ADR (sessões, trava das rotinas, caixa de saída de e-mails e códigos de recuperação), descreveu o tratamento físico do anonimato e aplicou os scripts num banco PostgreSQL local para conferir a sintaxe, as permissões e 23 casos de restrição |
+| O que a IA fez | Leu o ADR-05 e os demais ADR, o DPac, o DDC e o dicionário de dados e gerou, por programa, as tabelas do PostgreSQL (tipos, chaves, índices e restrições) e os 12 scripts SQL a partir do DDC, sem alterar classes nem atributos. Acrescentou as tabelas técnicas pedidas pelos ADR (sessões, trava das rotinas, caixa de saída de e-mails e códigos de recuperação), descreveu o tratamento físico do anonimato e aplicou os scripts num banco PostgreSQL local para conferir a sintaxe, as permissões e os casos de restrição. Depois, aplicou os ajustes pedidos na revisão (mensagem 2): chaves adiáveis entre colaborador e equipe, mínimo de respondentes a partir de 3, regra de horário da disponibilidade, restrição única duplicada, índices redundantes e condição do período do ciclo |
 
 **Mensagem 1**
 
 ```text
 EOBD – Esquema operacional de banco de dados
+ #102
 
+Open
+
+Open
+EOBD – Esquema operacional de banco de dados
+#102
+Description
+@isadora-yasmim
+isadora-yasmim
+opened 3w ago
+Owner
 Para cada ECBD de #99.
+
 
 Tabelas com atributos, tipos e tamanhos no SGBD escolhido em Definir a stack tecnológica e registrar as decisões arquiteturais #80
 
@@ -508,7 +520,33 @@ Autor(a): Ana Luísa Pereira dos Santos · Revisor(a): Verônica Ribeiro Oliveir
 
 Branch: <nº-da-issue>-<descricao-curta> · PR com Closes #<nº> e aprovação de outro integrante.
 
-me ajude a otganizar a implementação dessa issue
+vamos fazer essa agr
+```
+
+**Mensagem 2** (revisão do PR do EOBD, colada pela integrante)
+
+```text
+tivemos esses comentarios: Oi, Ana! Revisei o EOBD e os 12 scripts. O trabalho está muito bom: o tratamento físico do anonimato está bem justificado, e as decisões D-04, D-13 e D-14 deixam claro o que ainda depende do grupo. Apliquei os scripts num banco vazio e eles rodaram sem erro, com 62 tabelas e 113 chaves estrangeiras, como diz o documento. Mesmo assim, encontrei alguns pontos para corrigir antes do merge:
+1. Não dá para cadastrar o primeiro colaborador nem a primeira equipe (bloqueante)
+`colaborador.equipe_id` é `NOT NULL` com FK para `equipe`, e `equipe.gestor_id` é `NOT NULL` com FK para `colaborador`. Como as FKs do `V010` não são adiáveis, a primeira linha de cada tabela sempre fica sem a outra para referenciar. Testei as três formas e todas falham:
+
+* inserir a equipe primeiro: viola `fk_equipe_gestor_id`;
+* inserir o colaborador primeiro: viola `fk_colaborador_equipe_id`;
+* inserir os dois na mesma transação: viola `fk_equipe_gestor_id` do mesmo jeito.
+
+Colocar as FKs no `V010` só resolve a criação das tabelas, não a inclusão dos dados. Com isso, o UC-01 e a importação do UC-02 não funcionam num banco novo. Sugestão: declarar `fk_equipe_gestor_id` (ou `fk_colaborador_equipe_id`) como `DEFERRABLE INITIALLY DEFERRED`, para as duas linhas entrarem na mesma transação, e explicar isso na D-06.
+2. `modalidade_ciclo.min_respondentes` aceita 1 (anonimato)
+O `V005` tem `CHECK (min_respondentes >= 1)`, mas o DDC-04 diz que o valor "herda o valor da organização (RN-005). Não pode ser menor que ele", e `configuracao_organizacao.min_respondentes` nunca é menor que 3. Hoje o banco aceita uma modalidade `ANONIMO` ou `CONFIDENCIAL` com mínimo 1, e é exatamente esse mínimo que a própria seção de anonimato aponta como a proteção que resta (parágrafo "Risco que continua"). Sugestão: `CHECK (min_respondentes >= 3)` e ajustar a linha do mecanismo 7 na Tabela 89.
+3. `disponibilidade_agenda` sem a regra `inicio < fim`
+O DDC-03 tem "Anterior a `fim`" e "Posterior a `inicio`", e a D-07 diz que as regras que o banco consegue garantir viraram `CHECK`. Essa ficou de fora: inseri um horário com `fim` antes de `inicio` e o banco aceitou. Sugestão: `CONSTRAINT ck_disponibilidade_agenda_periodo CHECK (fim > inicio)`, também na tabela de restrições do EOBD-03.
+4. `UNIQUE` duplicada em `plano_acao`
+O `V006` declara a mesma restrição duas vezes: `uk_plano_acao_feedback_id UNIQUE (feedback_id)` e `uk_plano_acao_feedback UNIQUE (feedback_id)`. O documento lista só a `uk_plano_acao_feedback`. Basta remover a `uk_plano_acao_feedback_id` do script.
+5. Ajustes menores
+
+* Índices redundantes no `V011`: `ix_convite_avaliacao_avaliador_id` repete a coluna do índice parcial `ix_convite_avaliacao_avaliador_id_parcial`, e `ix_notificacao_destinatario_id` repete a do `ix_notificacao_destinatario_id_parcial`. Se o índice completo for para a FK, dá para manter só ele e tirar o parcial, ou explicar na tabela de índices por que os dois ficam.
+* `ck_ciclo_avaliacao_periodo`: a condição `data_fim IS NULL OR ...` não tem efeito, porque `data_fim` é `NOT NULL`. Pode ficar só `data_fim >= data_inicio`.
+
+Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, me chama!
 ```
 
 ---

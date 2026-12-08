@@ -112,7 +112,6 @@ CREATE TABLE trilha.plano_acao (
     conclusao text,
     CONSTRAINT pk_plano_acao PRIMARY KEY (id),
     CONSTRAINT uk_plano_acao_feedback_id UNIQUE (feedback_id),
-    CONSTRAINT uk_plano_acao_feedback UNIQUE (feedback_id),
     CONSTRAINT ck_plano_acao_status CHECK (status IN ('AGUARDANDO_CONFIRMACAO', 'ABERTO', 'EM_ACOMPANHAMENTO', 'CONCLUIDO')),
     CONSTRAINT ck_plano_acao_resultado_final CHECK (resultado_final IN ('MELHOROU', 'NOVO_FEEDBACK')),
     CONSTRAINT ck_plano_acao_conclusao_tam CHECK (char_length(conclusao) <= 2000)

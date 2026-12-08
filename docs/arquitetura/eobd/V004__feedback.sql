@@ -132,7 +132,8 @@ CREATE TABLE trilha.disponibilidade_agenda (
     colaborador_id uuid NOT NULL,
     inicio timestamptz NOT NULL,
     fim timestamptz NOT NULL,
-    CONSTRAINT pk_disponibilidade_agenda PRIMARY KEY (id)
+    CONSTRAINT pk_disponibilidade_agenda PRIMARY KEY (id),
+    CONSTRAINT ck_disponibilidade_agenda_periodo CHECK (fim > inicio)
 );
 COMMENT ON TABLE trilha.disponibilidade_agenda IS 'Horários livres informados pelo colaborador, usados para sugerir o horário da sessão (RF-038).';
 COMMENT ON COLUMN trilha.disponibilidade_agenda.colaborador_id IS 'Dado pessoal';

@@ -12,7 +12,7 @@ CREATE TABLE trilha.ciclo_avaliacao (
     resultados_liberados_em timestamptz,
     CONSTRAINT pk_ciclo_avaliacao PRIMARY KEY (id),
     CONSTRAINT ck_ciclo_avaliacao_status CHECK (status IN ('PLANEJADO', 'ABERTO', 'ENCERRADO', 'RESULTADOS_LIBERADOS')),
-    CONSTRAINT ck_ciclo_avaliacao_periodo CHECK (data_fim IS NULL OR data_fim >= data_inicio)
+    CONSTRAINT ck_ciclo_avaliacao_periodo CHECK (data_fim >= data_inicio)
 );
 COMMENT ON TABLE trilha.ciclo_avaliacao IS 'Período planejado de feedback formal (RF-022).';
 COMMENT ON COLUMN trilha.ciclo_avaliacao.criado_por IS 'Dado pessoal';
@@ -61,7 +61,7 @@ CREATE TABLE trilha.modalidade_ciclo (
     CONSTRAINT ck_modalidade_ciclo_modalidade CHECK (modalidade IN ('GESTOR_COLABORADOR', 'ASCENDENTE', 'PARES', 'EQUIPE', 'AUTOAVALIACAO', 'AVALIACAO_360')),
     CONSTRAINT ck_modalidade_ciclo_modo_identificacao CHECK (modo_identificacao IN ('IDENTIFICADO', 'CONFIDENCIAL', 'ANONIMO')),
     CONSTRAINT ck_modalidade_ciclo_peso CHECK (peso >= 0),
-    CONSTRAINT ck_modalidade_ciclo_min_respondentes CHECK (min_respondentes >= 1)
+    CONSTRAINT ck_modalidade_ciclo_min_respondentes CHECK (min_respondentes >= 3)
 );
 COMMENT ON TABLE trilha.modalidade_ciclo IS 'Cada modalidade combinada no ciclo, com questionário e modo de identificação (RF-024, RF-030).';
 

@@ -1,7 +1,7 @@
 # EOBD – Esquemas operacionais de banco de dados por módulo
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #102 · **Autor(a):** Ana Luísa Pereira dos Santos · **Revisor(a):** Verônica Ribeiro Oliveira Palmeira
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #102 · **Autor(a):** Ana Luísa Pereira dos Santos · **Revisor(a):** Verônica Ribeiro Oliveira Palmeira
 
 | Item | Descrição |
 |---|---|
@@ -92,7 +92,7 @@ Os módulos usam os esquemas assim ([DPac](../n2-containers/DPac_Pacotes.md), Ta
 | Referências | DCD-01; DDC-01; DPac-02; ADR-05; ADR-07; ADR-11; RF-001, RF-002, RF-003, RF-048, RF-053, RF-064, RF-065, RN-005, RN-010, RN-011, RN-013, RN-016, RNF-001, RNF-006 |
 | Fonte | [DDC-01](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V002__organizacao.sql`](../../eobd/V002__organizacao.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -271,10 +271,10 @@ Link de uso único para redefinir a senha, válido por 1 hora (ADR-07, item 4). 
 | Constraint | Coluna | Referencia | Ao excluir o registro pai | Outro módulo |
 |---|---|---|---|---|
 | `fk_colaborador_cargo_id` | `colaborador.cargo_id` | `trilha.cargo (id)` | RESTRICT | - |
-| `fk_colaborador_equipe_id` | `colaborador.equipe_id` | `trilha.equipe (id)` | RESTRICT | - |
+| `fk_colaborador_equipe_id` (adiável) | `colaborador.equipe_id` | `trilha.equipe (id)` | NO ACTION | - |
 | `fk_colaborador_gestor_id` | `colaborador.gestor_id` | `trilha.colaborador (id)` | RESTRICT | - |
 | `fk_perfil_colaborador_colaborador_id` | `perfil_colaborador.colaborador_id` | `trilha.colaborador (id)` | CASCADE | - |
-| `fk_equipe_gestor_id` | `equipe.gestor_id` | `trilha.colaborador (id)` | RESTRICT | - |
+| `fk_equipe_gestor_id` (adiável) | `equipe.gestor_id` | `trilha.colaborador (id)` | NO ACTION | - |
 | `fk_equipe_equipe_superior_id` | `equipe.equipe_superior_id` | `trilha.equipe (id)` | RESTRICT | - |
 | `fk_importacao_cadastro_executada_por` | `importacao_cadastro.executada_por` | `trilha.colaborador (id)` | RESTRICT | - |
 | `fk_codigo_recuperacao_colaborador_id` | `codigo_recuperacao.colaborador_id` | `trilha.colaborador (id)` | CASCADE | - |
@@ -310,7 +310,7 @@ Link de uso único para redefinir a senha, válido por 1 hora (ADR-07, item 4). 
 | Referências | DCD-02; DDC-02; DPac-02; ADR-05; RF-005, RF-006, RF-007, RF-008, RF-009, RF-010, RN-001, RN-014, RNF-026 |
 | Fonte | [DDC-02](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V003__competencias.sql`](../../eobd/V003__competencias.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -466,7 +466,7 @@ O módulo `competencias` tem 5 tabelas no esquema `trilha`: `competencia`, `carg
 | Referências | DCD-03; DDC-03; DPac-02; ADR-05; RF-010, RF-011, RF-012, RF-013, RF-014, RF-015, RF-016, RF-020, RF-021, RF-031, RF-034, RF-037, RF-038, RF-039, RF-048, RN-001, RN-002, RN-003, RN-004, RNF-002, RNF-024 |
 | Fonte | [DDC-03](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V004__feedback.sql`](../../eobd/V004__feedback.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -629,6 +629,10 @@ O módulo `feedback` tem 14 tabelas no esquema `trilha`: `fato`, `feedback`, `ve
 | `inicio` | `timestamptz` | não | - | - | - | Pessoal |
 | `fim` | `timestamptz` | não | - | - | - | Pessoal |
 
+**Restrições da tabela `disponibilidade_agenda`:**
+
+- `ck_disponibilidade_agenda_periodo`: Fim depois do início. `CHECK (fim > inicio)`
+
 <a id="eobd-03-termo-ofensivo"></a>
 
 ### `trilha.termo_ofensivo`
@@ -789,7 +793,7 @@ O módulo `feedback` tem 14 tabelas no esquema `trilha`: `fato`, `feedback`, `ve
 | Referências | DCD-04; DDC-04; DPac-02; ADR-05; ADR-10; ADR-11; RF-009, RF-022, RF-023, RF-024, RF-025, RF-026, RF-027, RF-028, RF-029, RF-030, RF-032, RF-033, RF-035, RF-049, RF-050, RF-052, RN-004, RN-005, RN-008, RNF-007, RNF-012 |
 | Fonte | [DDC-04](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V005__avaliacao.sql`](../../eobd/V005__avaliacao.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -827,7 +831,7 @@ O módulo `avaliacao` tem 9 tabelas no esquema `trilha`: `ciclo_avaliacao`, `ava
 
 **Restrições da tabela `ciclo_avaliacao`:**
 
-- `ck_ciclo_avaliacao_periodo`: Fim depois do início. `CHECK (data_fim IS NULL OR data_fim >= data_inicio)`
+- `ck_ciclo_avaliacao_periodo`: Fim depois do início. `CHECK (data_fim >= data_inicio)`
 
 <a id="eobd-04-avaliado-ciclo"></a>
 
@@ -881,7 +885,7 @@ O módulo `avaliacao` tem 9 tabelas no esquema `trilha`: `ciclo_avaliacao`, `ava
 | `questionario_id` | `uuid` | não | - | FK → `trilha.questionario` | - | Não |
 | `modo_identificacao` | `varchar(40)` | não | - | - | Valores: `IDENTIFICADO`, `CONFIDENCIAL`, `ANONIMO` | Não |
 | `peso` | `numeric(12,3)` | sim | - | - | Maior ou igual a zero | Não |
-| `min_respondentes` | `integer` | não | - | - | Maior ou igual a 1 | Não |
+| `min_respondentes` | `integer` | não | - | - | Maior ou igual a 3, como o mínimo da organização (RN-005) | Não |
 
 **Restrições da tabela `modalidade_ciclo`:**
 
@@ -999,10 +1003,9 @@ O módulo `avaliacao` tem 9 tabelas no esquema `trilha`: `ciclo_avaliacao`, `ava
 | `ix_objetivo_ciclo_ciclo_id` | `objetivo_ciclo` | `ciclo_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_objetivo_ciclo_avaliado_id` | `objetivo_ciclo` | `avaliado_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_modalidade_ciclo_questionario_id` | `modalidade_ciclo` | `questionario_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
-| `ix_convite_avaliacao_avaliador_id_parcial` | `convite_avaliacao` | `avaliador_id` | `WHERE status = 'PENDENTE'` | Avaliações pendentes de quem avalia (UC-14) |
+| `ix_convite_avaliacao_avaliador_id_status` | `convite_avaliacao` | `avaliador_id`, `status` | - | Avaliações pendentes de quem avalia (UC-14); também serve à chave estrangeira |
 | `ix_convite_avaliacao_modalidade_ciclo_id` | `convite_avaliacao` | `modalidade_ciclo_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_convite_avaliacao_avaliado_id` | `convite_avaliacao` | `avaliado_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
-| `ix_convite_avaliacao_avaliador_id` | `convite_avaliacao` | `avaliador_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_resposta_avaliacao_modalidade_ciclo_id` | `resposta_avaliacao` | `modalidade_ciclo_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_resposta_avaliacao_avaliado_id` | `resposta_avaliacao` | `avaliado_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_resposta_avaliacao_avaliador_id` | `resposta_avaliacao` | `avaliador_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
@@ -1029,7 +1032,7 @@ O módulo `avaliacao` tem 9 tabelas no esquema `trilha`: `ciclo_avaliacao`, `ava
 | Referências | DCD-05; DDC-05; DPac-02; ADR-05; RF-023, RF-036, RF-041, RF-042, RF-043, RF-044, RF-045, RF-046, RF-047, RF-049, RN-006 |
 | Fonte | [DDC-05](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V006__desenvolvimento.sql`](../../eobd/V006__desenvolvimento.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -1185,10 +1188,6 @@ O módulo `desenvolvimento` tem 10 tabelas no esquema `trilha`: `meta`, `indicad
 | `resultado_final` | `varchar(40)` | sim | - | - | Valores: `MELHOROU`, `NOVO_FEEDBACK` | Pessoal |
 | `conclusao` | `text` | sim | - | - | No máximo 2.000 caracteres | Pessoal (R) |
 
-**Restrições da tabela `plano_acao`:**
-
-- `uk_plano_acao_feedback`: No máximo um plano por feedback. `UNIQUE (feedback_id)`
-
 <a id="eobd-05-acao-plano"></a>
 
 ### `trilha.acao_plano`
@@ -1274,6 +1273,7 @@ O módulo `desenvolvimento` tem 10 tabelas no esquema `trilha`: `meta`, `indicad
 | `ix_check_in_meta_meta_id` | `check_in_meta` | `meta_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_check_in_plano_plano_id` | `check_in_plano` | `plano_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_plano_acao_receptor_id_status` | `plano_acao` | `receptor_id`, `status` | - | Planos de um colaborador por situação (UC-20) |
+| `ix_plano_acao_feedback_id` | `plano_acao` | `feedback_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_plano_acao_emissor_id` | `plano_acao` | `emissor_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_plano_acao_gestor_id` | `plano_acao` | `gestor_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_acao_plano_plano_id` | `acao_plano` | `plano_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
@@ -1296,7 +1296,7 @@ O módulo `desenvolvimento` tem 10 tabelas no esquema `trilha`: `meta`, `indicad
 | Referências | DCD-07; DDC-07; DPac-02; ADR-05; ADR-10; ADR-11; ADR-12; RF-035, RF-054, RF-055, RF-056, RF-057, RF-058, RF-059, RF-060, RF-061, RF-062, RF-063, RN-004, RN-012, RN-016, RNF-003, RNF-005, RNF-032 |
 | Fonte | [DDC-07](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V007__privacidade.sql`](../../eobd/V007__privacidade.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -1537,7 +1537,7 @@ O módulo `privacidade` tem 10 tabelas no esquema `auditoria` e `confidencial` e
 | Referências | DCD-08; DDC-08; DPac-02; ADR-05; ADR-06; RF-026, RF-037, RF-040 |
 | Fonte | [DDC-08](../n3-componentes/DDC_Dicionarios_de_Classes.md) e [Decisões arquiteturais](../../Decisoes_Arquiteturais.md) |
 | Script | [`V008__notificacao.sql`](../../eobd/V008__notificacao.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -1626,9 +1626,8 @@ Caixa de saída transacional de e-mails (ADR-06). A ação de negócio grava a m
 
 | Índice | Tabela | Colunas | Condição | Para que serve |
 |---|---|---|---|---|
-| `ix_notificacao_destinatario_id_parcial` | `notificacao` | `destinatario_id` | `WHERE NOT lida` | Notificações não lidas de um usuário |
+| `ix_notificacao_destinatario_id_lida` | `notificacao` | `destinatario_id`, `lida` | - | Notificações não lidas de um usuário; também serve à chave estrangeira |
 | `ix_notificacao_agendada_para_parcial` | `notificacao` | `agendada_para` | `WHERE enviada_em IS NULL` | Rotina de envio dos lembretes (UC-31) |
-| `ix_notificacao_destinatario_id` | `notificacao` | `destinatario_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 | `ix_caixa_saida_email_pendentes` | `caixa_saida_email` | `proxima_tentativa_em` | `WHERE situacao = 'PENDENTE'` | A rotina de envio lê só as pendentes, por ordem de tentativa |
 | `ix_caixa_saida_email_destinatario_id` | `caixa_saida_email` | `destinatario_id` | - | Chave estrangeira (o PostgreSQL não cria índice sozinho) |
 
@@ -1648,7 +1647,7 @@ Caixa de saída transacional de e-mails (ADR-06). A ação de negócio grava a m
 | Referências | DPac-02; ADR-05; ADR-06; ADR-08 |
 | Fonte | [Decisões arquiteturais](../../Decisoes_Arquiteturais.md), ADR-06 e ADR-08, e [DPac](../n2-containers/DPac_Pacotes.md), decisão D-05 |
 | Script | [`V009__compartilhado.sql`](../../eobd/V009__compartilhado.sql) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 ### Descrição
 
@@ -1740,7 +1739,7 @@ O tratamento do anonimato começa no modelo ER (seção 10) e na arquitetura ([A
 | 2. Marcação do convite e gravação da resposta em transações separadas; resposta só com a data | `resposta_avaliacao.data_envio` é `date`, não `timestamptz`. `convite_avaliacao` não tem coluna com o momento da mudança de status. Não há chave estrangeira entre `resposta_avaliacao` e `convite_avaliacao` (decisão M-04) | EOBD-04 |
 | 3. Registros da aplicação sem usuário junto com a resposta; registros de SQL desligados | Chaves `id` aleatórias (`gen_random_uuid()`), sem sequência nem UUID ordenado por tempo. `log_statement` e `log_min_duration_statement` desligados no servidor, para o texto das consultas não ir ao registro do banco | EOBD-04, implantação |
 | 5. Auditoria sem o identificador da resposta anônima | `registro_auditoria` guarda `entidade` e `entidade_id`, sem ator, na criação da resposta anônima (`ck_registro_auditoria_ip` só exige IP quando há ator) | EOBD-07 |
-| 7. Resultado consolidado só com o mínimo de respondentes | `configuracao_organizacao.min_respondentes` e `modalidade_ciclo.min_respondentes` com `CHECK (>= 3)` e `>= 1`. O `resultado_consolidado` guarda `num_respostas`, e a regra de exibição é da aplicação | EOBD-01, EOBD-04 |
+| 7. Resultado consolidado só com o mínimo de respondentes | `configuracao_organizacao.min_respondentes` e `modalidade_ciclo.min_respondentes` com `CHECK (>= 3)`, os dois. O `resultado_consolidado` guarda `num_respostas`, e a regra de exibição é da aplicação | EOBD-01, EOBD-04 |
 
 **Tabela 90 – Colunas cifradas ou guardadas como hash.** O que não pode ser lido em claro por quem acessa o banco.
 
@@ -1861,7 +1860,7 @@ Os scripts ficam em [`docs/arquitetura/eobd/`](../../eobd/). Têm o formato de m
 | `V011__indices.sql` | Cria os índices que não vêm de chave primária nem de `UNIQUE` |
 | `V012__permissoes.sql` | Aplica as permissões por papel (ADR-05) |
 
-**Verificação feita.** Os 12 scripts foram aplicados, em ordem, num banco vazio do PostgreSQL 16 (versão disponível para o teste; o sistema usa a 17, e os recursos usados existem desde a 15), sem erro. O resultado foi: 62 tabelas, 113 chaves estrangeiras, 117 restrições `CHECK` e 182 índices, contando os de chave primária e de `UNIQUE`. Depois, testes conferiram as permissões (o papel `app` não lê o esquema `confidencial`, o papel `app_confidencial` lê, o papel `app` não altera a auditoria, e a *trigger* bloqueia `TRUNCATE` até para o dono) e 23 casos conferiram as restrições, que recusaram os casos inválidos (por exemplo, fato com dois observados, feedback formal sem ciclo, item de resposta sem valor ou com dois valores, e vínculo confidencial duplicado) e aceitaram os válidos. As tabelas das bibliotecas (`spring_session`, `spring_session_attributes` e `shedlock`) foram escritas conforme os scripts delas e precisam ser comparadas com os da versão adotada antes da implantação (decisão D-12).
+**Verificação feita.** Os 12 scripts foram aplicados, em ordem, num banco vazio do PostgreSQL 16 (versão disponível para o teste; o sistema usa a 17, e os recursos usados existem desde a 15), sem erro. O resultado foi: 62 tabelas, 113 chaves estrangeiras, 118 restrições `CHECK` e 181 índices, contando os de chave primária e de `UNIQUE`. Depois, testes conferiram as permissões (o papel `app` não lê o esquema `confidencial`, o papel `app_confidencial` lê, o papel `app` não altera a auditoria, e a *trigger* bloqueia `TRUNCATE` até para o dono) e 28 casos conferiram as restrições e a inclusão do primeiro colaborador e da primeira equipe, que recusaram os casos inválidos (por exemplo, fato com dois observados, feedback formal sem ciclo, item de resposta sem valor ou com dois valores, e vínculo confidencial duplicado) e aceitaram os válidos. As tabelas das bibliotecas (`spring_session`, `spring_session_attributes` e `shedlock`) foram escritas conforme os scripts delas e precisam ser comparadas com os da versão adotada antes da implantação (decisão D-12).
 
 ---
 
@@ -1872,7 +1871,7 @@ Os scripts ficam em [`docs/arquitetura/eobd/`](../../eobd/). Têm o formato de m
 - **D-03 – Tipos.** Seguem o ADR-05 (Tabela 1). Dois pontos vêm de escolha do EOBD: as enumerações usam `varchar(40)`, e os decimais usam `numeric(12,3)` (o dicionário só dá as 3 casas do peso; as demais colunas `decimal` usam a mesma precisão porque a escala varia por pergunta). Os tamanhos marcados com asterisco no dicionário são propostas do próprio dicionário, que o ER não define, e o EOBD os usa como estão.
 - **D-04 – Emissor do vínculo confidencial cifrado.** O dicionário traz `VinculoConfidencial.emissor_id` como chave estrangeira. O ADR-11 manda cifrar o vínculo com a chave K_vinculo, e um valor cifrado não pode ser chave estrangeira. Por isso a coluna vira `emissor_cifrado` (`bytea`), sem chave estrangeira, e a integridade fica com o componente de vínculo confidencial. A consequência é que a retenção e a anonimização de um colaborador não encontram os vínculos dele por consulta ao banco: precisam do componente que tem a chave.
 - **D-05 – Rascunho da avaliação cifrado.** O dicionário traz `rascunho_cifrado` como `text`. O ADR-05 manda `bytea` para campo cifrado, e a coluna usa `bytea`.
-- **D-06 – Chaves estrangeiras e exclusão.** Todas as chaves estrangeiras são criadas no `V010` para tratar as referências cíclicas (por exemplo, `colaborador` e `equipe`). A exclusão em cascata só vale na composição. A rotina de retenção respeita o bloqueio legal e elimina na ordem certa.
+- **D-06 – Chaves estrangeiras e exclusão.** Todas as chaves estrangeiras são criadas no `V010`, depois das tabelas, para tratar a criação das referências cíclicas. A inclusão dos dados tem o mesmo problema entre `colaborador` e `equipe`: o colaborador exige uma equipe, e a equipe exige um gestor. Por isso `fk_colaborador_equipe_id` e `fk_equipe_gestor_id` são `DEFERRABLE INITIALLY DEFERRED`, e a verificação acontece no fim da transação. Nessas duas, a exclusão usa `NO ACTION`, que impede apagar o registro pai como `RESTRICT`, mas só no fim da transação (o `RESTRICT` não pode ser adiado). Assim, a primeira equipe e o primeiro colaborador entram na mesma transação (UC-01, UC-02). A exclusão em cascata só vale na composição. A rotina de retenção respeita o bloqueio legal e elimina na ordem certa.
 - **D-07 – Restrições vindas das regras do dicionário.** As regras de validação que o banco consegue garantir sozinho viraram `CHECK` ou `UNIQUE`: exatamente um entre dois campos, escopo da meta, ciclo só no feedback formal, ordem única das perguntas, e outras (ver as restrições da tabela em cada item). As que dependem de outro registro (por exemplo, "o avaliado deve estar no ciclo") ou do perfil do usuário ficam na aplicação, e o DDC continua sendo a fonte delas.
 - **D-08 – Auditoria protegida além do ADR-05.** O ADR-05 revoga `UPDATE`, `DELETE` e `TRUNCATE` do papel `app`. O EOBD acrescenta uma *trigger* que bloqueia essas operações até para o dono das tabelas, porque o RNF-005 pede trilha inalterável.
 - **D-09 – Caixa de saída de e-mails só no EOBD.** O DPac (decisão D-05) previa a tabela de saída no DCD-08 e no DDC-08, mas o DCD (decisão D-07) a deixou para o EOBD-08, por ser tabela técnica do módulo `notificacao`. O EOBD segue o DCD. O DPac continua dizendo o contrário e precisa de um ajuste de texto, a combinar com a autora do DPac.
@@ -1921,3 +1920,4 @@ Os scripts ficam em [`docs/arquitetura/eobd/`](../../eobd/). Têm o formato de m
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Ana Luísa Pereira dos Santos | Versão inicial (issue #102): EOBD-01 a EOBD-05, EOBD-07, EOBD-08 e EOBD-09, tratamento físico do anonimato e scripts SQL |
+| 1.1 | 08/12/2026 | Ana Luísa Pereira dos Santos | Ajustes da revisão: chaves adiáveis entre colaborador e equipe (D-06), mínimo de respondentes da modalidade a partir de 3, regra de horário da disponibilidade, restrição única duplicada em `plano_acao`, índices redundantes e condição do período do ciclo |

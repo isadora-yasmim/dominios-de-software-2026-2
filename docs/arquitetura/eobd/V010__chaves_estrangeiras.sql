@@ -6,13 +6,13 @@
 ALTER TABLE trilha.colaborador ADD CONSTRAINT fk_colaborador_cargo_id FOREIGN KEY (cargo_id)
     REFERENCES trilha.cargo (id) ON DELETE RESTRICT;
 ALTER TABLE trilha.colaborador ADD CONSTRAINT fk_colaborador_equipe_id FOREIGN KEY (equipe_id)
-    REFERENCES trilha.equipe (id) ON DELETE RESTRICT;
+    REFERENCES trilha.equipe (id) ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED;
 ALTER TABLE trilha.colaborador ADD CONSTRAINT fk_colaborador_gestor_id FOREIGN KEY (gestor_id)
     REFERENCES trilha.colaborador (id) ON DELETE RESTRICT;
 ALTER TABLE trilha.perfil_colaborador ADD CONSTRAINT fk_perfil_colaborador_colaborador_id FOREIGN KEY (colaborador_id)
     REFERENCES trilha.colaborador (id) ON DELETE CASCADE;
 ALTER TABLE trilha.equipe ADD CONSTRAINT fk_equipe_gestor_id FOREIGN KEY (gestor_id)
-    REFERENCES trilha.colaborador (id) ON DELETE RESTRICT;
+    REFERENCES trilha.colaborador (id) ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED;
 ALTER TABLE trilha.equipe ADD CONSTRAINT fk_equipe_equipe_superior_id FOREIGN KEY (equipe_superior_id)
     REFERENCES trilha.equipe (id) ON DELETE RESTRICT;
 ALTER TABLE trilha.importacao_cadastro ADD CONSTRAINT fk_importacao_cadastro_executada_por FOREIGN KEY (executada_por)
