@@ -1,0 +1,85 @@
+' DSeq-08 – Responder avaliação nos modos identificado e confidencial (UC-14) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-08_Responder_Avaliacao_Identificada_ou_Confidencial
+!include ../../templates/estilo.puml
+right footer DSeq-08
+autonumber
+
+actor "Avaliador" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "RespostaDeAvaliacao\n(DCmp-16)" as UI <<confidencial>>
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de avaliação\n(DCmp-04)" as API
+  participant "AvaliacaoService\n(DCmp-04)" as AV
+  participant "CompetenciaService\n(DCmp-02)" as COMP
+  participant "FeedbackService\n(DCmp-03)" as FS
+  participant "VinculoConfidencialService\n(DCmp-07)" as VINC <<confidencial>>
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "Repositórios de avaliação\n(DCmp-04)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+== Abertura da avaliação ==
+ATOR -> UI : pede as avaliações pendentes
+UI -> CLI : listarConvites()
+CLI -> API : GET /api/v1/convites?status=PENDENTE
+API -> AV : listarConvitesPendentes(usuario)
+AV -> REPO : buscar ConviteAvaliacao do avaliador, dentro do prazo
+REPO --> AV : convites
+API --> CLI : 200 OK
+ATOR -> UI : escolhe uma avaliação
+UI -> CLI : abrirConvite(conviteId)
+CLI -> API : GET /api/v1/convites/{id}
+API -> AV : abrirConvite(usuario, conviteId)
+AV -> COMP : obterQuestionario(modalidade)
+COMP --> AV : perguntas e tipos de resposta
+AV -> FS : consultarDoPeriodo(leitor = avaliador, avaliado, período)
+FS --> AV : fatos e feedbacks que o avaliador já pode ver (UC14-D01)
+AV --> API : objetivos, competências, questionário, evidências,\nmodo de identificação e quem verá a identidade
+API --> CLI : 200 OK
+CLI --> UI : avaliação e aviso do RF-019
+loop a cada resposta alterada (RNF-012)
+  ATOR -> UI : responde
+  UI -> CLI : salvarRascunho(conviteId, itens)
+  CLI -> API : PUT /api/v1/convites/{id}/rascunho
+  API -> AV : salvarRascunho(usuario, conviteId, itens)
+  AV -> REPO : gravar rascunho preso ao convite
+end
+
+== Envio ==
+ATOR -> UI : confirma o envio
+UI -> CLI : enviarResposta(conviteId)
+CLI -> API : POST /api/v1/convites/{id}/resposta
+API -> AV : enviarResposta(usuario, conviteId)
+AV -> AV : confere respostas obrigatórias e tipos (RF-009)
+alt modo identificado
+  group transação (esquema trilha)
+    AV -> REPO : salvar(RespostaAvaliacao com avaliador_id e data_envio, ItemResposta)
+    AV -> REPO : marcar ConviteAvaliacao RESPONDIDO e apagar o rascunho
+    AV -> AUD : registrar(CRIACAO, RespostaAvaliacao, ator = Avaliador)
+  end
+else modo confidencial
+  group transação (esquema trilha; o vínculo usa a conexão do papel app_confidencial)
+    AV -> REPO : salvar(RespostaAvaliacao sem avaliador_id, só data_envio, ItemResposta)
+    AV -> VINC : gravarVinculo(RESPOSTA, respostaId, avaliadorId)
+    VINC -> VINC : cifra com K_vinculo e grava no esquema confidencial\n(papel app_confidencial)
+    VINC --> AV : vínculo gravado
+    AV -> REPO : marcar ConviteAvaliacao RESPONDIDO e apagar o rascunho
+    AV -> AUD : registrar(ALTERACAO, ConviteAvaliacao RESPONDIDO, ator = Avaliador)
+    AV -> AUD : registrar(CRIACAO, RespostaAvaliacao, sem ator)
+  end
+end
+AV --> API : resposta registrada
+API --> CLI : 200 OK
+CLI --> UI : confirmação
+UI --> ATOR : retira a avaliação da lista de pendentes
+legend right
+  |= Marca |= Significado |
+  | «confidencial» | Componente que trata conteúdo confidencial ou o vínculo (ADR-10) |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

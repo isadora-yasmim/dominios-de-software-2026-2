@@ -1,0 +1,77 @@
+' DSeq-03 – Solicitar feedback (UC-09) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-03_Solicitar_Feedback
+!include ../../templates/estilo.puml
+right footer DSeq-03
+autonumber
+
+actor "Solicitante" as ATOR
+actor "Destinatário" as DEST
+box "SPA React + TypeScript (navegador)"
+  participant "PedidoDeFeedback\n(DCmp-15)" as UI
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de feedback\n(DCmp-03)" as API
+  participant "FeedbackService\n(DCmp-03)" as FS
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "NotificacaoService\n«Notificador» (DCmp-08)" as NOT
+  participant "Repositórios de feedback\n(DCmp-03)" as REPO
+end box
+
+note over CLI, API : Toda chamada passa por SegurancaSessaoCsrf (DCmp-09), como no DSeq-01.
+
+== Pedido ==
+ATOR -> UI : informa tema, prazo e destinatários
+UI -> CLI : simularSolicitacao(dados)
+CLI -> API : POST /api/v1/solicitacoes/simulacao
+API -> FS : simularSolicitacao(usuario, comando)
+FS -> ORG : consultarDirecao(solicitante, destinatarios)
+ORG --> FS : direção de cada destinatário
+FS --> API : modo de identificação por destinatário\ne aviso se houver um só par (UC-09, extensão 4b)
+API --> CLI : 200 OK
+CLI --> UI : resumo
+UI --> ATOR : pede a confirmação
+ATOR -> UI : confirma
+UI -> CLI : criarSolicitacao(dados)
+CLI -> API : POST /api/v1/solicitacoes
+API -> FS : criarSolicitacao(usuario, comando)
+alt prazo não é futuro ou o Solicitante é destinatário
+  FS --> API : erro de validação
+  API --> CLI : 422 Problem Details
+else dados válidos
+  group transação (esquema trilha)
+    FS -> REPO : salvar(SolicitacaoFeedback, DestinatarioSolicitacao PENDENTE)
+    FS -> AUD : registrar(CRIACAO, SolicitacaoFeedback, ator = Solicitante)
+    loop cada destinatário
+      FS -> NOT : notificar(destinatario, SOLICITACAO_FEEDBACK)
+    end
+  end
+  FS --> API : solicitação criada
+  API --> CLI : 201 Created
+  CLI --> UI : situação de cada destinatário: pendente
+end
+
+== Resposta do destinatário ==
+alt destinatário atende
+  ref over DEST, REPO : DSeq-02 – Registrar e enviar feedback, a partir da solicitação (UC-08, extensão 1a)
+  FS -> REPO : marcar DestinatarioSolicitacao ATENDIDA
+  FS -> NOT : notificar(solicitante, FEEDBACK_RECEBIDO)
+else destinatário recusa (UC09-D01)
+  DEST -> UI : recusa o pedido
+  UI -> CLI : recusarSolicitacao(id)
+  CLI -> API : POST /api/v1/solicitacoes/{id}/recusa
+  API -> FS : recusarSolicitacao(usuario, id)
+  FS -> REPO : marcar DestinatarioSolicitacao RECUSADA
+  FS -> AUD : registrar(ALTERACAO, DestinatarioSolicitacao, ator = Destinatário)
+  FS -> NOT : notificar(solicitante, SOLICITACAO_RECUSADA)
+  API --> CLI : 200 OK
+end
+note right of FS : Sem resposta até o prazo: a situação é calculada\npela data, sem gravação (UC09-D02).
+legend right
+  |= Marca |= Significado |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

@@ -1,0 +1,53 @@
+' DSeq-09 – Responder avaliação no modo anônimo (UC-14) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-09_Responder_Avaliacao_Anonima
+!include ../../templates/estilo.puml
+right footer DSeq-09
+autonumber
+
+actor "Avaliador" as ATOR
+box "SPA React + TypeScript (navegador)"
+  participant "RespostaDeAvaliacao\n(DCmp-16)" as UI <<confidencial>>
+  participant "ClienteApi\n(DCmp-11)" as CLI
+end box
+participant "Nginx\n(DImp-01)" as NGX
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "API de avaliação\n(DCmp-04)" as API
+  participant "AvaliacaoService\n(DCmp-04)" as AV
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "Repositórios de avaliação\n(DCmp-04)" as REPO
+end box
+
+ref over ATOR, REPO : Abertura do convite e rascunho, como na primeira parte do DSeq-08.\nAntes de responder, a tela avisa que a resposta anônima não pode ser alterada (UC14-D02).
+
+ATOR -> UI : confirma o envio
+UI -> CLI : enviarResposta(conviteId)
+CLI -> NGX : POST /api/v1/convites/{id}/resposta
+NGX -> NGX : registra o acesso sem caminho completo,\nsem corpo e sem a sessão (ADR-10, item 4)
+NGX -> API : encaminha a requisição
+API -> AV : enviarResposta(usuario, conviteId)
+AV -> AV : confere respostas obrigatórias e tipos (RF-009)
+group transação 1 – conteúdo (esquema trilha)
+  AV -> REPO : salvar(RespostaAvaliacao sem avaliador_id, só data_envio, ItemResposta)
+  AV -> AUD : registrar(CRIACAO, RespostaAvaliacao, sem ator) (ADR-10, item 5)
+end
+note right of AV : Nenhum vínculo é criado.\nOs registros da aplicação não levam\nusuário junto com a resposta (ADR-10, item 3).
+group transação 2 – participação (esquema trilha)
+  AV -> REPO : marcar ConviteAvaliacao RESPONDIDO, sem horário, e apagar o rascunho
+  AV -> AUD : registrar(ALTERACAO, ConviteAvaliacao RESPONDIDO, ator = Avaliador) (UC14-D03)
+end
+alt transação 2 falha
+  AV -> AV : repete a marcação do convite (D-07)
+end
+AV --> API : resposta registrada
+API --> NGX : 200 OK
+NGX --> CLI : 200 OK
+CLI --> UI : confirmação
+UI --> ATOR : retira a avaliação da lista de pendentes
+legend right
+  |= Marca |= Significado |
+  | «confidencial» | Componente que trata conteúdo confidencial ou anônimo (ADR-10) |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml

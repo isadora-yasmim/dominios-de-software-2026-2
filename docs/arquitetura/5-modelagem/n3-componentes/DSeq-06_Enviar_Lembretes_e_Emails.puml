@@ -1,0 +1,74 @@
+' DSeq-06 – Publicar lembretes e enviar e-mails pela caixa de saída (UC-31) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
+' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
+
+@startuml DSeq-06_Enviar_Lembretes_e_Emails
+!include ../../templates/estilo.puml
+right footer DSeq-06
+autonumber
+
+actor "Relógio do sistema" as RELOGIO
+box "API REST e rotinas (JAR Spring Boot 3)"
+  participant "AgendadorComTrava\n(DCmp-09)" as AGE
+  participant "NotificacaoService\n(DCmp-08)" as NOT
+  participant "OrganizacaoService\n(DCmp-01)" as ORG
+  participant "AuditoriaService\n«Auditoria» (DCmp-07)" as AUD
+  participant "Repositório de notificações\n(DCmp-08)" as REPO
+  participant "AdaptadorSMTP\n(DCmp-08)" as SMTP
+end box
+participant "Serviço de e-mail\n(provedor contratado)" as EXT <<externo>>
+
+== Rotina 1: publicar notificações agendadas ==
+RELOGIO -> AGE : dispara a rotina (intervalo fixo)
+AGE -> AGE : obtém a trava "publicar-agendadas" (tabela shedlock)
+alt outra instância tem a trava
+  AGE --> RELOGIO : não executa nesta instância
+else trava obtida
+  AGE -> NOT : publicarAgendadas(agora)
+  NOT -> REPO : buscar Notificacao com agendada_para <= agora e enviada_em nula
+  REPO --> NOT : lembretes vencidos
+  loop cada lembrete
+    NOT -> REPO : buscar PreferenciaNotificacao(destinatario, tipo)
+    alt lembrete ativo (RF-040)
+      group transação (esquema trilha)
+        NOT -> REPO : marcar enviada_em
+        NOT -> REPO : gravar mensagem na caixa_saida_email (PENDENTE)
+      end
+    else lembrete desativado pelo destinatário
+      NOT -> REPO : excluir o lembrete agendado (D-05)
+    end
+  end
+  NOT -> AUD : registrar(resumo da execução, ator = sistema)
+  AGE -> AGE : libera a trava
+end
+
+== Rotina 2: enviar a caixa de saída ==
+RELOGIO -> AGE : dispara a rotina (intervalo fixo)
+AGE -> AGE : obtém a trava "enviar-emails" (mesma regra da rotina 1)
+AGE -> NOT : processarCaixaSaida(agora)
+NOT -> REPO : buscar mensagens PENDENTE com proxima_tentativa_em <= agora
+REPO --> NOT : mensagens
+loop cada mensagem
+  NOT -> ORG : consultarEmail(destinatario)
+  ORG --> NOT : e-mail do colaborador
+  NOT -> SMTP : enviar(email, assunto, corpo)
+  SMTP -> EXT : SMTP com TLS (aviso e link, sem conteúdo de feedback)
+  alt provedor aceita
+    EXT --> SMTP : 250 OK
+    SMTP --> NOT : enviado
+    NOT -> REPO : marcar ENVIADO e enviado_em
+  else falha temporária
+    EXT --> SMTP : erro ou sem resposta
+    SMTP --> NOT : falha
+    NOT -> REPO : tentativas + 1, nova proxima_tentativa_em e ultimo_erro
+  else tentativas esgotadas
+    NOT -> REPO : marcar FALHA_DEFINITIVA
+  end
+end
+NOT -> AUD : registrar(resumo da execução, ator = sistema)
+AGE -> AGE : libera a trava
+legend right
+  |= Marca |= Significado |
+  | «externo» | Sistema externo (ADR-13) |
+  | «Interface» | Interface do DCmp pela qual o componente é chamado |
+endlegend
+@enduml
