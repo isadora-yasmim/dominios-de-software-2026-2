@@ -1270,9 +1270,9 @@ Os avisos de check-in (`CHECKIN`), de plano para confirmar (`PLANO_PARA_CONFIRMA
 
 **Uso de inteligência artificial**
 
-- ANTHROPIC. Claude Code (modelo Claude Sonnet 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os DSeq-15 a DSeq-29 e a descrição consolidada a partir da issue #101, dos casos de uso, do DCmp, do DDC, do EOBD e das decisões arquiteturais. Questão: Apêndice II, Seção II.20.
+- ANTHROPIC. Claude Code (modelo Claude Sonnet 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os DSeq-15 a DSeq-29 e a descrição consolidada a partir da issue #101, dos casos de uso, do DCmp, do DDC, do EOBD e das decisões arquiteturais. Questão: Apêndice II, Seção II.21.
 
-A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md) (REF-109).
+A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md) (REF-110).
 
 ## Histórico de revisões
 

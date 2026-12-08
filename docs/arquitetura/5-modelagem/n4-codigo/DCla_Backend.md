@@ -1,7 +1,7 @@
 # DCla – Diagramas de classes dos componentes do backend
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.2 · **Data:** 08/12/2026 · **Issue:** #103 e #104 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.3 · **Data:** 08/12/2026 · **Issue:** #103, #104 e #105 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -737,7 +737,7 @@ A issue #104 escolheu as três primeiras operações da Tabela 14, detalhadas no
 |---|---|
 | a) Classes do MER/DCD no dicionário | Atendido pelo ECBD (#99). Toda entidade dos DCla vem do DCD ou dos acréscimos do EOBD (Tabela 12) |
 | c) DImp, DPac e DCmp mostram o banco | Os repositórios dos DCla correspondem aos componentes de persistência dos DCmp; os esquemas `trilha`, `auditoria` e `confidencial` são os do EOBD |
-| f) Toda operação do DCla aparece em DSeq e tem contrato | Parcial: as três operações da Tabela 14 escolhidas pela #104 aparecem nos DSeq-31 a DSeq-33 e terão os contratos CTR-01 a CTR-03 (#105); as demais operações devem aparecer nos DSeq entre componentes (#100, #101) |
+| f) Toda operação do DCla aparece em DSeq e tem contrato | Parcial: as três operações da Tabela 14 escolhidas pela #104 aparecem nos DSeq-31 a DSeq-33 e têm os contratos CTR-01 a CTR-03 ([contratos de operação](CTR_Contratos_de_Operacao.md), #105); as demais operações devem aparecer nos DSeq entre componentes (#100, #101) |
 | j) Componentes coerentes entre DImp, DPac, DCmp e DCla | Atendido: cada componente dos DCmp-01 a DCmp-09 tem classe correspondente (Tabela 2 e Tabela 11), nos pacotes do DPac-02, dentro do JAR do DImp-01 |
 
 ---
@@ -787,3 +787,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | 1.0 | 08/12/2026 | Isadora Yasmim da Silva | Versão inicial: DCla-01 a DCla-20 (issue #103) |
 | 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Revisão do PR #140: emissor oculto nos modos confidencial e anônimo (DCla-05, DCla-06, DCla-13); imagem do DCla-10 gerada de novo |
 | 1.2 | 08/12/2026 | Isadora Yasmim da Silva | DSeq de operações (#104, decisão D-05): `DesenvolvimentoService.medicoesDoCiclo` (DCla-11) e parâmetros `questionarios` e `medicoes` em `ConsolidadorResultados.consolidar` (DCla-08); Tabelas 14 e 15 atualizadas |
+| 1.3 | 08/12/2026 | Verônica Ribeiro Oliveira Palmeira | Tabela 15, item f: contratos CTR-01 a CTR-03 escritos, com link (issue #105) |
