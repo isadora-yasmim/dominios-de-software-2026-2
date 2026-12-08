@@ -590,6 +590,32 @@ sim, pode fazer o commit e abrir o PR
 
 ---
 
+## II.18 Revisão e correção do PR dos diagramas de classes (#103, PR #140)
+<!-- sessao: dc496c7d-91d9-432d-b35b-91fbf364b8a6 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-107 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Isadora Yasmim da Silva |
+| Artefato | DCla-05, DCla-06, DCla-10 e DCla-13 (`docs/arquitetura/5-modelagem/n4-codigo/DCla_Backend.puml`, `DCla_Backend.md` e imagens em `img/`) |
+| O que a IA fez | Revisou o PR #140: conferiu as 62 tabelas do EOBD com a Tabela 12, os nomes dos DTOs entre frontend e backend e as imagens geradas de novo com o PlantUML 1.2026.10, e apontou os problemas encontrados (mensagem 1). Depois, estendeu ao modo anônimo a restrição de emissor oculto do `Feedback` (DCla-06) e do plano de ação (DCla-13, `FeedbackResumo.emissorOculto`), ajustou a nota e o texto do DCla-05, gerou de novo as imagens dos DCla-05, DCla-06, DCla-10 (que estava desatualizada) e DCla-13, mesclou a `main` reescrita na branch mantendo o conteúdo do PR e manteve a numeração combinada com a revisora (REF-105 e II.16 neste PR; REF-106 e II.17 no PR #141) (mensagem 2) |
+
+**Mensagem 1**
+
+```text
+revise a pr 140
+```
+
+**Mensagem 2**
+
+```text
+corrija os pontos maiores e o que a veronica pediu, além disso resolva os conflitos que está dando com a main
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -606,4 +632,4 @@ sim, pode fazer o commit e abrir o PR
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
-| 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.16: diagramas de classes dos componentes (issue #103) |
+| 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.16 e II.18: diagramas de classes dos componentes e revisão do PR #140 (issue #103) |

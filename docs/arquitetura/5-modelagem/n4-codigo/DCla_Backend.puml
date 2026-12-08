@@ -491,8 +491,9 @@ note right of FeedbackService
   CompetenciaService, ConsultaCiclo, Notificador,
   Auditoria e VinculoConfidencialService «confidencial»;
   implementa DadosDoTitular (exportar, anonimizar, eliminar).
-  No modo confidencial, emissorId não é gravado no
-  Feedback: vai só para VinculoConfidencialService (ADR-10).
+  Nos modos CONFIDENCIAL e ANONIMO, emissorId não é
+  gravado no Feedback; só no CONFIDENCIAL ele vai para
+  VinculoConfidencialService (ADR-10, item 1).
 end note
 @enduml
 
@@ -543,7 +544,7 @@ package "trilha.feedback.dominio" {
     + enviar(agora : OffsetDateTime) : void
     + versaoVigente() : VersaoFeedback
     + ampliarVisibilidade(ids : Set<UUID>, agora : OffsetDateTime) : void
-    + ehConfidencial() : boolean
+    + emissorOculto() : boolean
     + registrarAvaliacaoSessao(p : PosturaReceptor, agregou : boolean) : void
   }
   class VersaoFeedback <<entidade>> <<confidencial>> {
@@ -588,8 +589,8 @@ note right of Feedback
    data, tipo e modalidade} (RN-002)
   {exatamente um entre receptorColaboradorId e receptorEquipeId}
   {cicloId só quando modalidade = FORMAL}
-  {modoIdentificacao = CONFIDENCIAL implica emissorId = null
-   e criadaPor = null nas versões} (RN-004, ADR-10)
+  {modoIdentificacao <> IDENTIFICADO implica emissorId = null
+   e criadaPor = null nas versões} (RN-004; ADR-10, item 1)
   {direcao = GESTOR_COLABORADOR implica IDENTIFICADO} (RN-004)
   Sem operação de exclusão: editar() cria nova versão (RN-003).
 end note
@@ -1176,7 +1177,7 @@ package "trilha.feedback (DCla-05)" as FB {
     + tipo : TipoFeedback
     + receptorId : UUID
     + emissorId : UUID
-    + confidencial : boolean
+    + emissorOculto : boolean
   }
 }
 
@@ -1188,12 +1189,13 @@ note right of PlanoAcao
   {um plano por feedback: feedbackId único}
   {origem.tipo = CONSTRUTIVO} (RF-042)
   RN-006 / RN-004:
-  {origem.confidencial implica emissorId = null e
+  {origem.emissorOculto implica emissorId = null e
    participantes() = {receptorId, gestorId}}
-  {not origem.confidencial implica
+  {not origem.emissorOculto implica
    participantes() = {receptorId, emissorId}}
-  O emissor de feedback confidencial nunca
-  define o plano com o receptor.
+  emissorOculto = (modoIdentificacao <> IDENTIFICADO):
+  o emissor de feedback confidencial ou anônimo
+  nunca define o plano com o receptor.
   {resultadoFinal != null somente se status = CONCLUIDO}
 end note
 legend right

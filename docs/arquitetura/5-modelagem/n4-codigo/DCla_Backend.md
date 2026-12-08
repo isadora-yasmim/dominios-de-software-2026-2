@@ -1,7 +1,7 @@
 # DCla – Diagramas de classes dos componentes do backend
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #103 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #103 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -241,7 +241,7 @@ As cinco classes do DCD-02. `cargoId`, `colaboradorId`, `atribuidaPor`, `criadoP
 
 Fonte: elaborado pelo grupo (2026), com base no DCmp-03 e no ADR-10.
 
-O rascunho é salvo a cada campo (`salvarRascunho`, RNF-012) e o envio é `registrarFeedback`, que valida RN-002, verifica termos ofensivos (alerta não bloqueante, RNF-024), consulta o ciclo do feedback formal por `ConsultaCiclo` e, no modo confidencial, grava o feedback sem `emissorId` e chama `VinculoConfidencialService.gravarVinculo` (ADR-10). Essa é a operação 1 sugerida para o DSeq-31 (#104).
+O rascunho é salvo a cada campo (`salvarRascunho`, RNF-012) e o envio é `registrarFeedback`, que valida RN-002, verifica termos ofensivos (alerta não bloqueante, RNF-024), consulta o ciclo do feedback formal por `ConsultaCiclo` e, nos modos confidencial e anônimo, grava o feedback sem `emissorId`; só no confidencial chama `VinculoConfidencialService.gravarVinculo` (ADR-10, item 1). Essa é a operação 1 sugerida para o DSeq-31 (#104).
 
 **Tabela 6 – Classes do DCla-05.**
 
@@ -276,7 +276,7 @@ O rascunho é salvo a cada campo (`salvarRascunho`, RNF-012) e o envio é `regis
 
 Fonte: elaborado pelo grupo (2026), com base no DCD-03, no EOBD-03 e no ADR-10.
 
-As tabelas associativas do DCD-03 aparecem como coleções do `Feedback`: `fatos` (`FeedbackFato`, referência de objeto, porque `Fato` é do módulo), `competenciaIds` (`FeedbackCompetencia`) e `membrosEquipeIds` (`MembroFeedbackEquipe`), como `Set<UUID>` porque apontam para outros módulos, e `destinatarios`, coleção de `DestinatarioVisibilidade` embutível, porque tem o atributo `ampliadaEm`. `Feedback` não tem operação de exclusão (RN-003): `editar()` cria uma nova `VersaoFeedback`, e a vigente é a de maior `numero`.
+As tabelas associativas do DCD-03 aparecem como coleções do `Feedback`: `fatos` (`FeedbackFato`, referência de objeto, porque `Fato` é do módulo), `competenciaIds` (`FeedbackCompetencia`) e `membrosEquipeIds` (`MembroFeedbackEquipe`), como `Set<UUID>` porque apontam para outros módulos, e `destinatarios`, coleção de `DestinatarioVisibilidade` embutível, porque tem o atributo `ampliadaEm`. Nos modos confidencial e anônimo, `emissorId` e `criadaPor` ficam nulos (ADR-10, item 1), o que `emissorOculto()` indica. `Feedback` não tem operação de exclusão (RN-003): `editar()` cria uma nova `VersaoFeedback`, e a vigente é a de maior `numero`.
 
 ---
 
@@ -468,7 +468,7 @@ Fonte: elaborado pelo grupo (2026), com base no DCD-05 e no EOBD-05.
 
 Fonte: elaborado pelo grupo (2026), com base no DCD-05, na RN-006 e no ADR-10.
 
-O plano é criado só pela operação estática `criarAPartirDe`, que recebe o `FeedbackResumo` do módulo `feedback` (DCla-05). Se a origem é confidencial, `emissorId` fica nulo e os participantes são o receptor e o gestor direto; caso contrário, o receptor e o emissor (RN-006). Assim, o emissor de feedback confidencial nunca define o plano com o receptor, e o plano não revela a identidade que o feedback esconde (RN-004). O `FeedbackResumo` entregue a `desenvolvimento` traz `emissorId` nulo quando o feedback é confidencial.
+O plano é criado só pela operação estática `criarAPartirDe`, que recebe o `FeedbackResumo` do módulo `feedback` (DCla-05). Se a origem oculta o emissor (`emissorOculto`, verdadeiro nos modos confidencial e anônimo), `emissorId` fica nulo e os participantes são o receptor e o gestor direto; caso contrário, o receptor e o emissor (RN-006). Assim, o emissor de feedback confidencial ou anônimo nunca define o plano com o receptor, e o plano não revela a identidade que o feedback esconde (RN-004). O `FeedbackResumo` entregue a `desenvolvimento` traz `emissorId` nulo nesses dois modos (ADR-10, item 1).
 
 ---
 
@@ -773,6 +773,7 @@ A issue #104 escolhe três operações com regra de negócio, e a #105 escreve u
 **Uso de inteligência artificial**
 
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos diagramas de classes DCla-01 a DCla-29 e de suas descrições a partir da issue #103, dos DCmp (#97, #98), do ECBD (#99), do EOBD (#102) e das decisões arquiteturais (#80). Questão: Apêndice II, Seção II.16 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #140 e corrigir os DCla-05, DCla-06 e DCla-13 (emissor oculto também no modo anônimo, ADR-10, item 1), gerar de novo as imagens dos DCla-05, DCla-06, DCla-10 e DCla-13 e resolver o conflito de mesclagem com a `main`. Questão: Apêndice II, Seção II.18 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
 
@@ -783,3 +784,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | Versão | Data | Autora | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Isadora Yasmim da Silva | Versão inicial: DCla-01 a DCla-20 (issue #103) |
+| 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Revisão do PR #140: emissor oculto nos modos confidencial e anônimo (DCla-05, DCla-06, DCla-13); imagem do DCla-10 gerada de novo |
