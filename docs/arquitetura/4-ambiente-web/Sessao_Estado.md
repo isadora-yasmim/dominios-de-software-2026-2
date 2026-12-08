@@ -179,8 +179,8 @@ Portanto, a sessão é coerente com a seção 3: é apenas um elemento da cadeia
 ## 8. Rastreabilidade de implementação
 
 - **DImp-01:** cookie chega ao navegador pela borda HTTPS; sessão reside no PostgreSQL gerenciado.
-- **DCmp-02:** componente de autenticação e sessão.
-- **DCmp-11 a DCmp-19:** telas T-01 a T-04 e chamadas assíncronas da SPA.
+- **DCmp-01 e DCmp-09:** autenticação (`organizacao`) e sessão e CSRF (`compartilhado`), conforme o DPac (#90).
+- **DCmp-11, DCmp-13 e DCmp-19:** chamadas assíncronas da SPA (`nucleo`), telas T-01 a T-03 (`acesso`) e T-04 (`privacidade`).
 - **DSeq:** login, segundo fator, expiração, logout e revogação de sessões.
 - **EOBD/DCla:** atributos da sessão, senha, TOTP e contagem de falhas.
 - **CTR:** pré-condições que exigem sessão válida e perfil autorizado.
@@ -195,3 +195,6 @@ Portanto, a sessão é coerente com a seção 3: é apenas um elemento da cadeia
 - OWASP. [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
 - [Decisões arquiteturais e stack tecnológica](../Decisoes_Arquiteturais.md), ADR-07 a ADR-12.
 - [Protótipo](../../prototipacao/Prototipo.md), telas T-01 a T-04.
+- [Diagramas de pacotes](../5-modelagem/n2-containers/DPac_Pacotes.md) (#90), seção "Pacotes que geram DCmp e ECBD": numeração dos DCmp por pacote.
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para alinhar as citações de DCmp deste documento à numeração dos pacotes do DPac (#90). Questão: Apêndice II, Seção II.10 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e citar a numeração dos DCmp pela seção do DPac, e não pelo número da tabela. Questão: Apêndice II, Seção II.11 ([Apêndice II](../../entrega/apendices/Apendice_II_Prompts_IA.md)).

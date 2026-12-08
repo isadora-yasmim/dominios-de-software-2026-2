@@ -39,8 +39,13 @@ O formato completo (*fully dressed*) é o mais detalhado dos três formatos de L
 | UC-19 Criar plano de ação | Ana Luísa Pereira dos Santos | Liga o feedback construtivo ao acompanhamento da melhora, a principal dor do processo atual (D4 nos dois diagramas AS-IS). Ana modelou o BPMN AS-IS (#44) | [UC-19_Criar_Plano_de_Acao.md](completos/UC-19_Criar_Plano_de_Acao.md) | Descrito |
 | UC-08 Registrar feedback | Davi Augusto Ferreira de Carvalho | Núcleo do domínio: emissor, receptor, fatos, tipo e regras de visibilidade. Davi fez o diagrama de casos de uso (#47) e coordena os modelos (seção 4.1) | [UC-08_Registrar_Feedback.md](completos/UC-08_Registrar_Feedback.md) | Descrito |
 | UC-13 Planejar ciclo de avaliação | Júlia de Souza Nascimento | Concentra o feedback formal: objetivos, indicadores, modalidades e modos de identificação. Júlia definiu o processo de requisitos (#31) e analisou o sistema análogo (#40), que tem ciclos de avaliação | [UC-13_Planejar_Ciclo_de_Avaliacao.md](completos/UC-13_Planejar_Ciclo_de_Avaliacao.md) | Descrito |
+| UC-20 Acompanhar plano de ação | Ana Luísa Pereira dos Santos | Continua o UC-19: registra os pontos de monitoramento e o resultado final do plano, que é o controle de melhora que a PO diz não ter (E01 §6) | [UC-20_Acompanhar_Plano_de_Acao.md](completos/UC-20_Acompanhar_Plano_de_Acao.md) | Descrito |
+| UC-21 Definir metas de desenvolvimento | Ana Luísa Pereira dos Santos | Metas individuais e de equipe com indicador e prazo (RF-046, RF-047), ligadas à regra de definição conjunta (RN-006) | [UC-21_Definir_Metas_de_Desenvolvimento.md](completos/UC-21_Definir_Metas_de_Desenvolvimento.md) | Descrito |
+| UC-22 Consultar meu painel de desenvolvimento | Ana Luísa Pereira dos Santos | Painel do colaborador com evolução, metas e planos (RF-048, RF-049) | [UC-22_Consultar_Meu_Painel_de_Desenvolvimento.md](completos/UC-22_Consultar_Meu_Painel_de_Desenvolvimento.md) | Descrito |
+| UC-23 Consultar painéis da equipe e da organização | Ana Luísa Pereira dos Santos | Visão de gestor e RH com agregação mínima de 3 respondentes (RN-005) | [UC-23_Consultar_Paineis_da_Equipe_e_da_Organizacao.md](completos/UC-23_Consultar_Paineis_da_Equipe_e_da_Organizacao.md) | Descrito |
+| UC-24 Exportar histórico de colaborador | Ana Luísa Pereira dos Santos | Exportação pelo RH, com registro na trilha de auditoria (RF-051, RNF-005) | [UC-24_Exportar_Historico_de_Colaborador.md](completos/UC-24_Exportar_Historico_de_Colaborador.md) | Descrito |
 
-Os casos completos definidos para as etapas 1 e 2 estão descritos.
+Os cinco casos sugeridos na seção 9 do diagrama estão descritos. A issue #94 acrescentou o UC-20 ao UC-24. A issue #93 acrescentou o UC-15 ao UC-18.
 
 ---
 
