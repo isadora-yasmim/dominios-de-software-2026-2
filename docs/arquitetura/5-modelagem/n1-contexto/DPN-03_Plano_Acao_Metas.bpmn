@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_DPN_03" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1"><participant id="Participant_1" name="DPN-03 · Plano de ação e metas (TO-BE)" processRef="Process_1" /></collaboration>
+  <process id="Process_1" isExecutable="false">
+    <laneSet id="LaneSet_1">
+      <lane id="Lane_EM" name="Emissor do feedback">
+        <flowNodeRef>pl_a</flowNodeRef>
+      </lane>
+      <lane id="Lane_REC" name="Receptor">
+        <flowNodeRef>s</flowNodeRef>
+        <flowNodeRef>gw1</flowNodeRef>
+        <flowNodeRef>meta</flowNodeRef>
+      </lane>
+      <lane id="Lane_GD" name="Gestor direto do receptor">
+        <flowNodeRef>pl_b</flowNodeRef>
+        <flowNodeRef>mon</flowNodeRef>
+        <flowNodeRef>gw2</flowNodeRef>
+        <flowNodeRef>res</flowNodeRef>
+        <flowNodeRef>gw3</flowNodeRef>
+        <flowNodeRef>ok</flowNodeRef>
+        <flowNodeRef>no</flowNodeRef>
+      </lane>
+      <lane id="Lane_SIS" name="Sistema">
+        <flowNodeRef>ag</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="s" name="Feedback construtivo registrado (DPN-01)">
+      <outgoing>Flow_1</outgoing>
+    </startEvent>
+    <exclusiveGateway id="gw1" name="Feedback confidencial?">
+      <incoming>Flow_1</incoming>
+      <outgoing>Flow_2</outgoing>
+      <outgoing>Flow_3</outgoing>
+    </exclusiveGateway>
+    <userTask id="pl_a" name="Criar o plano com o receptor (UC-19, RN-006)">
+      <incoming>Flow_2</incoming>
+      <outgoing>Flow_4</outgoing>
+    </userTask>
+    <userTask id="pl_b" name="Criar o plano com o receptor, sem revelar o emissor (UC-19, RN-004, RN-006)">
+      <incoming>Flow_3</incoming>
+      <outgoing>Flow_5</outgoing>
+    </userTask>
+    <userTask id="meta" name="Definir metas de desenvolvimento ligadas ao plano (UC-21)">
+      <incoming>Flow_4</incoming>
+      <incoming>Flow_5</incoming>
+      <outgoing>Flow_6</outgoing>
+    </userTask>
+    <serviceTask id="ag" name="Agendar os pontos de monitoramento e enviar lembretes (UC-31, RF-040)">
+      <incoming>Flow_6</incoming>
+      <incoming>Flow_10</incoming>
+      <outgoing>Flow_7</outgoing>
+    </serviceTask>
+    <userTask id="mon" name="Registrar o resultado do ponto de monitoramento (UC-20)">
+      <incoming>Flow_7</incoming>
+      <outgoing>Flow_8</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw2" name="Chegou a data final do plano?">
+      <incoming>Flow_8</incoming>
+      <outgoing>Flow_9</outgoing>
+      <outgoing>Flow_10</outgoing>
+    </exclusiveGateway>
+    <userTask id="res" name="Registrar o resultado final do plano (UC-20)">
+      <incoming>Flow_9</incoming>
+      <outgoing>Flow_11</outgoing>
+    </userTask>
+    <exclusiveGateway id="gw3" name="Houve melhora?">
+      <incoming>Flow_11</incoming>
+      <outgoing>Flow_12</outgoing>
+      <outgoing>Flow_13</outgoing>
+    </exclusiveGateway>
+    <endEvent id="ok" name="Melhora registrada: plano concluído">
+      <incoming>Flow_12</incoming>
+    </endEvent>
+    <endEvent id="no" name="Novo feedback: volta ao DPN-01">
+      <incoming>Flow_13</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_1" name="" sourceRef="s" targetRef="gw1" />
+    <sequenceFlow id="Flow_2" name="Não" sourceRef="gw1" targetRef="pl_a" />
+    <sequenceFlow id="Flow_3" name="Sim" sourceRef="gw1" targetRef="pl_b" />
+    <sequenceFlow id="Flow_4" name="" sourceRef="pl_a" targetRef="meta" />
+    <sequenceFlow id="Flow_5" name="" sourceRef="pl_b" targetRef="meta" />
+    <sequenceFlow id="Flow_6" name="" sourceRef="meta" targetRef="ag" />
+    <sequenceFlow id="Flow_7" name="" sourceRef="ag" targetRef="mon" />
+    <sequenceFlow id="Flow_8" name="" sourceRef="mon" targetRef="gw2" />
+    <sequenceFlow id="Flow_9" name="Sim" sourceRef="gw2" targetRef="res" />
+    <sequenceFlow id="Flow_10" name="Não" sourceRef="gw2" targetRef="ag" />
+    <sequenceFlow id="Flow_11" name="" sourceRef="res" targetRef="gw3" />
+    <sequenceFlow id="Flow_12" name="Sim" sourceRef="gw3" targetRef="ok" />
+    <sequenceFlow id="Flow_13" name="Não" sourceRef="gw3" targetRef="no" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1"><bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+    <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true"><dc:Bounds x="20" y="40" width="1798" height="635" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_EM_di" bpmnElement="Lane_EM" isHorizontal="true"><dc:Bounds x="46" y="40" width="1772" height="140" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_REC_di" bpmnElement="Lane_REC" isHorizontal="true"><dc:Bounds x="46" y="180" width="1772" height="150" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_GD_di" bpmnElement="Lane_GD" isHorizontal="true"><dc:Bounds x="46" y="330" width="1772" height="215" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_SIS_di" bpmnElement="Lane_SIS" isHorizontal="true"><dc:Bounds x="46" y="545" width="1772" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="164" y="237" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="122" y="278" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gw1_di" bpmnElement="gw1"><dc:Bounds x="326" y="231" width="48" height="48" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pl_a_di" bpmnElement="pl_a"><dc:Bounds x="452" y="70" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pl_b_di" bpmnElement="pl_b"><dc:Bounds x="452" y="397" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="meta_di" bpmnElement="meta"><dc:Bounds x="620" y="215" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="ag_di" bpmnElement="ag"><dc:Bounds x="788" y="570" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="mon_di" bpmnElement="mon"><dc:Bounds x="956" y="397" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gw2_di" bpmnElement="gw2"><dc:Bounds x="1166" y="413" width="48" height="48" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="res_di" bpmnElement="res"><dc:Bounds x="1292" y="397" width="132" height="80" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="gw3_di" bpmnElement="gw3"><dc:Bounds x="1502" y="413" width="48" height="48" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="ok_di" bpmnElement="ok"><dc:Bounds x="1676" y="371" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1634" y="412" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="no_di" bpmnElement="no"><dc:Bounds x="1676" y="467" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1634" y="508" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="200" y="255" /><di:waypoint x="326" y="255" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="350" y="231" /><di:waypoint x="350" y="110" /><di:waypoint x="452" y="110" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="350" y="279" /><di:waypoint x="350" y="437" /><di:waypoint x="452" y="437" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="584" y="110" /><di:waypoint x="602" y="110" /><di:waypoint x="602" y="255" /><di:waypoint x="620" y="255" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="584" y="437" /><di:waypoint x="602" y="437" /><di:waypoint x="602" y="255" /><di:waypoint x="620" y="255" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="752" y="255" /><di:waypoint x="770" y="255" /><di:waypoint x="770" y="610" /><di:waypoint x="788" y="610" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="920" y="610" /><di:waypoint x="938" y="610" /><di:waypoint x="938" y="437" /><di:waypoint x="956" y="437" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1088" y="437" /><di:waypoint x="1166" y="437" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1214" y="437" /><di:waypoint x="1292" y="437" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1190" y="461" /><di:waypoint x="1190" y="666" /><di:waypoint x="854" y="666" /><di:waypoint x="854" y="650" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1424" y="437" /><di:waypoint x="1502" y="437" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1526" y="413" /><di:waypoint x="1526" y="389" /><di:waypoint x="1676" y="389" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="1526" y="461" /><di:waypoint x="1526" y="485" /><di:waypoint x="1676" y="485" /></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
