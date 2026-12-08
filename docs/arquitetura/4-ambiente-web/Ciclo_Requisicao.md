@@ -1,11 +1,17 @@
 # Seção 4.2 — Ciclo completo de uma requisição e formas de invocação
 
-**Projeto:** Sistema Web de Feedback e Gestão de Competências  
-**Disciplina:** Domínios de Software (2026/2) · 2ª Entrega: Arquitetura e Desenho Detalhado  
-**Issue:** #85  
-**Versão:** 1.0 · **Data:** 08/12/2026  
-**Autora:** Verônica Ribeiro Oliveira Palmeira  
-**Revisor:** Davi Augusto Ferreira de Carvalho
+**Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
+**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #85 · **Autora:** Verônica Ribeiro Oliveira Palmeira · **Revisor:** Davi Augusto Ferreira de Carvalho
+
+| Item | Descrição |
+|---|---|
+| Tipo e natureza | Texto da seção 4 (ambiente operacional web), com diagramas de sequência ilustrativos; não é modelo do sistema |
+| Propósito | Acompanhar o ciclo completo de uma requisição (DNS, TCP/TLS, Nginx, Spring Boot, PostgreSQL e renderização) e as formas de invocação da aplicação, usando o UC-08 como fio condutor |
+| Público-alvo | Docente/PO, equipe de desenvolvimento e integrantes do grupo |
+| Uso no documento final | Seção 4.2 do PDF |
+| Identificadores | Não define identificadores; cita UC-08, UC-30, UC-31 e ADR-02 a ADR-14 |
+
+---
 
 ## 1. Caso fio condutor: UC-08 Registrar feedback
 
