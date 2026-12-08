@@ -1,7 +1,7 @@
 # PIhc – Protótipos de IHC por caso de uso
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #96 · **Autora:** Júlia de Souza Nascimento · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #96 · **Autora:** Júlia de Souza Nascimento · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -9,7 +9,7 @@
 | Propósito | Mostrar, para cada caso de uso, as telas com que o ator realiza o objetivo, e conferir se os dados das telas correspondem aos atributos do dicionário de dados |
 | Público-alvo | Equipe de desenvolvimento (front-end), Docente/PO e autores do ECBD (#99) e dos DSeq (#100, #101, #104) |
 | Uso no documento final | Seção 5 – N2 (Containers) |
-| Identificadores | `PIhc-01` a `PIhc-31`, com o mesmo número do caso de uso; telas `T-01` a `T-63` |
+| Identificadores | `PIhc-01` a `PIhc-31`, com o mesmo número do caso de uso; telas `T-01` a `T-64` |
 
 ---
 
@@ -38,7 +38,7 @@ Cada item `PIhc-xx` é o protótipo do caso de uso `UC-xx` do [DCdu](../n1-conte
 - O campo **Referências** lista o caso de uso, os requisitos do caso de uso no [diagrama de casos de uso](../../../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md) e as telas. Os requisitos de cada tela estão no [catálogo da matriz](../../../analise/Matriz_Rastreabilidade.md#41-catálogo-das-telas) e na anotação da tela no Figma.
 - O campo **Fonte** leva ao quadro de cada tela no arquivo do Figma. A tela é a fonte; a imagem `T-xx.jpg` é a exportação dela.
 - Uma tela pode servir a mais de um caso de uso (por exemplo, a T-13 encerra o UC-08 e oferece o UC-11 e o UC-19).
-- As telas `T-55` a `T-63` foram criadas nesta issue: `T-55` a `T-62` para os seis casos de uso que não tinham tela na 1ª etapa (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30) e `T-63` para o cadastro manual do UC-01. Ficam na seção 17 da página Desktop do Figma e seguem o mesmo sistema visual (componentes e variáveis da página Componentes).
+- As telas `T-55` a `T-64` foram criadas nesta issue: `T-55` a `T-62` para os seis casos de uso que não tinham tela na 1ª etapa (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), `T-63` para o cadastro manual do UC-01 e `T-64` para a confirmação da meta no UC-21. A `T-64` fica na seção 08 da página Desktop do Figma, ao lado da `T-24`, e as demais na seção 17 e seguem o mesmo sistema visual (componentes e variáveis da página Componentes).
 
 ---
 
@@ -68,7 +68,7 @@ Cada item `PIhc-xx` é o protótipo do caso de uso `UC-xx` do [DCdu](../n1-conte
 | [PIhc-18](#pihc-18--registrar-check-in) | UC-18 Registrar check-in | Gestor | T-59 | **T-59** |
 | [PIhc-19](#pihc-19--criar-plano-de-ação) | UC-19 Criar plano de ação | Colaborador (emissor); gestor direto do receptor, se o feedback for confidencial | T-20 | T-13, T-20 |
 | [PIhc-20](#pihc-20--acompanhar-plano-de-ação) | UC-20 Acompanhar plano de ação | Colaborador, Gestor | T-21 | T-21, T-22 |
-| [PIhc-21](#pihc-21--definir-metas-de-desenvolvimento) | UC-21 Definir metas de desenvolvimento | Colaborador, Gestor | T-24 | T-23, T-24 |
+| [PIhc-21](#pihc-21--definir-metas-de-desenvolvimento) | UC-21 Definir metas de desenvolvimento | Gestor, Colaborador | T-24 | T-23, T-24, **T-64** |
 | [PIhc-22](#pihc-22--consultar-meu-painel-de-desenvolvimento) | UC-22 Consultar meu painel de desenvolvimento | Colaborador | T-05 | T-05, T-06, T-07, T-19, T-25, T-26, T-48, T-49 |
 | [PIhc-23](#pihc-23--consultar-painéis-da-equipe-e-da-organização) | UC-23 Consultar painéis da equipe e da organização | Gestor, RH | T-39 | T-39, T-40 |
 | [PIhc-24](#pihc-24--exportar-histórico-de-colaborador) | UC-24 Exportar histórico de colaborador | RH | T-27 | T-27 |
@@ -593,9 +593,9 @@ Outras telas: [T-22](../../../prototipacao/telas/T-22.jpg) Plano de ação – d
 | Público-alvo | Equipe de desenvolvimento (front-end) e Docente/PO |
 | Autora | Júlia de Souza Nascimento |
 | Revisora | Ana Luísa Pereira dos Santos |
-| Referências | UC-21; RF-046, RF-047; RN-006; T-23, T-24 |
-| Fonte | Figma: [T-23](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=21-3497), [T-24](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=21-3674) |
-| Versão | 1.0 (08/12/2026) |
+| Referências | UC-21; RF-046, RF-047; RN-006; T-23, T-24, T-64 |
+| Fonte | Figma: [T-23](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=21-3497), [T-24](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=21-3674), [T-64](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=259-946) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 21 – Nova meta (PIhc-21, T-24).**
 
@@ -603,9 +603,9 @@ Outras telas: [T-22](../../../prototipacao/telas/T-22.jpg) Plano de ação – d
 
 Fonte: elaborado pelo grupo (2026), no Figma.
 
-A T-23 lista as metas e os planos de ação, e a T-24 é o cadastro da meta, com competência, indicador, valor esperado e prazo.
+A T-23 lista as metas e os planos de ação do colaborador. A T-24 é o cadastro da meta pelo gestor, com competência, indicador, valor esperado e prazo; a meta individual fica aguardando confirmação (UC-21, passo 6). A T-64 é a confirmação pelo colaborador: ele confere os dados, que não pode alterar, e confirma ou recusa a meta, com o motivo obrigatório para recusar (UC-21, passo 7 e extensão 7a; RN-006).
 
-Outras telas: [T-23](../../../prototipacao/telas/T-23.jpg) Metas e planos de ação.
+Outras telas: [T-23](../../../prototipacao/telas/T-23.jpg) Metas e planos de ação; [T-64](../../../prototipacao/telas/T-64.jpg) Confirmar meta.
 
 ---
 
@@ -751,7 +751,7 @@ Outras telas: [T-41](../../../prototipacao/telas/T-41.jpg) Meus dados (direitos 
 | Revisora | Ana Luísa Pereira dos Santos |
 | Referências | UC-27; RF-061; T-60 |
 | Fonte | Figma: [T-60](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=250-11276) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 27 – Solicitações de titulares (PIhc-27, T-60).**
 
@@ -824,7 +824,7 @@ A T-61 é o registro do incidente (detecção, descrição, dados afetados e med
 | Revisora | Ana Luísa Pereira dos Santos |
 | Referências | UC-30; RF-062; RN-011; T-62 |
 | Fonte | Figma: [T-62](https://www.figma.com/design/yiyjqLFpIp838MAi9x0EW4/Dom%C3%ADnios-de-Software-2026-2?node-id=252-11496) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 30 – Retenção – execuções da rotina (PIhc-30, T-62).**
 
@@ -832,7 +832,7 @@ A T-61 é o registro do incidente (detecção, descrição, dados afetados e med
 
 Fonte: elaborado pelo grupo (2026), no Figma.
 
-Rotina automática, sem interação. A T-62 mostra ao administrador o resultado de cada execução: categoria, ação, registros tratados, registros suspensos por bloqueio judicial e resultado.
+Rotina automática, sem interação. A frequência da rotina é configurável (UC-30, seção 10), e a tela não fixa um horário. A T-62 mostra ao administrador o resultado de cada execução: categoria, ação, registros tratados, registros suspensos por bloqueio judicial e resultado.
 
 ### PIhc-31 – Enviar lembretes e notificações
 
@@ -882,6 +882,7 @@ O DDC de cada pacote ainda está em elaboração no ECBD (#99). Por isso, a conf
 | T-59 | `CheckIn`, `MedicaoIndicador`, `CheckInMeta`, `CheckInPlano`, `ConfiguracaoCheckIn` | Data prevista e realizada → `data_prevista`, `data_realizada`; Valor observado → `MedicaoIndicador.valor_observado`; metas e planos → `CheckInMeta`, `CheckInPlano`; Anotações → `anotacoes`; frequência → `ConfiguracaoCheckIn.frequencia` | Consistente |
 | T-20, T-22 | `PlanoAcao`, `AcaoPlano` | Data final → `data_final`; Ação, Responsável, Prazo, Status → `AcaoPlano`; Conclusão → `conclusao`; Título do plano → sem atributo | Divergência 3 |
 | T-24 | `Meta`, `Indicador`, `MedicaoIndicador` | Descrição → `descricao`; Competência → `competencia_id`; Indicador e valor esperado → `Indicador`; Valor atual → última `MedicaoIndicador.valor_observado`; Prazo → `prazo` | Consistente |
+| T-64 | `Meta` | Mesmos campos da T-24, só para leitura; Confirmar → `status` passa a `EM_ANDAMENTO`; Aguardando confirmação e Motivo, se não concordar → sem atributo | Divergência 9 |
 | T-54 | `CategoriaDado`, `BloqueioLegal` | Categoria → `nome`; Finalidade → `finalidade`; Base legal → `base_legal`; Prazo de guarda → `prazo_retencao_meses`; Ao fim do prazo → `acao_fim_prazo` | Divergência 4 |
 | T-60 | `SolicitacaoTitular` | Titular → `titular_id`; Direito → `tipo`; Aberta em → `aberta_em`; Prazo → `prazo`; Status → `status`; Responsável → `responsavel_id`; Resposta → `resposta`; Protocolo e Histórico → sem atributo | Divergências 5 e 6 |
 | T-61 | `IncidenteSeguranca`, `TitularAfetado` | Detectado em → `detectado_em`; Descrição → `descricao`; Dados afetados → `dados_afetados`; Medidas adotadas → `medidas_adotadas`; ANPD comunicada → `comunicado_anpd`; Guardar até → `guardar_ate`; titulares → `TitularAfetado` | Consistente com o dicionário (ver divergência 7) |
@@ -897,21 +898,23 @@ O DDC de cada pacote ainda está em elaboração no ECBD (#99). Por isso, a conf
 | 4 | T-54, T-62 | A categoria Cadastro aparece com prazo "Não definido", mas `prazo_retencao_meses` é obrigatório | ECBD (#99): aceitar prazo vazio enquanto a categoria não é configurada (a rotina ignora a categoria e avisa, como na T-62), ou a T-54 passa a exigir o prazo ao salvar |
 | 5 | T-60 | O protocolo (`SOL-2026-0215`), usado também nas telas de Meus dados no Figma e no UC-27, não tem atributo em `SolicitacaoTitular` | ECBD (#99): incluir `protocolo` (texto único, formato `SOL-aaaa-nnnn`) |
 | 6 | T-60 | O histórico do pedido, exigido pelo RF-061, não tem entidade | ECBD (#99): criar a movimentação da solicitação (data, situação, nota) ou derivá-la da `RegistroAuditoria` com `entidade = SolicitacaoTitular` |
-| 7 | T-61 | O UC-29 (PR #129) pede origem, situação inicial ("em apuração") e histórico do incidente, que o dicionário não tem. A T-61 segue o dicionário e o RF-063 | ECBD (#99) e UC-29 (#95): decidir se `IncidenteSeguranca` ganha `origem` e `status`. Se ganhar, a T-61 recebe os dois campos |
-| 8 | T-62 | O resumo de cada execução da rotina (registros tratados, suspensos por bloqueio e resultado) não tem atributo. A `RegistroAuditoria` guarda cada eliminação ou anonimização, mas não os registros suspensos nem o resultado da execução | ECBD (#99): criar a execução da rotina de retenção (data e hora, categoria, ação, tratados, suspensos, resultado), que o UC-30 (PR #129) já pede ao registrar "estatísticas da execução" |
+| 7 | T-61 | O UC-29 (#95) pede origem, situação inicial ("em apuração") e histórico do incidente, que o dicionário não tem. A T-61 segue o dicionário e o RF-063 | ECBD (#99) e UC-29 (#95): decidir se `IncidenteSeguranca` ganha `origem` e `status`. Se ganhar, a T-61 recebe os dois campos |
+| 8 | T-62 | O resumo de cada execução da rotina (registros tratados, suspensos por bloqueio e resultado) não tem atributo. A `RegistroAuditoria` guarda cada eliminação ou anonimização, mas não os registros suspensos nem o resultado da execução | ECBD (#99): criar a execução da rotina de retenção (data e hora, categoria, ação, tratados, suspensos, resultado), que o UC-30 (#95) já pede ao registrar "estatísticas da execução" |
+| 9 | T-64 | O UC-21 deixa a meta individual aguardando a confirmação do colaborador (UC21-D01), mas `StatusMeta` não tem esse valor, e o motivo da recusa (extensão 7a) não tem atributo | ECBD (#99): incluir `AGUARDANDO_CONFIRMACAO` em `StatusMeta` e o motivo da recusa em `Meta` (texto opcional, obrigatório quando recusada), como a UC21-D01 já antecipa |
 
 ---
 
 ## 11. Decisões e observações
 
 1. **Telas da encarregada de dados.** Os casos UC-27 e UC-29 têm como ator o encarregado (DPO), que o protótipo ainda não tinha como usuário. Foi usada a encarregada já citada no aviso de privacidade das telas (Ana Ribeiro). Pelo RF-003, o encarregado tem acesso restrito à sua função; por isso o menu dele só tem Solicitações de titulares e Incidentes de segurança. Na página Componentes foram criadas as variantes `Menu lateral / Perfil=Encarregado` e `Cabeçalho / Usuário=Ana`.
-2. **UC-30 sem interação.** O ator do UC-30 é o relógio do sistema. O protótipo mostra o efeito visível da rotina: a aba Execuções da rotina, na tela de retenção do administrador, que configura a política no UC-28. As colunas seguem o UC-30 do PR #129: quantidade processada por categoria, quantidade bloqueada e situação da execução.
+2. **UC-30 sem interação.** O ator do UC-30 é o relógio do sistema. O protótipo mostra o efeito visível da rotina: a aba Execuções da rotina, na tela de retenção do administrador, que configura a política no UC-28. As colunas seguem o UC-30 (#95): quantidade processada por categoria, quantidade bloqueada e situação da execução. A tela não fixa horário, porque o UC-30 prevê execução diária, semanal ou mensal, conforme a configuração (seção 10 do UC-30); o texto da aba diz só que a rotina roda na frequência configurada.
 3. **UC-12 em duas telas.** O emissor e o receptor respondem a perguntas diferentes (RF-034). Cada um tem sua tela (T-57 e T-58); as duas mostram quem vai ver a resposta (RNF-001) e avisam que ela não pode ser alterada (RNF-015).
 4. **UC-18 com o check-in do ciclo.** A T-59 mostra o check-in do ciclo formal, com os indicadores (RF-023, Must). O check-in periódico (RF-041) aparece na mesma tela, pela frequência definida pelo gestor e pelas metas e planos acompanhados. Um check-in periódico sem ciclo usa a mesma tela sem a tabela de indicadores.
 5. **Cadastro manual do UC-01.** A T-44 só mostrava o botão Adicionar pessoa. A T-63 desenha o formulário do cenário principal do UC-01, que é Must.
 6. **Assunto na T-46.** A T-46 não tinha o campo Assunto, obrigatório em `SessaoFeedback` (RF-037). O campo foi incluído no Figma, a anotação da tela foi atualizada e a imagem foi exportada de novo. A orientação do campo segue o UC-11: o assunto aparece no convite, sem o conteúdo do feedback.
-7. **Nomes dos status.** A T-60 usa os status do dicionário (aberta, em análise, atendida, negada). O UC-27 do PR #129 fala em "concluída" e "indeferida"; vale alinhar os nomes no próprio PR #129 ou no DDC (#99).
-8. **Quadros complementares no Figma.** O arquivo tem quadros que detalham estados de casos de uso já cobertos e não têm número `T-xx`: recuperação de senha (01d a 01g), avaliações enviadas e todas (05f, 05g), plano de ação com confirmação (07d, 07e), painel da organização por cargo (11c), fluxo de Meus dados (12a a 12l), canal de denúncias (13g), perfil e menu do usuário (16a a 16c) e avisos rápidos (seção 15). O PIhc cita só as telas exportadas, como pede o guia de padrões (seção 5.1). Se algum deles passar a ser citado, recebe o próximo número livre (`T-64` em diante), conforme a seção 9 da matriz.
+7. **Nomes dos status.** A T-60 usa os status do dicionário (aberta, em análise, atendida, negada), inclusive nos filtros da fila: Todas, Abertas, Em análise, Atendidas e Negadas. O UC-27 (#95) fala em "concluída" e "indeferida"; vale alinhar os nomes no UC-27 (#95) ou no DDC (#99).
+8. **Metas definidas pelo gestor e confirmadas pelo colaborador.** O UC-21 tem o Gestor como ator principal e o Colaborador como ator de apoio, que confirma a meta individual (UC21-D01). Na 1ª etapa, a T-24 mostrava a colaboradora cadastrando a meta e o gestor confirmando, o inverso do UC-21. A T-24 passou a ser a visão do gestor (menu e cabeçalho de Rafael Lima, meta para Marina Costa), a T-23 deixou de ter o botão Nova meta na visão da colaboradora, e a T-64 foi criada para a confirmação. As anotações das três telas foram atualizadas no Figma.
+9. **Quadros complementares no Figma.** O arquivo tem quadros que detalham estados de casos de uso já cobertos e não têm número `T-xx`: recuperação de senha (01d a 01g), avaliações enviadas e todas (05f, 05g), plano de ação com confirmação (07d, 07e), painel da organização por cargo (11c), fluxo de Meus dados (12a a 12l), canal de denúncias (13g), perfil e menu do usuário (16a a 16c) e avisos rápidos (seção 15). O PIhc cita só as telas exportadas, como pede o guia de padrões (seção 5.1). Se algum deles passar a ser citado, recebe o próximo número livre (`T-65` em diante), conforme a seção 9 da matriz.
 
 ---
 
@@ -934,3 +937,4 @@ O DDC de cada pacote ainda está em elaboração no ECBD (#99). Por isso, a conf
 | Versão | Data | Autora | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Júlia de Souza Nascimento | Versão inicial (issue #96): PIhc-01 a PIhc-31, telas T-55 a T-63, campo Assunto na T-46 e conferência com o dicionário de dados |
+| 1.1 | 08/12/2026 | Júlia de Souza Nascimento | Ajustes da revisão: T-64 (confirmação da meta) e T-24 na visão do gestor no PIhc-21; T-62 sem horário fixo; filtros da T-60 com os status Atendida e Negada; divergência 9; referências ao UC-27, UC-29 e UC-30 pela issue #95 |

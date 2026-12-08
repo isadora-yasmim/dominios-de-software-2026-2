@@ -13,7 +13,7 @@
 | 1.0 | 17/11/2026 | Versão inicial | Davi Augusto Ferreira de Carvalho |
 | 1.1 | 17/11/2026 | Revisão final (#55): textos do RF-003, da RN-005 e da RN-006 conforme a lista geral 1.1, com as novas ligações horizontais do RF-003 (RF-061, RF-063, RNF-001); entidades novas do modelo ER 1.1 na coluna Entidades; situação das pendências na seção 8; tabela 4.2 sem a coluna de página, que divergia da seção 4.1 | Verônica Ribeiro Oliveira Palmeira |
 | 1.2 | 18/11/2026 | Telas exportadas do Figma para o repositório (`prototipacao/telas/`), no lugar dos PDFs; telas T-52 a T-54 (UC-03, UC-04 e UC-28); anotações do Figma corrigidas; cobertura da seção 7 e pendências da seção 8 atualizadas | Verônica Ribeiro Oliveira Palmeira |
-| 1.3 | 08/12/2026 | Telas T-55 a T-63 (#96): T-55 a T-62 para os casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30) e T-63 para o cadastro manual do UC-01. Catálogo, telas por caso de uso, colunas Telas da seção 5 e do CSV e cobertura da seção 7 atualizados | Júlia de Souza Nascimento |
+| 1.3 | 08/12/2026 | Telas T-55 a T-64 (#96): T-55 a T-62 para os casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), T-63 para o cadastro manual do UC-01 e T-64 para a confirmação da meta no UC-21. Catálogo, telas por caso de uso, colunas Telas da seção 5 e do CSV e cobertura da seção 7 atualizados | Júlia de Souza Nascimento |
 
 ---
 
@@ -77,14 +77,14 @@ Esta matriz segue o **processo de requisitos**, que foi aprovado pelo grupo e us
 
 ## 4. Telas do protótipo
 
-As telas do [protótipo](../prototipacao/Prototipo.md) (#50) foram exportadas do Figma para a pasta [`prototipacao/telas/`](../prototipacao/telas/), uma imagem por tela, com o nome do identificador (`T-01.jpg` a `T-63.jpg`). A coluna Imagem abre a tela.
+As telas do [protótipo](../prototipacao/Prototipo.md) (#50) foram exportadas do Figma para a pasta [`prototipacao/telas/`](../prototipacao/telas/), uma imagem por tela, com o nome do identificador (`T-01.jpg` a `T-64.jpg`). A coluna Imagem abre a tela.
 
-- **versão web:** 59 telas, `T-01` a `T-47` e `T-52` a `T-63`;
+- **versão web:** 60 telas, `T-01` a `T-47` e `T-52` a `T-64`;
 - **versão para celular:** 4 telas, `T-48` a `T-51`.
 
 As telas `T-52` a `T-54` foram criadas na revisão de 18/11/2026 para os requisitos Must que não tinham tela (RF-005, RF-006 e RF-062). Elas recebem os próximos números livres, conforme a seção 9. As anotações do protótipo foram **conferidas** com a lista geral e, depois, corrigidas no Figma (seção 4.2).
 
-As telas `T-55` a `T-63` foram criadas na 2ª etapa (#96), para que todo caso de uso do DCdu tenha protótipo de IHC (PIhc). `T-55` a `T-62` cobrem os seis casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), e `T-63` mostra o cadastro manual do UC-01, que antes só aparecia como botão na `T-44`.
+As telas `T-55` a `T-64` foram criadas na 2ª etapa (#96), para que todo caso de uso do DCdu tenha protótipo de IHC (PIhc). `T-55` a `T-62` cobrem os seis casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), `T-63` mostra o cadastro manual do UC-01, que antes só aparecia como botão na `T-44`, e `T-64` mostra a confirmação da meta pelo colaborador, prevista no UC-21.
 
 ### 4.1 Catálogo das telas
 
@@ -113,7 +113,7 @@ As telas `T-55` a `T-63` foram criadas na 2ª etapa (#96), para que todo caso de
 | T-21 | [ver](../prototipacao/telas/T-21.jpg) | Acompanhar plano de ação | Colaborador | UC-20 | RF-043 |
 | T-22 | [ver](../prototipacao/telas/T-22.jpg) | Plano de ação – data final | Gestor | UC-20 | RF-043, RN-006 |
 | T-23 | [ver](../prototipacao/telas/T-23.jpg) | Metas e planos de ação | Colaborador | UC-21 | RF-046, RF-047 |
-| T-24 | [ver](../prototipacao/telas/T-24.jpg) | Nova meta | Colaborador | UC-21 | RF-046, RN-006 |
+| T-24 | [ver](../prototipacao/telas/T-24.jpg) | Nova meta | Gestor | UC-21 | RF-046, RN-006 |
 | T-25 | [ver](../prototipacao/telas/T-25.jpg) | Feedbacks recebidos e enviados | Colaborador | UC-22 | RF-048, RF-020, RN-003 |
 | T-26 | [ver](../prototipacao/telas/T-26.jpg) | Detalhe do feedback, com versões e réplica | Colaborador | UC-10, UC-22 | RF-020, RN-003, RN-004 |
 | T-27 | [ver](../prototipacao/telas/T-27.jpg) | Histórico do colaborador – visão do RH | RH | UC-24 | RF-048, RF-051, RNF-005 |
@@ -153,6 +153,7 @@ As telas `T-55` a `T-63` foram criadas na 2ª etapa (#96), para que todo caso de
 | T-61 | [ver](../prototipacao/telas/T-61.jpg) | Registrar incidente de segurança | Encarregado | UC-29 | RF-063 |
 | T-62 | [ver](../prototipacao/telas/T-62.jpg) | Retenção – execuções da rotina | Administrador | UC-30 | RF-062, RN-011, RNF-005 |
 | T-63 | [ver](../prototipacao/telas/T-63.jpg) | Adicionar pessoa | RH, Administrador | UC-01 | RF-001, RF-003, RN-013, RN-016 |
+| T-64 | [ver](../prototipacao/telas/T-64.jpg) | Confirmar meta | Colaborador | UC-21 | RF-046, RN-006 |
 
 
 Telas por caso de uso:
@@ -179,7 +180,7 @@ Telas por caso de uso:
 | UC-18 Registrar check-in | T-59 |
 | UC-19 Criar plano de ação | T-13, T-20 |
 | UC-20 Acompanhar plano de ação | T-21, T-22 |
-| UC-21 Definir metas de desenvolvimento | T-23, T-24 |
+| UC-21 Definir metas de desenvolvimento | T-23, T-24, T-64 |
 | UC-22 Consultar meu painel de desenvolvimento | T-05, T-06, T-07, T-19, T-25, T-26, T-48, T-49 |
 | UC-23 Consultar painéis da equipe e da organização | T-39, T-40 |
 | UC-24 Exportar histórico de colaborador | T-27 |
@@ -191,7 +192,7 @@ Telas por caso de uso:
 | UC-30 Aplicar política de retenção | T-62 |
 | UC-31 Enviar lembretes e notificações | T-47 |
 
-Todos os casos de uso têm tela. Na 1ª etapa, seis não tinham: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30. As telas T-55 a T-62 foram criadas para eles na 2ª etapa (#96), junto com a T-63, do cadastro manual do UC-01. O UC-30 é rotina automática, sem interação; a T-62 mostra o resultado das execuções, que o administrador consulta.
+Todos os casos de uso têm tela. Na 1ª etapa, seis não tinham: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30. As telas T-55 a T-62 foram criadas para eles na 2ª etapa (#96), junto com a T-63, do cadastro manual do UC-01, e a T-64, da confirmação da meta no UC-21. O UC-30 é rotina automática, sem interação; a T-62 mostra o resultado das execuções, que o administrador consulta.
 
 ### 4.2 Divergências nas anotações do protótipo
 
@@ -266,7 +267,7 @@ Cada linha mostra de onde o requisito veio e onde ele é tratado. "—" indica q
 | RF-043 | Must | Entrevista, Sistema análogo, BPMN AS-IS, Enunciado | RE-16; RA-18; RP-04; RP-07; RP-14; ESC | UC-20 | T-21, T-22 | AcaoPlano, PlanoAcao, PontoMonitoramento |
 | RF-044 | Should | Entrevista, Questionário | RQ-17; RE-25 | UC-23 | T-39 | AcaoPlano, PlanoAcao, PontoMonitoramento |
 | RF-045 | Should | Entrevista, BPMN AS-IS | RE-17; RP-04 | UC-23 | — | AcaoPlano, PlanoAcao, PontoMonitoramento |
-| RF-046 | Must | Questionário, Sistema análogo, Enunciado | RA-16; RQ-08; ESC | UC-21 | T-23, T-24 | Indicador, MedicaoIndicador, Meta |
+| RF-046 | Must | Questionário, Sistema análogo, Enunciado | RA-16; RQ-08; ESC | UC-21 | T-23, T-24, T-64 | Indicador, MedicaoIndicador, Meta |
 | RF-047 | Should | Entrevista | RE-10 | UC-21 | T-23 | Meta |
 | RF-048 | Must | Entrevista, Questionário, Pesquisa documental, BPMN AS-IS, Enunciado | RE-24; RQ-09; RD-47; RP-01; RP-10; RP-11; ESC | UC-22 | T-05, T-25, T-27, T-48, T-49 | Cargo, Colaborador, Equipe, MembroFeedbackEquipe |
 | RF-049 | Must | Entrevista, Questionário, Sistema análogo, Enunciado | RE-24; RQ-10; RQ-19; RA-20; ESC | UC-22 | T-05, T-06, T-07, T-48, T-49 | Indicador, MedicaoIndicador, ResultadoConsolidado |
@@ -339,7 +340,7 @@ A coluna Casos de uso traz os casos completos que aplicam o RNF. Os RNF globais 
 | RN-003 | Must | Entrevista, Pesquisa documental | RE-32; RD-47 | UC-08, UC-17, UC-25 | T-08, T-11, T-25, T-26, T-38 | VersaoFeedback | RNF-015 (confirmação antes do envio) |
 | RN-004 | Must | Entrevista, Questionário, Pesquisa documental, BPMN AS-IS, Enunciado | RE-33; RD-15; RQ-04; RQ-13; RP-17; ESC | UC-08, UC-13, UC-14, UC-25 | T-08, T-09, T-15, T-16, T-26, T-32 | Feedback, FeedbackCompetencia, FeedbackFato, ModalidadeCiclo, VinculoConfidencial | Seções 8.1 e 8.3 |
 | RN-005 | Must | Questionário, Pesquisa documental, Sistema análogo | RQ-14; RD-17; RA-19 | UC-13, UC-14, UC-16, UC-23, UC-25 | T-15, T-16, T-19, T-32, T-36, T-39, T-40 | ConfiguracaoOrganizacao, ResultadoConsolidado | Seção 8.3 |
-| RN-006 | Must | Entrevista, Questionário | RQ-08; RE-15 | UC-08, UC-19, UC-21 | T-20, T-22, T-24 | AcaoPlano, PlanoAcao, PontoMonitoramento | — |
+| RN-006 | Must | Entrevista, Questionário | RQ-08; RE-15 | UC-08, UC-19, UC-21 | T-20, T-22, T-24, T-64 | AcaoPlano, PlanoAcao, PontoMonitoramento | — |
 | RN-007 | Must | Entrevista, Pesquisa documental, BPMN AS-IS | RE-34; RD-46; RP-10 | UC-13, UC-19, UC-23 | T-19 | — | — |
 | RN-008 | Must | Pesquisa documental | RD-27 | UC-13, UC-16, UC-19, UC-22 | T-19 | ResultadoConsolidado | RNF-007 |
 | RN-009 | Must | Entrevista, Pesquisa documental | RE-35; RD-48 | — | T-01, T-55 | — | — |
@@ -526,5 +527,5 @@ As tabelas desta página e o CSV foram montados a partir dos artefatos listados 
 
 1. Atualize o artefato de origem (lista geral, diagrama, protótipo, modelo ER ou especificação suplementar).
 2. Atualize a linha do requisito afetado aqui e no CSV, nas colunas correspondentes.
-3. Se surgir uma tela nova, dê a ela o próximo número livre (`T-64` em diante) e inclua-a no catálogo da seção 4.1. Números de tela, como os de requisito, não são reutilizados.
+3. Se surgir uma tela nova, dê a ela o próximo número livre (`T-65` em diante) e inclua-a no catálogo da seção 4.1. Números de tela, como os de requisito, não são reutilizados.
 4. Refaça a verificação da seção 7.

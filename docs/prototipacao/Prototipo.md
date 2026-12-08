@@ -15,7 +15,7 @@
 | 1.1 | 17/11/2026 | Revisão final (#55): quantidade de telas e fluxos, com a numeração `T-xx` da matriz | Verônica Ribeiro Oliveira Palmeira |
 | 1.2 | 18/11/2026 | Cabeçalho padronizado; seção sobre o papel do protótipo e as limitações conhecidas | Verônica Ribeiro Oliveira Palmeira |
 | 1.3 | 18/11/2026 | Telas T-52 a T-54 (UC-03, UC-04, UC-28); anotações corrigidas no Figma; refinamento visual (seção 3); telas exportadas para [`telas/`](telas/) e galeria (seção 5) | Verônica Ribeiro Oliveira Palmeira |
-| 1.4 | 08/12/2026 | Telas T-55 a T-63 (#96): T-55 a T-62 para os casos de uso sem tela (UC-07, UC-12, UC-18, UC-27, UC-29, UC-30) e T-63 para o cadastro manual do UC-01; campo Assunto na T-46, exigido pelo dicionário de dados; variantes do menu lateral e do cabeçalho para a encarregada de dados na página Componentes | Júlia de Souza Nascimento |
+| 1.4 | 08/12/2026 | Telas T-55 a T-64 (#96): T-55 a T-62 para os casos de uso sem tela (UC-07, UC-12, UC-18, UC-27, UC-29, UC-30), T-63 para o cadastro manual do UC-01 e T-64 para a confirmação da meta pelo colaborador (UC-21); T-24 passa a ser a visão do gestor; campo Assunto na T-46, exigido pelo dicionário de dados; variantes do menu lateral e do cabeçalho para a encarregada de dados na página Componentes | Júlia de Souza Nascimento |
 
 ## Sumário
 
@@ -63,7 +63,7 @@ O protótipo usa um sistema visual único, mantido na página Componentes do Fig
 
 ## 4. Telas por fluxo
 
-O protótipo tem **63 telas**: 59 na versão web e 4 na versão para celular. A coluna Requisitos de cada tela está no catálogo da [matriz](../analise/Matriz_Rastreabilidade.md#41-catálogo-das-telas) e na anotação da tela no Figma.
+O protótipo tem **64 telas**: 60 na versão web e 4 na versão para celular. A coluna Requisitos de cada tela está no catálogo da [matriz](../analise/Matriz_Rastreabilidade.md#41-catálogo-das-telas) e na anotação da tela no Figma.
 
 | Fluxo | O que mostra | Telas |
 |---|---|---|
@@ -77,7 +77,7 @@ O protótipo tem **63 telas**: 59 na versão web e 4 na versão para celular. A 
 | Painéis da equipe e da organização | Indicadores consolidados, com mínimo de respondentes | T-39, T-40 |
 | Telas complementares | Direitos do titular, registro de fato, pedido de feedback, cadastro, acessibilidade, sessão e notificações | T-41, T-42, T-43, T-44, T-45, T-46, T-47 |
 | Competências e retenção de dados | Competências do cargo, competências específicas e política de retenção (telas criadas em 18/11/2026) | T-52, T-53, T-54 |
-| Telas da 2ª etapa | Relato de colega, avaliação da sessão, check-in, solicitações de titulares, incidente de segurança, execuções da retenção e cadastro manual de pessoa (seção 17 da página Desktop, criadas em 08/12/2026 para o PIhc, #96) | T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63 |
+| Telas da 2ª etapa | Relato de colega, avaliação da sessão, check-in, solicitações de titulares, incidente de segurança, execuções da retenção e cadastro manual de pessoa (seção 17 da página Desktop), e confirmação da meta (seção 08), criadas em 08/12/2026 para o PIhc (#96) | T-55, T-56, T-57, T-58, T-59, T-60, T-61, T-62, T-63, T-64 |
 | Versão para celular | Painel e feedback informal em 390 px, área visível e página inteira | T-48, T-49, T-50, T-51 |
 
 ## 5. Galeria das telas
@@ -188,7 +188,7 @@ Clique na imagem para abrir em tamanho real. Cada legenda traz o perfil, o caso 
 
 <a href="telas/T-23.jpg"><img src="telas/T-23.jpg" width="720" alt="T-23 – Metas e planos de ação"></a>
 
-**T-24 · Nova meta** · Colaborador · UC-21 · RF-046, RN-006
+**T-24 · Nova meta** · Gestor · UC-21 · RF-046, RN-006
 
 <a href="telas/T-24.jpg"><img src="telas/T-24.jpg" width="720" alt="T-24 – Nova meta"></a>
 
@@ -342,6 +342,10 @@ Clique na imagem para abrir em tamanho real. Cada legenda traz o perfil, o caso 
 
 <a href="telas/T-63.jpg"><img src="telas/T-63.jpg" width="720" alt="T-63 – Adicionar pessoa"></a>
 
+**T-64 · Confirmar meta** · Colaborador · UC-21 · RF-046, RN-006
+
+<a href="telas/T-64.jpg"><img src="telas/T-64.jpg" width="720" alt="T-64 – Confirmar meta"></a>
+
 ### Versão para celular
 
 **T-48 · Início – celular (área visível)** · Colaborador · UC-22 · RF-048, RF-049, RNF-027
@@ -368,4 +372,4 @@ O protótipo é a técnica de validação e de elicitação complementar do [pro
 |---|---|
 | Anotações de 9 telas citavam requisitos diferentes dos da lista geral | Corrigidas no Figma em 18/11/2026, conforme a [matriz](../analise/Matriz_Rastreabilidade.md), seção 4.2. As demais anotações foram completadas com todos os requisitos da tela |
 | RF-005, RF-006 e RF-062, de prioridade Must, não tinham tela | Telas T-52, T-53 e T-54, criadas em 18/11/2026 |
-| Casos de uso sem tela própria: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30 | Telas T-55 a T-62, criadas em 08/12/2026 (#96), e T-63, do cadastro manual do UC-01. Todo caso de uso tem protótipo; a tabela caso de uso → telas está no [PIhc](../arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) |
+| Casos de uso sem tela própria: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30 | Telas T-55 a T-62, criadas em 08/12/2026 (#96), T-63, do cadastro manual do UC-01, e T-64, da confirmação da meta no UC-21. Todo caso de uso tem protótipo; a tabela caso de uso → telas está no [PIhc](../arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) |
