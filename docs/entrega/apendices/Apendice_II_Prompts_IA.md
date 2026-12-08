@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.16 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.17 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -878,6 +878,32 @@ O que está bom
 
 ---
 
+## II.22 Matriz de rastreabilidade da arquitetura (#106)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-111 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | `Matriz_Rastreabilidade_Arquitetura.md` e `.csv` em `docs/arquitetura/2-stakeholders/`; `scripts/gerar_matriz_arquitetura.py`; ligação na matriz da 1ª etapa e no README; DSeq-02 e DSeq-05 (versão 1.1) e Tabela 3 de `DSeq_Componentes_Parte_1.md` |
+| O que a IA fez | Leu a issue, a matriz da 1ª etapa, os casos de uso completos, o PIhc, os DCmp, o ECBD, os DCla, o EOBD, os DSeq das partes 1 e 2 e de operações, os contratos e as decisões arquiteturais. Escreveu o script que monta a cadeia requisito → UC → PIhc → DCmp → DCla → EOBD → DSeq → CTR e gera as tabelas e o CSV, redigiu a descrição com a navegação entre os modelos, conferiu os itens a a j do checklist de consistência e nomeou nos DSeq-02 e DSeq-05 as três classes do ECBD que não apareciam em nenhum diagrama (mensagem 1). Depois do merge da #105, ligou os contratos na coluna CTR, preencheu o item g e renumerou o registro para REF-111 e II.22 (mensagem 2). As imagens dos DSeq-02 e DSeq-05 foram geradas pelo integrante com o comando do guia de padrões |
+
+**Mensagem 1**
+
+```text
+Começe a fazer a https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/106, vamos atualizar quando a 105 tiver feita
+```
+
+**Mensagem 2**
+
+```text
+A #105 foi mergeada, verifique como fica
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -899,3 +925,4 @@ O que está bom
 | 1.14 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.19: diagramas de sequência de operações de classe (issue #104) |
 | 1.15 | 08/12/2026 | Verônica Ribeiro Oliveira Palmeira | Seção II.20: contratos de operação (issue #105) e revisão dos PRs #140, #141 e #143; versão do cabeçalho alinhada ao histórico |
 | 1.16 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.21: DSeq entre componentes, parte 2 (issue #101) |
+| 1.17 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.22: matriz de rastreabilidade da arquitetura (issue #106) |

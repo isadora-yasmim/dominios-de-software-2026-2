@@ -109,9 +109,9 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | 17 | EOBD – esquema operacional de banco de dados | 5 | [`EOBD_Esquemas_Operacionais.md`](docs/arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md) · scripts SQL em [`docs/arquitetura/eobd/`](docs/arquitetura/eobd/) | #102 |
 | 18 | DCla – diagramas de classes por componente | 5 | — | #103 |
 | 19 | DSeq de operações de classe (3) | 5 | — | #104 |
-| 20 | Contratos de operação (3) | 5 | — | #105 |
+| 20 | Contratos de operação (3) | 5 | [`CTR_Contratos_de_Operacao.md`](docs/arquitetura/5-modelagem/n4-codigo/CTR_Contratos_de_Operacao.md) (CTR-01 a CTR-03) | #105 |
 | **Consolidação** |||||
-| 21 | Matriz de rastreabilidade da arquitetura | 2 e apêndice | — | #106 |
+| 21 | Matriz de rastreabilidade da arquitetura | 2 e apêndice | [`Matriz_Rastreabilidade_Arquitetura.md`](docs/arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) e [CSV](docs/arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.csv), gerados por `scripts/gerar_matriz_arquitetura.py` | #106 |
 | 22 | Referências e apêndice de prompts de IA | Referências e apêndices | — | #107 |
 | 23 | Apêndice de reuniões, comunicações e riscos | Apêndices | — | #108 |
 | 24 | Documento único em PDF | Todas | — | #109 |
