@@ -1,0 +1,56 @@
+' DSeq-18 – Redefinição de senha por link · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-18_Redefinicao_Senha
+!include ../../templates/estilo.puml
+right footer DSeq-18
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Usuário" as U
+participant "API de organização" as API
+participant "AuthService" as AUTH
+participant "Repositórios de organização" as REPO
+participant "NotificacaoService" as NOT
+participant "AdaptadorSMTP" as SMTP
+participant "Serviço de e-mail" as MAIL <<externo>>
+participant "SegurancaSessaoCsrf" as SEG
+
+U -> API : pede a redefinição informando o e-mail
+API -> AUTH : solicitarRedefinicao(email)
+AUTH -> REPO : buscar Colaborador ATIVO por e-mail
+opt Colaborador encontrado
+  AUTH -> REPO : gravar o token de uso único (válido por 1 h)
+  AUTH -> NOT : Notificador: enviar o link de redefinição por e-mail
+  NOT -> NOT : gravar a mensagem na caixa de saída\n(mesma transação do token)
+end
+API --> U : mensagem igual para e-mail existente ou não
+
+...mais tarde, rotina da caixa de saída...
+NOT -> SMTP : entregar as mensagens pendentes
+SMTP -> MAIL : enviar por SMTP com TLS
+
+U -> API : abre o link e envia a nova senha
+API -> AUTH : redefinirSenha(token, novaSenha)
+AUTH -> REPO : conferir o token (existe, não usado, com menos de 1 h)
+alt token inválido ou vencido
+  AUTH --> API : recusado
+  API --> U : 400 link inválido ou vencido
+else token válido
+  alt Colaborador com perfil RH ou ADMINISTRADOR
+    AUTH -> AUTH : exigir segundo fator ou código de recuperação (DSeq-16 ou DSeq-17)
+  end
+  AUTH -> AUTH : conferir tamanho mínimo e senha vazada (ADR-07 item 1)
+  AUTH -> REPO : gravar o novo senha_hash (Argon2id) e marcar o token como usado
+  AUTH -> SEG : apagar todas as sessões do Colaborador
+  API --> U : senha alterada; novo login (DSeq-15)
+end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+  | «externo» | Sistema externo ao backend |
+endlegend
+@enduml

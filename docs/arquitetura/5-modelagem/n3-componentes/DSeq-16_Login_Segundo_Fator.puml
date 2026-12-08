@@ -1,0 +1,53 @@
+' DSeq-16 – Login: segundo fator por código do aplicativo · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-16_Login_Segundo_Fator
+!include ../../templates/estilo.puml
+right footer DSeq-16
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Usuário" as U
+participant "API de organização" as API
+participant "SegurancaSessaoCsrf" as SEG
+participant "AuthService" as AUTH
+participant "Repositórios de organização" as REPO
+participant "CriptografiaCampos" as CRIP
+
+U -> API : envia o código de 6 dígitos (T-02)
+API -> SEG : validar sessão e token CSRF
+alt sessão expirada (1 h sem uso ou 24 h de duração)
+  SEG --> API : sessão inválida
+  API --> U : 401 e volta ao login (DSeq-15)
+else sessão válida com segundo fator pendente
+  SEG --> API : sessão do Colaborador
+  API -> AUTH : verificarTotp(colaborador, código)
+  AUTH -> REPO : ler Colaborador (totp_segredo_cifrado, falhas, login_bloqueado_ate)
+  REPO --> AUTH : Colaborador
+  AUTH -> CRIP : decifrar(totp_segredo_cifrado) com K_dados
+  CRIP --> AUTH : segredo TOTP
+  alt conta em espera
+    AUTH --> API : recusado, informa a espera restante
+    API --> U : 401 com o tempo de espera
+  else código correto na janela de 30 s
+    AUTH -> REPO : zerar falhas_login_consecutivas e login_bloqueado_ate
+    AUTH -> SEG : elevarSessao (novo identificador, segundoFatorConcluido = verdadeiro)
+    SEG --> AUTH : novo identificador opaco
+    API --> U : novo cookie SESSION e acesso concedido
+  else código incorreto
+    AUTH -> REPO : somar 1 em falhas_login_consecutivas e\ndefinir login_bloqueado_ate (30 s até 1 h)
+    opt 100 falhas consecutivas
+      AUTH -> REPO : desativar o autenticador do Colaborador
+      AUTH -> SEG : apagar todas as sessões do Colaborador
+    end
+    API --> U : 401 código inválido
+  end
+end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
+@enduml

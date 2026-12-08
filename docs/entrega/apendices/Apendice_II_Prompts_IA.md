@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.15 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.16 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -801,6 +801,83 @@ Branch: <nº-da-issue>-<descricao-curta> · PR com Closes #<nº> e aprovação d
 
 ---
 
+## II.21 DSeq entre componentes, parte 2 (#101)
+<!-- sessao: session_01AMqANZHeFXSFPFoo2iLFPZ -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-110 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Sonnet 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Ana Luísa Pereira dos Santos |
+| Artefato | DSeq-15 a DSeq-29 e `DSeq_Componentes_Parte_2.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; linha 16 do `README.md` |
+| O que a IA fez | Leu o guia de padrões, os DCmp, o DDC, o EOBD, os ADR-06 a ADR-13 e os casos de uso UC-01, UC-02, UC-18 a UC-23, UC-25, UC-27 e UC-30. Propôs os 15 diagramas de sequência entre componentes (login em quatro diagramas, organização, desenvolvimento, painéis e privacidade), escreveu o código PlantUML, gerou as imagens e a descrição consolidada e montou a tabela de cobertura das classes do ECBD. Apontou na descrição as pendências que dependem do grupo. Depois, aplicou os ajustes das duas revisões (mensagens 2 e 3): branch refeita sobre a main, REF-110 e Seção II.20 no lugar dos números do #104, DSeq-27 com 8 participantes e chamadas pela interface `DadosDoTitular`, nomes das operações conforme os DCla, legenda em todos os diagramas, tipos de aviso que faltam em `TipoNotificacao`, cobertura das classes e referências da notação |
+
+**Mensagem 1**
+
+```text
+DSeq entre componentes – Autenticação, organização, planos, painéis e LGPD
+ #101
+
+Login com verificação em duas etapas;
+Cadastro e importação por planilha (UC-01, UC-02);
+Criar e acompanhar plano de ação, metas e check-in (UC-18 a UC-21);
+Consultar painéis (UC-22, UC-23);
+Pedido de titular e aplicação da política de retenção (UC-25, UC-27, UC-30);
+Toda classe do ECBD aparece em algum DSeq (consistência, item e) – conferir junto com DSeq entre componentes – Feedback e ciclo de avaliação #100.
+
+Artefato: DSeq entre componentes – parte 2.
+Autor(a): Ana Luísa Pereira dos Santos · Revisor(a): Davi Augusto Ferreira de Carvalho
+
+vamos fazer essa
+```
+
+**Mensagem 2** (revisão do Davi, colada pela integrante)
+
+```text
+tivemos esse comentario: Os 15 DSeq estão bons: imagens geradas, componentes e interfaces batem com os DCmp, e o login segue o ADR-07. Antes de aprovar: (1) a branch tem o histórico antigo da main, inclusive o commit [54a9def](https://github.com/isadora-yasmim/dominios-de-software-2026-2/commit/54a9def29bcba51cbb35bbccde08db82a0eab9c7) com o Claude como autor, que voltaria no merge; dá para recriar a branch a partir da origin/main e trazer só os arquivos da [#101](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/101) (git checkout -b 101-dseq-parte2-v2 origin/main e git checkout 101-dseq-parte2 -- <arquivos da [#101](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/101)>); (2) com o [#141](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/141) na main, as versões do histórico batem com as minhas: Referencias passa para 1.12 e Apendice II para 1.14 (REF-108 e II.19 estão livres); (3) README linha 16: incluir o link da parte 1; (4) MembroFeedbackEquipe não aparece em nenhum DSeq das duas partes, e as outras 15 marcadas 'a conferir' estão na Tabela 3 da parte 1; posso acrescentar a MembroFeedbackEquipe no DSeq-02 se preferir; (5) vários avisos usam tipos que TipoNotificacao não tem (convite de primeiro acesso, nova meta, solicitação de titular, falha da retenção), como a I-04 da parte 1; (6) a Tabela 47 cita o encerramento dos indicadores no DSeq-21, mas ele não aparece lá, e o lugar natural é a consolidação no DSeq-10; (7) sugiro explicar nas convenções que a parte 2 começa na API, sem ClienteApi e telas, ao contrário da parte 1; (8) falta no .md o item de uso de IA com a REF-108 e a Seção II.19.
+
+
+a julia recriou o main pra tirar  o claude dos commits, ai ela falou que precisa rodar precisa rodar git fetch e git reset --hard origin/main na main local
+
+mas n entendi mto bem, me explique em dtalhes
+```
+
+**Mensagem 3** (revisão da PR, colada pela integrante)
+
+```text
+temos que arrumar esses poontos: Os diagramas estão bons, mas o PR precisa de ajustes antes do merge. O principal é o item 1, que apaga o registro de uso de IA do [#104](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/104), já mesclado na `main`.
+Bloqueante
+1. O PR sobrescreve a REF-108 e a Seção II.19 do [#104](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/104). A branch parte da `main` que já tem o [#143](https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/143), mas o commit reaproveitou os mesmos números em vez de usar os próximos livres:
+
+* `Referencias.md`: a REF-108 original (DSeq-31 a DSeq-33, [#104](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/104)) foi apagada; os DSeq de operações saíram da coluna "Usada em" da REF-01, REF-26 e REF-55; a linha 1.12 do histórico foi trocada.
+* `Apendice_II_Prompts_IA.md`: a Seção II.19 do [#104](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/104) (4 prompts e a marca de sessão) foi substituída inteira, e a linha 1.14 do histórico também foi trocada.
+* A nova linha da REF-108 ficou dentro da tabela de histórico de revisões, e não na seção 8.
+* Os IDs `REF-nn` não podem ser reaproveitados. O `verificar_referencias.py` passa porque não detecta esse caso.
+
+Correção: restaurar os dois arquivos a partir da `main` e acrescentar as entradas da parte 2 como REF-110 e Seção II.20 (Referências v1.13; Apêndice II v1.15). Depois, trocar "REF-108" e "Seção II.19" no `DSeq_Componentes_Parte_2.md`.
+Importantes
+2. O DSeq-27 tem 12 participantes, acima do limite de 5 a 9 (7 ± 2). A imagem fica com 3820 px de largura. Sugestão: dividir em consulta e exportação, ou juntar os módulos num participante só, "Módulos com dados do titular (`DadosDoTitular`)". O DSeq-24, o DSeq-25 e o DSeq-28 estão no limite de 9.
+3. As chamadas do DSeq-27 não mostram a interface. As setas saem de `DadosDoTitularService` direto para `FeedbackService`, `AvaliacaoService` e `DesenvolvimentoService`, sem o rótulo `DadosDoTitular:`. Assim parece existir uma dependência `privacidade → avaliacao`, o ciclo que a D-10 da parte 1 e o DPac-02 evitam, e isso contradiz a Tabela 47. Além disso, `CompetenciaService` e `NotificacaoService` também implementam `DadosDoTitular` (DCmp) e não aparecem na exportação.
+4. Cobertura apoiada só em nota. A Tabela 46 dá `VinculoConfidencial` como coberto pelo DSeq-27, mas ali a classe só aparece numa nota, não numa mensagem. Vale conferir os outros casos com o mesmo critério.
+Menores
+
+5. O documento diz "UML 2.5" e usa PlantUML, mas não cita a REF-01 (cap. 15), a REF-26 nem a REF-55, como a parte 1 faz. A parte 2 também deveria entrar na coluna "Usada em" delas.
+6. O cabeçalho diz que a parte 1 usa "DSeq-01 a DSeq-12", mas o `Padroes.md` reserva DSeq-01 a DSeq-14.
+7. As convenções dizem que as assinaturas "ficam para os DCla ([#103](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/103))", mas os DCla já estão na `main`. Vale conferir os nomes das operações ou ajustar o texto.
+8. Só o DSeq-18 e o DSeq-29 têm `legend`, e nenhum tem `title`. A parte 1 põe legenda nos diagramas dela, e a regra pede título e legenda em cada modelo.
+9. A descrição do PR tem "Closes [#101](https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/101)" duas vezes e um texto provisório que não foi preenchido: "#[número da PR antiga]".
+10. A Seção do Apêndice II registra só uma mensagem. Se os "ajustes da revisão" também foram feitos com IA, os prompts entram na mesma seção. Faltou ainda o `---` antes do histórico.
+
+O que está bom
+
+* Os 15 `.puml` compilam sem erro no PlantUML.
+* A tabela de cobertura bate com a Tabela 3 da parte 1. As pendências de `MembroFeedbackEquipe` e dos tipos que faltam em `TipoNotificacao` estão bem registradas.
+* Os pontos de LGPD e anonimato (o vínculo nunca é devolvido, mensagem única no login) estão bem tratados.
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -821,3 +898,4 @@ Branch: <nº-da-issue>-<descricao-curta> · PR com Closes #<nº> e aprovação d
 | 1.13 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.17: diagramas de sequência entre componentes, parte 1, e ajustes da revisão do PR #141 (issue #100) |
 | 1.14 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.19: diagramas de sequência de operações de classe (issue #104) |
 | 1.15 | 08/12/2026 | Verônica Ribeiro Oliveira Palmeira | Seção II.20: contratos de operação (issue #105) e revisão dos PRs #140, #141 e #143; versão do cabeçalho alinhada ao histórico |
+| 1.16 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.21: DSeq entre componentes, parte 2 (issue #101) |

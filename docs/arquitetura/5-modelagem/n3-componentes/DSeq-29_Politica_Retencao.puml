@@ -1,0 +1,58 @@
+' DSeq-29 – Aplicação da política de retenção (UC-30) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-29_Politica_Retencao
+!include ../../templates/estilo.puml
+right footer DSeq-29
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Relógio do sistema" as REL
+participant "AgendadorComTrava" as AGEND
+participant "PrivacidadeService" as PRIV
+participant "Repositórios de privacidade" as REPO
+participant "DadosDoTitularService" as TIT
+participant "VinculoConfidencialService" as VINC <<confidencial>>
+participant "AuditoriaService" as AUD
+participant "NotificacaoService" as NOT
+
+REL -> AGEND : dispara no horário agendado
+AGEND -> AGEND : obter a trava no banco (uma instância executa)
+AGEND -> PRIV : aplicarPoliticaRetencao(hoje)
+PRIV -> REPO : ler CategoriaDado (prazo e acao_fim_prazo: ELIMINAR ou ANONIMIZAR)
+PRIV -> REPO : ler BloqueioLegal ativos
+
+loop para cada CategoriaDado
+  PRIV -> REPO : identificar os registros vencidos da categoria
+  alt a categoria é incidente de segurança
+    PRIV -> REPO : manter IncidenteSeguranca e TitularAfetado até a data de guarda (mínimo de 5 anos)
+  else demais categorias
+    alt há BloqueioLegal sobre parte dos registros
+      PRIV -> REPO : preservar os bloqueados e contar a quantidade e o motivo
+    end
+    PRIV -> TIT : DadosDoTitular: anonimizar ou eliminar os registros vencidos e sem bloqueio
+    TIT --> PRIV : quantidade processada
+    opt a categoria tem feedback ou resposta confidencial ou anônima
+      PRIV -> VINC : eliminar o VinculoConfidencial dos registros processados
+      VINC --> PRIV : quantidade eliminada
+    end
+  end
+  alt erro ao processar a categoria
+    PRIV -> REPO : registrar o erro da categoria e seguir para a próxima
+  end
+end
+
+PRIV -> REPO : gravar o resumo da execução (quantidade por categoria, bloqueados e falhas)
+PRIV -> AUD : Auditoria.registrar(ANONIMIZACAO e ELIMINACAO) em RegistroAuditoria
+alt alguma categoria falhou
+  PRIV -> NOT : Notificador: avisar o administrador e o encarregado (concluída com falhas)
+end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+  | «confidencial» | Componente que usa o papel app_confidencial e a chave K_vinculo |
+endlegend
+@enduml

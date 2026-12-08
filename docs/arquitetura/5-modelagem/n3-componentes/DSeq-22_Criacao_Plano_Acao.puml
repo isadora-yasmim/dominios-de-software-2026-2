@@ -1,0 +1,49 @@
+' DSeq-22 – Criação do plano de ação (UC-19) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-22_Criacao_Plano_Acao
+!include ../../templates/estilo.puml
+right footer DSeq-22
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Gestor" as GES
+actor "Receptor" as REC
+participant "API de desenvolvimento" as API
+participant "DesenvolvimentoService" as DES
+participant "FeedbackService" as FEED
+participant "Repositórios de desenvolvimento" as REPO
+participant "AuditoriaService" as AUD
+participant "NotificacaoService" as NOT
+
+GES -> API : pede criar o plano do feedback construtivo
+API -> DES : iniciarPlano(feedback)
+DES -> FEED : FeedbackService: obter o Feedback visível ao Gestor (DestinatarioVisibilidade)
+FEED --> DES : Feedback, Fato (FeedbackFato), FeedbackCompetencia e reflexão do receptor
+alt feedback não construtivo, sem reflexão ou que já tem plano
+  DES --> API : recusa com o motivo
+  API --> GES : 409
+else feedback elegível
+  API --> GES : feedback de origem para montar o plano
+  GES -> API : registra as ações, os pontos de monitoramento e a data final
+  API -> DES : criarPlanoAcao(feedback, ações, pontos, data final)
+  DES -> REPO : gravar PlanoAcao (AGUARDANDO_CONFIRMACAO), AcaoPlano e PontoMonitoramento
+  DES -> NOT : Notificador: avisar o receptor (PLANO_PARA_CONFIRMAR)
+  API --> GES : plano enviado ao receptor
+end
+
+REC -> API : consulta o plano e confirma
+API -> DES : confirmarPlano(plano)
+DES -> FEED : FeedbackService: o receptor pode ver o feedback de origem?
+DES -> REPO : mudar PlanoAcao para ABERTO
+DES -> AUD : Auditoria.registrar(CRIACAO, PlanoAcao) em RegistroAuditoria
+DES -> NOT : Notificador: avisar o Gestor da confirmação
+API --> REC : plano em acompanhamento
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
+@enduml

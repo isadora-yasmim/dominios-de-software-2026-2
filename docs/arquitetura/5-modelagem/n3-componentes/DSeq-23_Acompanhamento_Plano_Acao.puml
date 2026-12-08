@@ -1,0 +1,60 @@
+' DSeq-23 – Acompanhamento do plano de ação (UC-20) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-23_Acompanhamento_Plano_Acao
+!include ../../templates/estilo.puml
+right footer DSeq-23
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Gestor" as GES
+participant "AgendadorComTrava" as AGEND
+participant "API de desenvolvimento" as API
+participant "DesenvolvimentoService" as DES
+participant "Repositórios de desenvolvimento" as REPO
+participant "NotificacaoService" as NOT
+participant "Repositório de notificações" as RNOT
+participant "AuditoriaService" as AUD
+
+== Lembrete de prazos (rotina agendada) ==
+AGEND -> AGEND : obter a trava no banco (uma instância executa)
+AGEND -> DES : lembrarPrazos(hoje)
+DES -> REPO : ler PontoMonitoramento e PlanoAcao com data próxima
+loop para cada prazo que chegou
+  DES -> NOT : Notificador: lembrar (PRAZO_PLANO) o Gestor e o receptor
+  NOT -> RNOT : ler PreferenciaNotificacao do destinatário
+  alt destinatário não desativou o lembrete
+    NOT -> RNOT : gravar Notificacao e a mensagem na caixa de saída
+  end
+end
+
+== Registro dos pontos de monitoramento ==
+GES -> API : registra o resultado de um ponto e o andamento das ações
+API -> DES : registrarPontoMonitoramento(ponto, resultado) e atualizarAcao(ação, status)
+DES -> REPO : gravar o resultado e data_registro do PontoMonitoramento
+DES -> REPO : atualizar o status de cada AcaoPlano (PENDENTE, EM_ANDAMENTO ou CONCLUIDA)
+DES -> REPO : mudar PlanoAcao para EM_ACOMPANHAMENTO
+DES -> AUD : Auditoria.registrar(ALTERACAO, PlanoAcao) em RegistroAuditoria
+API --> GES : ponto registrado
+
+== Fechamento na data final ==
+GES -> API : registra o resultado final (MELHOROU ou NOVO_FEEDBACK) e a conclusão
+API -> DES : concluirPlano(plano, resultado, conclusão)
+DES -> REPO : conferir que todos os pontos têm resultado
+alt falta resultado em algum ponto
+  DES --> API : recusa
+  API --> GES : 409 com os pontos pendentes
+else tudo registrado
+  DES -> REPO : gravar resultado_final e conclusao; mudar PlanoAcao para CONCLUIDO
+  DES -> AUD : Auditoria.registrar(ALTERACAO, PlanoAcao) em RegistroAuditoria
+  DES -> NOT : Notificador: avisar o receptor do resultado
+  API --> GES : plano concluído
+end
+
+legend right
+  |= Marca |= Significado |
+  | Seta cheia | Chamada ao componente (a interface vem no rótulo, quando há) |
+  | Seta tracejada | Retorno |
+endlegend
+@enduml
