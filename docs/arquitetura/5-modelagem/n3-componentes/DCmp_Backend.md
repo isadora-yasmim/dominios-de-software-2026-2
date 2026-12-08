@@ -1,33 +1,35 @@
 # Diagramas de componentes do backend
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #97 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Júlia de Souza Nascimento
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #97 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Júlia de Souza Nascimento
 
 | Item | Descrição |
 |---|---|
 | Tipo e natureza | Diagramas UML 2.5 de componentes do backend modular |
-| Propósito | Detalhar componentes, interfaces fornecidas e requeridas, dependências de persistência e sistemas externos por pacote |
-| Público-alvo | Equipe de desenvolvimento, revisora e autores dos ECBD (#99), DSeq (#100, #101) e DCla (#103) |
+| Propósito | Detalhar componentes, interfaces fornecidas/requeridas e dependências de persistência de cada pacote |
+| Público-alvo | Equipe de desenvolvimento e responsáveis pelos ECBD (#99), DSeq (#100, #101) e DCla (#103) |
 | Uso no documento final | Seção 5 – N3 (Componentes) |
 | Identificadores | `DCmp-01` a `DCmp-09` |
 
 ## Sumário
 
-- [DCmp-01 – Organização](#dcmp-01--organização)
-- [DCmp-02 – Competências](#dcmp-02--competências)
+- [DCmp-01 – Organizacao](#dcmp-01--organizacao)
+- [DCmp-02 – Competencias](#dcmp-02--competencias)
 - [DCmp-03 – Feedback](#dcmp-03--feedback)
-- [DCmp-04 – Avaliação](#dcmp-04--avaliação)
+- [DCmp-04 – Avaliacao](#dcmp-04--avaliacao)
 - [DCmp-05 – Desenvolvimento](#dcmp-05--desenvolvimento)
-- [DCmp-06 – Análise](#dcmp-06--análise)
+- [DCmp-06 – Analise](#dcmp-06--analise)
 - [DCmp-07 – Privacidade](#dcmp-07--privacidade)
-- [DCmp-08 – Notificação](#dcmp-08--notificação)
+- [DCmp-08 – Notificacao](#dcmp-08--notificacao)
 - [DCmp-09 – Compartilhado](#dcmp-09--compartilhado)
 
 ## Convenções e escopo
 
-Cada figura detalha um pacote do DPac-02 e está implantada no único artefato `API REST e rotinas (JAR Spring Boot 3)` do DImp-01. As dependências entre módulos atravessam somente interfaces de serviços da camada `aplicacao`; persistência não atravessa fronteiras. As setas para banco indicam os componentes que dependem do esquema, não propriedade física do servidor. `analise` é somente leitura e não possui esquema próprio.
+Cada diagrama mostra componentes de um pacote do DPac-02; todos pertencem ao JAR Spring Boot 3 implantado no DImp-01. Os pacotes de negócio dependem de `organizacao` para consultar colaboradores, hierarquia e perfis, e usam `compartilhado` para contratos e mecanismos transversais. Dependências entre módulos usam apenas serviços da camada de aplicação; nenhum pacote acessa repositórios ou tabelas de outro pacote.
 
-No PlantUML, interfaces fornecidas são conectadas ao componente que as implementa; conexões tracejadas indicam dependência requerida. Interfaces transversais `Auditoria`, `Notificador`, `DadosDoTitular` e `ConsultaCiclo` são declaradas por `compartilhado` e implementadas pelos módulos indicados no DPac-02. Sistemas externos dentro desta versão: serviço de e-mail via SMTP com TLS (DCmp-08) e canal de denúncias como URL HTTPS configurada em `organizacao`, aberta pelo navegador sem troca de dados com o backend (DCmp-01), conforme ADR-13. A agenda corporativa está fora do escopo.
+As setas tracejadas para interfaces indicam contratos requeridos; a ligação sólida da interface a um componente indica implementação. As interfaces `Auditoria`, `Notificador`, `DadosDoTitular` e `ConsultaCiclo` são declaradas por `compartilhado` e implementadas pelos módulos apontados nas tabelas abaixo. `analise` é somente leitura e não possui esquema próprio.
+
+Os únicos sistemas externos nesta versão são o serviço de e-mail, integrado por SMTP com TLS (DCmp-08), e o canal de denúncias, aberto pelo navegador por link HTTPS, sem chamada do backend (DCmp-01). A agenda corporativa está fora do escopo (ADR-13).
 
 ## DCmp – Diagramas por pacote
 
@@ -38,47 +40,51 @@ No PlantUML, interfaces fornecidas são conectadas ao componente que as implemen
 | Identificador | `DCmp-01` |
 | Título | Componentes do pacote `trilha.organizacao` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `organizacao` |
+| Propósito | Autenticação e autorização de sessão; execução de cadastros, hierarquia e importação CSV. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-07, ADR-09; RF-001 a RF-005, RF-002, UC-01, UC-02; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-07, ADR-09, ADR-13; UC-01, UC-02; RF-001, RF-002, RF-003, RF-064; RN-009; DPac-02, DImp-01 |
 | Fonte | [`DCmp-01_Organizacao.puml`](DCmp-01_Organizacao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 1 – Componentes do pacote `organizacao` (DCmp-01).**
 
 ![DCmp-01 – Componentes do pacote organizacao](img/DCmp-01_Organizacao.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Autenticação, usuários, hierarquia e importação CSV. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Autentica usuários; administra colaboradores, cargos, equipes, hierarquia, perfis, importação CSV e configuração da organização. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API organizacao` | Valida formato HTTP, converte DTOs e delega autenticação e operações de organização à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `AutenticacaoService` (Componente de aplicação) | Valida credenciais e segundo fator; cria a sessão autenticada. | `trilha` |
+| `OrganizacaoService` (Componente de aplicação) | Mantém colaboradores, cargos, equipes, hierarquia, perfis, importações e configuração. | `trilha` |
+| `ConfiguracaoOrganizacao` (configuração consumida pela SPA) | Guarda a URL do canal de denúncias para que o cliente abra o link HTTPS; não inicia chamadas do backend ao canal. | `trilha` |
+| `Repositorios de organizacao` (Componente de persistência) | Lê e grava as entidades do pacote. | `trilha` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `AuthService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| `OrganizacaoService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Colaborador, PerfilColaborador, Cargo, Equipe, ImportacaoCadastro, ConfiguracaoOrganizacao | `trilha` |
+| Fornecida | `OrganizacaoService` | API interna usada pelos módulos para consultar e administrar estrutura, colaboradores e perfis. | `OrganizacaoService` |
+| Fornecida | `DadosDoTitular` | Exporta, anonimiza ou elimina os dados de organização sob responsabilidade do pacote. | `DadosDoTitularService` |
+| Requerida | `Auditoria` | Registra alterações de cadastro, importação e configuração. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- O endereço do canal de denúncias é configuração consumida pela SPA; a navegação HTTPS é feita pelo navegador e não há chamada ao backend.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-07, ADR-09 | Componentes, fronteiras e interfaces do pacote |
-| RF-001 a RF-005, RF-002, UC-01, UC-02 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Cadastro, acesso e importação | `AuthService`, `OrganizacaoService`, `ConfiguracaoOrganizacao` e contrato `DadosDoTitular`. |
 
 ### DCmp-02 – Competências
 
@@ -87,46 +93,50 @@ Autenticação, usuários, hierarquia e importação CSV. O pacote é parte do m
 | Identificador | `DCmp-02` |
 | Título | Componentes do pacote `trilha.competencias` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `competencias` |
+| Propósito | Operações de consulta e manutenção do catálogo e dos questionários. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-01, ADR-09; UC-03 a UC-05; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-01, ADR-09; UC-03 a UC-05; RF-005 a RF-009; DPac-02, DImp-01 |
 | Fonte | [`DCmp-02_Competencias.puml`](DCmp-02_Competencias.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 2 – Componentes do pacote `competencias` (DCmp-02).**
 
 ![DCmp-02 – Componentes do pacote competencias](img/DCmp-02_Competencias.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Catálogo de competências, níveis e questionários. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Mantém o catálogo de competências, sua associação a cargos e pessoas e os questionários e perguntas usados nas avaliações. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API competencias` | Valida requisições e delega operações de competências e questionários à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `CompetenciaService` (Componente de aplicação) | Mantém competências, associações e questionários. | `trilha` |
+| `Repositorios de competencias` (Componente de persistência) | Lê e grava entidades do catálogo e dos questionários. | `trilha` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `CompetenciaService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Competencia, CargoCompetencia, CompetenciaAtribuida, Questionario, Pergunta | `trilha` |
+| Fornecida | `CompetenciaService` | Consulta e manutenção de competências e questionários por outros módulos. | `CompetenciaService` |
+| Fornecida | `DadosDoTitular` | Atende pedidos de exportação, anonimização e eliminação dos dados atribuídos a pessoas. | `DadosDoTitularService` |
+| Requerida | `OrganizacaoService` | Consulta cargos, colaboradores e perfis para validar atribuições. | `organizacao` |
+| Requerida | `Auditoria` | Registra alterações no catálogo e nas atribuições. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- A interface requerida `OrganizacaoService` corresponde à dependência `competencias → organizacao` do DPac-02.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-01, ADR-09 | Componentes, fronteiras e interfaces do pacote |
-| UC-03 a UC-05 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Catálogo e questionários | `CompetenciaService`, repositórios e contratos `OrganizacaoService`/`DadosDoTitular`. |
 
 ### DCmp-03 – Feedback
 
@@ -135,46 +145,53 @@ Catálogo de competências, níveis e questionários. O pacote é parte do monó
 | Identificador | `DCmp-03` |
 | Título | Componentes do pacote `trilha.feedback` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `feedback` |
+| Propósito | Recebe comandos da API, aplica visibilidade e regras de negócio, e coordena persistência e integrações por interfaces. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-01, ADR-06, ADR-09, ADR-10; UC-06 a UC-12; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-01, ADR-06, ADR-09, ADR-10; UC-06 a UC-12; RF-011 a RF-021, RF-031, RF-034, RF-037 a RF-039; DPac-02, DImp-01 |
 | Fonte | [`DCmp-03_Feedback.puml`](DCmp-03_Feedback.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 3 – Componentes do pacote `feedback` (DCmp-03).**
 
 ![DCmp-03 – Componentes do pacote feedback](img/DCmp-03_Feedback.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Fatos, feedbacks, solicitações, sessões e histórico. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Registra fatos e feedbacks, versões e réplicas; gerencia solicitações, sessões e regras de visibilidade. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API feedback` | Recebe comandos e consultas de feedback, valida DTOs e delega as regras à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `FeedbackService` (Componente de aplicação) | Executa fluxos de fatos, feedbacks, réplicas, pedidos e sessões. | `trilha` |
+| `Repositorios de feedback` (Componente de persistência) | Lê e grava entidades e vínculos do pacote. | `trilha` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `FeedbackService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Fato, Feedback, VersaoFeedback, FeedbackFato, FeedbackCompetencia, MembroFeedbackEquipe, DestinatarioVisibilidade, DisponibilidadeAgenda, TermoOfensivo, Replica, SolicitacaoFeedback, DestinatarioSolicitacao, SessaoFeedback, ParticipanteSessao | `trilha` |
+| Fornecida | `FeedbackService` | Serviços públicos de fatos, feedbacks, solicitações e sessões. | `FeedbackService` |
+| Fornecida | `DadosDoTitular` | Atende direitos do titular sobre fatos, feedbacks, pedidos e sessões. | `DadosDoTitularService` |
+| Requerida | `OrganizacaoService` | Consulta pessoas, hierarquia e perfis para escopo e autorização. | `organizacao` |
+| Requerida | `CompetenciaService` | Consulta competências vinculadas a fatos e feedbacks. | `competencias` |
+| Requerida | `ConsultaCiclo` | Lista e valida ciclos elegíveis para feedback formal. | `avaliacao, via contrato de compartilhado` |
+| Requerida | `VinculoConfidencialService` | Grava o vínculo de feedback confidencial sem expor a identidade no conteúdo. | `privacidade` |
+| Requerida | `Notificador` | Solicita notificações e lembretes de sessões e pedidos. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- O conteúdo de feedback confidencial/anônimo não é associado a identidade nos registros técnicos (ADR-10). O vínculo confidencial é delegado a `privacidade`.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-01, ADR-06, ADR-09, ADR-10 | Componentes, fronteiras e interfaces do pacote |
-| UC-06 a UC-12 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Feedback e confidencialidade | `FeedbackService`, `VinculoConfidencialService` e contratos de organização, competências, ciclo, auditoria e notificação. |
 
 ### DCmp-04 – Avaliação
 
@@ -183,47 +200,56 @@ Fatos, feedbacks, solicitações, sessões e histórico. O pacote é parte do mo
 | Identificador | `DCmp-04` |
 | Título | Componentes do pacote `trilha.avaliacao` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `avaliacao` |
+| Propósito | Coordena os fluxos de avaliação e expõe a consulta de ciclo sem criar dependência cíclica. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-01, ADR-09, ADR-10; UC-13 a UC-17; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-01, ADR-05, ADR-06, ADR-09, ADR-10; UC-13 a UC-17; RF-022 a RF-035; DPac-02, DImp-01 |
 | Fonte | [`DCmp-04_Avaliacao.puml`](DCmp-04_Avaliacao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 4 – Componentes do pacote `avaliacao` (DCmp-04).**
 
 ![DCmp-04 – Componentes do pacote avaliacao](img/DCmp-04_Avaliacao.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Ciclos, convites, respostas, consolidação e moderação. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Planeja e acompanha ciclos, convites, respostas, consolidação e moderação; implementa a consulta de ciclos usada pelo feedback. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API avaliacao` | Recebe comandos e consultas do ciclo, valida DTOs e delega a execução da avaliação à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `AvaliacaoService` (Componente de aplicação) | Planeja ciclos, emite convites, recebe respostas, consolida resultados e modera respostas. | `trilha` |
+| `Repositorios de avaliacao` (Componente de persistência) | Lê e grava ciclos, convites, respostas e resultados consolidados. | `trilha` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `AvaliacaoService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| `ConsultaCiclo` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: CicloAvaliacao, AvaliadoCiclo, CicloCompetencia, ObjetivoCiclo, ModalidadeCiclo, ConviteAvaliacao, RespostaAvaliacao, ItemResposta, ResultadoConsolidado | `trilha` |
+| Fornecida | `AvaliacaoService` | Serviços públicos para ciclos, convites, respostas e consolidação. | `AvaliacaoService` |
+| Fornecida | `ConsultaCiclo` | Consulta ciclos e objetivos elegíveis para o feedback formal. | `feedback, contrato declarado em compartilhado` |
+| Fornecida | `DadosDoTitular` | Atende pedidos sobre dados de avaliação sob responsabilidade do pacote. | `DadosDoTitularService` |
+| Requerida | `OrganizacaoService` | Valida organização, hierarquia, participantes e perfis. | `organizacao` |
+| Requerida | `DesenvolvimentoService` | Cria indicadores dos objetivos e agenda check-ins do ciclo. | `desenvolvimento` |
+| Requerida | `FeedbackService` | Consulta fatos e feedbacks do período durante a resposta à avaliação. | `feedback` |
+| Requerida | `CompetenciaService` | Consulta competências e questionários do ciclo. | `competencias` |
+| Requerida | `VinculoConfidencialService` | Grava ou consulta o vínculo das respostas confidenciais. | `privacidade` |
+| Requerida | `Auditoria` | Registra ações auditáveis do ciclo. | `compartilhado` |
+| Requerida | `Notificador` | Solicita convites e lembretes. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- O acesso ao vínculo confidencial é feito pelo serviço de `privacidade`; somente o componente de vínculo usa `app_confidencial` e `K_vinculo`.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-01, ADR-09, ADR-10 | Componentes, fronteiras e interfaces do pacote |
-| UC-13 a UC-17 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Ciclos, respostas e consolidação | `AvaliacaoService`, interface fornecida `ConsultaCiclo` e interfaces requeridas listadas acima. |
 
 ### DCmp-05 – Desenvolvimento
 
@@ -232,46 +258,53 @@ Ciclos, convites, respostas, consolidação e moderação. O pacote é parte do 
 | Identificador | `DCmp-05` |
 | Título | Componentes do pacote `trilha.desenvolvimento` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `desenvolvimento` |
+| Propósito | Executa operações de desenvolvimento e coordena avisos associados a prazos. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-01, ADR-06, ADR-09; UC-18 a UC-21; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-01, ADR-06, ADR-09; UC-18 a UC-21; RF-023, RF-036, RF-041 a RF-047; DPac-02, DImp-01 |
 | Fonte | [`DCmp-05_Desenvolvimento.puml`](DCmp-05_Desenvolvimento.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 5 – Componentes do pacote `desenvolvimento` (DCmp-05).**
 
 ![DCmp-05 – Componentes do pacote desenvolvimento](img/DCmp-05_Desenvolvimento.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Planos de ação, metas, check-ins, indicadores e prazos. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Mantém metas, indicadores e medições, configura check-ins e acompanha planos de ação. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API desenvolvimento` | Recebe comandos e consultas de metas, indicadores, check-ins e planos e os delega à aplicação. | Sem acesso direto ao banco; delega à aplicação |
+| `DesenvolvimentoService` (Componente de aplicação) | Mantém metas, indicadores, check-ins e planos de ação. | `trilha` |
+| `Repositorios de desenvolvimento` (Componente de persistência) | Lê e grava entidades e medições do pacote. | `trilha` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `DesenvolvimentoService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Meta, Indicador, MedicaoIndicador, ConfiguracaoCheckIn, CheckIn, CheckInMeta, CheckInPlano, PlanoAcao, AcaoPlano, PontoMonitoramento | `trilha` |
+| Fornecida | `DesenvolvimentoService` | Serviços públicos de metas, indicadores, check-ins e planos. | `DesenvolvimentoService` |
+| Fornecida | `DadosDoTitular` | Atende pedidos sobre metas, medições, check-ins e planos. | `DadosDoTitularService` |
+| Requerida | `OrganizacaoService` | Valida colaboradores, equipes, hierarquia e perfis. | `organizacao` |
+| Requerida | `FeedbackService` | Obtém feedback construtivo que pode originar plano de ação. | `feedback` |
+| Requerida | `CompetenciaService` | Consulta competências opcionais associadas a metas. | `competencias` |
+| Requerida | `Auditoria` | Registra alterações auditáveis. | `compartilhado` |
+| Requerida | `Notificador` | Solicita lembretes de check-ins e planos. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- A rotina que identifica prazos fica no módulo dono da informação; este pacote solicita o envio pelo contrato `Notificador`.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-01, ADR-06, ADR-09 | Componentes, fronteiras e interfaces do pacote |
-| UC-18 a UC-21 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Metas, indicadores e check-ins | `DesenvolvimentoService`, repositórios e contratos de organização, feedback, competências, auditoria e notificação. |
 
 ### DCmp-06 – Análise
 
@@ -280,46 +313,52 @@ Planos de ação, metas, check-ins, indicadores e prazos. O pacote é parte do m
 | Identificador | `DCmp-06` |
 | Título | Componentes do pacote `trilha.analise` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `analise` |
+| Propósito | Agrega leituras para consultas sem escrever em tabelas do domínio. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-01, ADR-09, RNF-020; UC-22 a UC-24; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-01, ADR-09; RNF-020; UC-22 a UC-24; RF-048 a RF-052; DPac-02, DImp-01 |
 | Fonte | [`DCmp-06_Analise.puml`](DCmp-06_Analise.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 6 – Componentes do pacote `analise` (DCmp-06).**
 
 ![DCmp-06 – Componentes do pacote analise](img/DCmp-06_Analise.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Consultas agregadas para painéis e histórico, sem escrita própria. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Produz histórico, painéis individuais, de equipe e de organização e exportações. Não mantém dados próprios: lê os módulos de origem. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API analise` | Expõe consultas de painéis, histórico e exportação; não oferece operações de escrita de domínio. | Sem acesso direto ao banco; delega à aplicação |
+| `AnaliseService` (Componente de aplicação) | Monta painéis, tendências, histórico e exportações com dados dos módulos de origem. | `Sem esquema próprio; somente leitura via serviços` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `AnaliseService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `—` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Nenhuma; leitura dos módulos de origem | `—` |
+| Fornecida | `AnaliseService` | Consultas públicas de painéis, histórico e exportação. | `AnaliseService` |
+| Requerida | `OrganizacaoService` | Resolve escopo de equipe/organização e permissões do usuário. | `organizacao` |
+| Requerida | `AvaliacaoService` | Lê resultados consolidados de ciclos. | `avaliacao` |
+| Requerida | `DesenvolvimentoService` | Lê metas, indicadores, medições e planos. | `desenvolvimento` |
+| Requerida | `FeedbackService` | Lê histórico de feedbacks recebidos e enviados. | `feedback` |
+| Requerida | `CompetenciaService` | Lê nomes e dados de competências para as consultas. | `competencias` |
+| Requerida | `Auditoria` | Registra consultas e exportações conforme as regras de acesso. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `—`. Nenhum esquema próprio; as leituras são feitas pelas interfaces de consulta dos módulos de origem.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- O pacote é exclusivamente de leitura e não tem repositório nem seta para banco; as quatro consultas de domínio usam interfaces dos módulos de origem.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-01, ADR-09, RNF-020 | Componentes, fronteiras e interfaces do pacote |
-| UC-22 a UC-24 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Painéis, histórico e exportação | `AnaliseService` e consultas somente leitura dos quatro módulos de origem, com escopo de organização. |
 
 ### DCmp-07 – Privacidade
 
@@ -328,49 +367,56 @@ Consultas agregadas para painéis e histórico, sem escrita própria. O pacote �
 | Identificador | `DCmp-07` |
 | Título | Componentes do pacote `trilha.privacidade` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `privacidade` |
+| Propósito | Coordena solicitações de titulares; fornece as interfaces transversais de auditoria e de dados do titular; isola a leitura do vínculo. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-05, ADR-10, ADR-11, ADR-12; UC-25 a UC-30; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-05, ADR-09, ADR-10, ADR-11, ADR-12; UC-25 a UC-30; RF-053 a RF-063; DPac-02, DImp-01 |
 | Fonte | [`DCmp-07_Privacidade.puml`](DCmp-07_Privacidade.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 7 – Componentes do pacote `privacidade` (DCmp-07).**
 
 ![DCmp-07 – Componentes do pacote privacidade](img/DCmp-07_Privacidade.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Consentimentos, direitos do titular, retenção, auditoria e vínculo confidencial. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Gerencia inventário, consentimentos, direitos, retenção, incidentes, auditoria e vínculo confidencial. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API privacidade` | Expõe os endpoints de privacidade e delega solicitações à aplicação, sem devolver o vínculo fora das regras autorizadas. | Sem acesso direto ao banco; delega à aplicação |
+| `PrivacidadeService` (Componente de aplicação) | Gerencia consentimentos, direitos do titular, retenção e incidentes. | `trilha (papel app)` |
+| `AuditoriaService` (Componente de aplicação) | Grava e consulta a trilha de auditoria; implementa `Auditoria`. | `auditoria (papel app: INSERT/SELECT)` |
+| `DadosDoTitularService` (Componente de aplicação) | Coordena as operações de exportação, anonimização e eliminação nos módulos; implementa `DadosDoTitular`. | `Sem persistência própria` |
+| `VinculoConfidencialService` (Componente confidencial) | Criptografa, grava e consulta vínculos; única unidade que recebe `K_vinculo`. | `confidencial (papel app_confidencial)` |
+| `Repositorios de privacidade` (Componentes de persistência) | Acessam consentimentos, solicitações, incidentes e auditoria. | `trilha/auditoria; nunca confidencial` |
+| `RepositorioVinculoConfidencial` (Componente de persistência confidencial) | Acessa exclusivamente a entidade `VinculoConfidencial`. | `confidencial (papel app_confidencial)` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `PrivacidadeService` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha, auditoria, confidencial` |
-| `Auditoria` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha, auditoria, confidencial` |
-| `DadosDoTitular` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha, auditoria, confidencial` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: SolicitacaoTitular, Consentimento, RegistroAuditoria, VinculoConfidencial | `trilha, auditoria, confidencial` |
-| `VinculoConfidencial` | Componente confidencial | Único componente que obtém `K_vinculo` e usa `app_confidencial`; registra auditoria antes de revelar identidade | `confidencial` |
+| Fornecida | `PrivacidadeService` | Serviços de consentimento, direitos do titular, retenção e incidentes. | `PrivacidadeService` |
+| Fornecida | `VinculoConfidencialService` | Grava e consulta vínculos confidenciais com controle de autorização e auditoria. | `VinculoConfidencialService` |
+| Fornecida | `Auditoria` | Registra operações auditáveis e consultas ao vínculo antes de devolver qualquer dado. | `AuditoriaService → esquema auditoria; app com INSERT/SELECT` |
+| Fornecida | `DadosDoTitular` | Coordena pedidos de titulares com os módulos que guardam os dados. | `DadosDoTitularService; sem persistência própria` |
+| Requerida | `OrganizacaoService` | Valida perfis e escopo das solicitações e consultas. | `organizacao` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha, auditoria, confidencial`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- Somente `VinculoConfidencialService` usa o papel `app_confidencial` e recebe `K_vinculo`; as demais operações usam `app` em `trilha` ou `auditoria`.
+- A leitura da identidade requer autorização e auditoria prévia, conforme ADR-10.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-05, ADR-10, ADR-11, ADR-12 | Componentes, fronteiras e interfaces do pacote |
-| UC-25 a UC-30 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Direitos, auditoria e vínculo confidencial | Os componentes e papéis de banco são especificados na tabela de componentes e na interface acima. |
 
 ### DCmp-08 – Notificação
 
@@ -379,47 +425,52 @@ Consentimentos, direitos do titular, retenção, auditoria e vínculo confidenci
 | Identificador | `DCmp-08` |
 | Título | Componentes do pacote `trilha.notificacao` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `notificacao` |
+| Propósito | Implementa `Notificador`, aplica preferências e envia mensagens por adaptador SMTP. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-06, ADR-13; UC-31; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-06, ADR-13; UC-31; RF-026, RF-037, RF-040; DPac-02, DImp-01 |
 | Fonte | [`DCmp-08_Notificacao.puml`](DCmp-08_Notificacao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 8 – Componentes do pacote `notificacao` (DCmp-08).**
 
 ![DCmp-08 – Componentes do pacote notificacao](img/DCmp-08_Notificacao.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Notificações internas, preferências, caixa de saída e envio SMTP. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Mantém notificações internas e preferências, grava e processa a caixa de saída e envia e-mails. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `API notificacao` | Expõe a leitura de notificações e preferências; os pedidos de envio entram pelo contrato Notificador. | Sem acesso direto ao banco; delega à aplicação |
+| `NotificacaoService` (Componente de aplicação) | Cria e consulta notificações, aplica preferências e processa a caixa de saída. | `trilha (papel app)` |
+| `AdaptadorSMTP` (Adaptador de saída) | Entrega mensagens ao provedor contratado por SMTP com TLS; não envia conteúdo de feedback nem identidade do emissor. | `Sem persistência; lê a caixa de saída por NotificacaoService` |
+| `Repositorio de notificacoes` (Componente de persistência) | Lê e grava notificações, preferências e mensagens da caixa de saída. | `trilha (papel app)` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `Notificador` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Notificacao, PreferenciaNotificacao, SaidaEmail | `trilha` |
-| `AdaptadorSMTP` | Adaptador externo | Envia itens da caixa de saída por SMTP com TLS; e-mails não contêm conteúdo de feedback nem identidade do emissor | `trilha` |
+| Fornecida | `NotificacaoService` | Consulta de notificações e preferências exposta à API. | `NotificacaoService` |
+| Fornecida | `Notificador` | Aceita pedidos de aviso e lembrete dos módulos do domínio. | `NotificacaoService` |
+| Fornecida | `DadosDoTitular` | Atende pedidos sobre notificações e preferências. | `NotificacaoService` |
+| Requerida | `OrganizacaoService` | Resolve destinatários e preferências associadas aos colaboradores. | `organizacao` |
+| Requerida | `Auditoria` | Registra operações auditáveis de notificação. | `compartilhado` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- A ligação ao único sistema externo de backend é SMTP com TLS. O canal de denúncias é link aberto no navegador e não é dependência deste pacote.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-06, ADR-13 | Componentes, fronteiras e interfaces do pacote |
-| UC-31 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Notificações e envio de e-mail | `NotificacaoService` implementa `Notificador`; `AdaptadorSMTP` liga-se ao provedor por SMTP com TLS. |
 
 ### DCmp-09 – Compartilhado
 
@@ -428,71 +479,74 @@ Notificações internas, preferências, caixa de saída e envio SMTP. O pacote �
 | Identificador | `DCmp-09` |
 | Título | Componentes do pacote `trilha.compartilhado` |
 | Nível C4 · seção do PDF | N3 – Componentes · seção 5 |
-| Propósito | Mostrar os componentes, seus contratos, dependências e persistência de `compartilhado` |
+| Propósito | Suporte técnico compartilhado, sem lógica de negócio nem dependências de módulos de negócio. |
 | Público-alvo | Equipe de desenvolvimento e responsáveis pelos artefatos adjacentes |
 | Autora | Isadora Yasmim da Silva |
 | Revisora | Júlia de Souza Nascimento |
-| Referências | ADR-04, ADR-06, ADR-08, ADR-11; ADR-04, ADR-06, ADR-08, ADR-11; DPac-02, DImp-01, ADR-13 |
+| Referências | ADR-04, ADR-06, ADR-08, ADR-11; RNF-001, RNF-002, RNF-004, RNF-008; DPac-02, DImp-01 |
 | Fonte | [`DCmp-09_Compartilhado.puml`](DCmp-09_Compartilhado.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 9 – Componentes do pacote `compartilhado` (DCmp-09).**
 
 ![DCmp-09 – Componentes do pacote compartilhado](img/DCmp-09_Compartilhado.png)
 
-Fonte: elaborado pelo grupo (2026), com base no DPac-02 e nos ADR citados.
+Fonte: elaborado pelo grupo (2026).
 
 #### Descrição
 
-Segurança, sessão, CSRF, erros, criptografia K_dados e agendamento com trava. O pacote é parte do monólito modular implantado como JAR Spring Boot 3 no servidor de aplicação do DImp-01. Componentes de API recebem e devolvem DTOs; regras ficam na aplicação e domínio; acesso a dados fica restrito ao repositório do pacote.
+Oferece mecanismos transversais de segurança, sessão e CSRF, tratamento de erros, criptografia com `K_dados` e agendamento com trava. Declara os contratos transversais sem implementá-los. O pacote está implantado dentro do mesmo JAR do DImp-01.
 
-#### Elementos
+#### Componentes
 
-| Componente ou interface | Tipo | Responsabilidade ou contrato | Persistência |
+| Componente | Responsabilidade | Persistência |
+|---|---|---|
+| `SegurancaSessaoCsrf` (Componente transversal) | Valida sessão no servidor e proteção CSRF nas chamadas da API. | `sessões HTTP em trilha (biblioteca Spring Session)` |
+| `TratamentoErros` (Componente transversal) | Converte falhas em respostas Problem Details sem expor dados internos. | `Sem persistência` |
+| `CriptografiaCampos` (Componente transversal) | Cifra campos sensíveis com `K_dados`; não recebe `K_vinculo`. | `Sem persistência` |
+| `AgendadorComTrava` (Componente transversal) | Executa rotinas Spring e obtém trava no banco para evitar execução concorrente entre instâncias. | `trava técnica em trilha` |
+| `Auditoria, Notificador, DadosDoTitular, ConsultaCiclo` (Interfaces declaradas) | Contratos para dependências inversas; os módulos indicados no DPac-02 implementam as interfaces. | `Sem persistência` |
+
+#### Interfaces
+
+| Direção | Interface | Contrato neste pacote | Implementação/fornecedor |
 |---|---|---|---|
-| `Auditoria` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| `Notificador` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| `DadosDoTitular` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| `ConsultaCiclo (contratos)` | Componente de aplicação | Implementa serviços públicos do pacote conforme a responsabilidade descrita | `trilha` |
-| Repositórios e domínio | Componentes internos | Persistem e aplicam regras às entidades: Sessao HTTP e trava de agendador (tabelas técnicas) | `trilha` |
-| `AgendadorComTrava` | Componente interno | Executa rotinas Spring com trava no banco para apenas uma instância por rotina | `trilha` (tabelas técnicas) |
-| Interfaces transversais | Contratos | `Auditoria`, `Notificador`, `DadosDoTitular` e `ConsultaCiclo`; compartilhado declara contratos, módulos aplicáveis implementam | — |
+| Declarada | `Auditoria` | Contrato de registro usado pelos módulos; implementado por `privacidade`. | `—` |
+| Declarada | `Notificador` | Contrato de notificações e lembretes; implementado por `notificacao`. | `—` |
+| Declarada | `DadosDoTitular` | Contrato de exportação, anonimização e eliminação; implementado pelos módulos com dados pessoais. | `—` |
+| Declarada | `ConsultaCiclo` | Contrato de consulta de ciclos usado por `feedback`; implementado por `avaliacao`. | `—` |
 
 #### Decisões e observações
 
-- Dependências de pacote seguem a Tabela 3 do DPac-02; os componentes não acessam repositórios nem tabelas de outro módulo.
-- Esquema usado: `trilha`. Acesso por JDBC/TLS com o papel `app`.
-- O canal de denúncias aparece em DCmp-01 como destino configurado, mas o link HTTPS é aberto pelo navegador, sem chamada nem troca de dados com o backend. O serviço de e-mail aparece em DCmp-08, ligado por SMTP com TLS.
-- Dados ou operações de avaliação/feedback que preservam identidade são isolados conforme ADR-10; nenhum registro técnico associa usuário ao conteúdo de resposta.
+- `compartilhado` declara interfaces, mas não oferece suas implementações. Não tem API de negócio nem componente de repositório próprio.
+- A tabela física contém apenas sessões e trava técnica, no esquema `trilha` com papel `app`.
 
 #### Rastreabilidade
 
-| Requisito ou decisão | Elemento do diagrama |
+| Elementos relacionados | Aplicação |
 |---|---|
-| ADR-04, ADR-06, ADR-08, ADR-11 | Componentes, fronteiras e interfaces do pacote |
-| ADR-04, ADR-06, ADR-08, ADR-11 | Serviços públicos e repositórios do módulo |
-| ADR-05 | Componentes que acessam persistência ligados ao esquema e papel correspondente |
-| ADR-13 | Serviço de e-mail por SMTP com TLS (DCmp-08); canal de denúncias por link HTTPS aberto pelo navegador (DCmp-01) |
+| Mecanismos técnicos e contratos | Os quatro componentes técnicos e as quatro interfaces declaradas estão enumerados acima. |
 
 ## Consistência com DImp-01 e DPac-02
 
 | Verificação | Tratamento |
 |---|---|
-| Um DCmp por pacote do backend com componentes | DCmp-01 a DCmp-09 correspondem à Tabela 5 do DPac-02 |
-| Implantação | Todos os componentes pertencem ao JAR Spring Boot 3 no servidor de aplicação do DImp-01 |
-| Banco | Esquemas `trilha`, `auditoria` e `confidencial` correspondem aos esquemas no PostgreSQL 17 do DImp-01; DCmp-07 isola `app_confidencial` |
-| Sistemas externos | SMTP com TLS em DCmp-08; canal de denúncias HTTPS é aberto pelo navegador, fora do backend; agenda corporativa fora desta versão |
-| Componentes exibidos no DImp | O DImp implanta o JAR que contém os módulos DCmp-01 a DCmp-09; ver nota de correspondência no DImp-01 |
+| Um DCmp por pacote do backend | DCmp-01 a DCmp-09 correspondem à Tabela 5 do DPac-02 |
+| Implantação | Todos os componentes pertencem ao JAR Spring Boot 3 do DImp-01 |
+| Persistência | Os componentes de análise não têm esquema; `privacidade` separa `trilha`, `auditoria` e `confidencial`; `compartilhado` acessa apenas tabelas técnicas em `trilha` |
+| Interfaces transversais | `compartilhado` apenas declara as quatro interfaces; implementação e consumo seguem a regra 4 do DPac-02 |
+| Sistemas externos | SMTP com TLS em DCmp-08; canal de denúncias por link HTTPS aberto pelo navegador em DCmp-01; sem agenda corporativa |
 
 ## Referências
 
 - [Guia de padrões da arquitetura](../../Padroes.md) (#79).
-- [Decisões arquiteturais e stack](../../Decisoes_Arquiteturais.md) (#80): ADR-01, ADR-04 a ADR-13.
+- [Decisões arquiteturais e stack](../../Decisoes_Arquiteturais.md) (#80).
 - [DImp-01 – Implantação](../n1-contexto/DImp-01_Implantacao.md) (#87).
-- [DPac-02 – Módulos de negócio](../n2-containers/DPac_Pacotes.md) (#90), especialmente as regras de dependência e as Tabelas 3, 5 e 6.
+- [DPac-02 – Módulos de negócio](../n2-containers/DPac_Pacotes.md) (#90), Tabelas 2, 3, 5 e 6, regras 1 a 6.
 
 ## Histórico de revisões
 
 | Versão | Data | Autora | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Isadora Yasmim da Silva | Versão inicial dos DCmp-01 a DCmp-09 (issue #97) |
+| 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Correções solicitadas na revisão da PR #136: dependências, interfaces, responsabilidades e persistência por componente |

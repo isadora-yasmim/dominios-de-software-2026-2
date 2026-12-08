@@ -9,6 +9,8 @@ package "trilha.desenvolvimento" {
   component "Repositórios\nMeta, Indicador, MedicaoIndicador, CheckIn, PlanoAcao, AcaoPlano" as REPO
   API --> APP : DTOs / comandos
   APP --> REPO : persistência
+  interface "DesenvolvimentoService" as I_DEV
+  APP - I_DEV : fornece servicos de desenvolvimento
   interface "Auditoria" as AUD
   APP ..> AUD : requer registro de auditoria
   interface "DadosDoTitular" as TITULAR

@@ -5,11 +5,27 @@ top to bottom direction
 skinparam componentStyle uml2
 package "trilha.analise" {
   component "API analise" as API
-  component "Aplicação e domínio\nAnaliseService" as APP
-  component "Repositórios\nLeitura dos módulos de origem; sem entidades próprias" as REPO
-  API --> APP : DTOs / comandos
-  APP --> REPO : persistência
+  component "AnaliseService" as APP
+  API --> APP : DTOs / consultas
+  interface "AnaliseService" as I_ANALISE
+  APP - I_ANALISE : fornece consultas de analise
+  interface "Auditoria" as AUD
+  interface "OrganizacaoService" as ORG
+  interface "AvaliacaoService" as AVAL
+  interface "DesenvolvimentoService" as DEV
+  interface "FeedbackService" as FEEDBACK
+  interface "CompetenciaService" as COMP
+  APP ..> AUD : registra exportacoes e acessos
+  APP ..> ORG : aplica escopo e perfis
+  APP ..> AVAL : consulta resultados consolidados
+  APP ..> DEV : consulta metas e indicadores
+  APP ..> FEEDBACK : consulta historico de feedbacks
+  APP ..> COMP : consulta nomes de competencias
 }
+note bottom of APP
+  Somente leitura. Sem repositorios nem esquema proprio;
+  acessa os dados pelos servicos dos modulos de origem.
+end note
 legend right
   |= Símbolo |= Significado |
   |<#FFFFFF> | Componente do backend |

@@ -12,6 +12,10 @@ package "trilha.privacidade" {
   component "VinculoConfidencialService" as VINC <<confidencial>>
   component "Repositorios do dominio\nSolicitacaoTitular, Consentimento,\nRegistroAuditoria" as REPO
   component "RepositorioVinculoConfidencial" as VINC_REPO <<confidencial>>
+  interface "PrivacidadeService" as I_PRIV
+  interface "VinculoConfidencialService" as I_VINC <<confidencial>>
+  PRIV - I_PRIV
+  VINC - I_VINC
   interface "Auditoria" as I_AUD
   interface "DadosDoTitular" as I_TITULAR
 

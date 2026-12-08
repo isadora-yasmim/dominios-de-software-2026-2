@@ -5,17 +5,21 @@ top to bottom direction
 skinparam componentStyle uml2
 package "trilha.competencias" {
   component "API competencias" as API
-  component "Aplicação e domínio\nCompetenciaService" as APP
-  component "Repositórios\nCompetencia, CargoCompetencia, CompetenciaAtribuida, Questionario, Pergunta" as REPO
+  component "CompetenciaService" as APP
+  component "Repositorios de competencias e questionarios" as REPO
   API --> APP : DTOs / comandos
-  APP --> REPO : persistência
+  APP --> REPO : persistencia
+  interface "CompetenciaService" as I_COMP
+  APP - I_COMP : fornece servicos de competencias
   interface "Auditoria" as AUD
-  APP ..> AUD : requer registro de auditoria
   interface "DadosDoTitular" as TITULAR
-  APP - TITULAR : exporta, anonimiza ou elimina dados
+  interface "OrganizacaoService" as ORGANIZACAO
+  APP ..> AUD : requer registro de auditoria
+  APP - TITULAR : implementa exportacao e eliminacao
+  APP ..> ORGANIZACAO : consulta cargos e perfis
 }
-database "PostgreSQL 17\nesquema trilha" as DB_trilha
-REPO --> DB_trilha : JDBC/TLS; papel app
+database "PostgreSQL 17\nesquema trilha" as DB
+REPO --> DB : JDBC/TLS; papel app
 legend right
   |= Símbolo |= Significado |
   |<#FFFFFF> | Componente do backend |

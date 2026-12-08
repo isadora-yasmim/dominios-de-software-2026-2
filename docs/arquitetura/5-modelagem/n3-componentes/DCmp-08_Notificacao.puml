@@ -5,20 +5,26 @@ top to bottom direction
 skinparam componentStyle uml2
 package "trilha.notificacao" {
   component "API notificacao" as API
-  component "Aplicação e domínio\nNotificacaoService\nAdaptadorSMTP" as APP
-  component "Repositórios\nNotificacao, PreferenciaNotificacao, SaidaEmail" as REPO
-  API --> APP : DTOs / comandos
-  APP --> REPO : persistência
-  interface "Auditoria" as AUD
-  APP ..> AUD : requer registro de auditoria
-  interface "DadosDoTitular" as TITULAR
-  APP - TITULAR : exporta, anonimiza ou elimina dados
+  component "NotificacaoService" as APP
   component "AdaptadorSMTP" as SMTP_ADAPTER
-  APP --> SMTP_ADAPTER : envia caixa de saída
+  component "Repositorio de notificacoes e caixa de saida" as REPO
+  interface "NotificacaoService" as I_NOTIF
+  APP - I_NOTIF : fornece consulta de notificacoes
+  interface "Auditoria" as AUD
+  interface "DadosDoTitular" as TITULAR
+  interface "Notificador" as NOT
+  interface "OrganizacaoService" as ORG
+  API --> APP : DTOs / consultas
+  APP --> REPO : preferencias e caixa de saida
+  APP --> SMTP_ADAPTER : entrega pendencias
+  APP ..> AUD : registra operacoes
+  APP - TITULAR : implementa exportacao e eliminacao
+  APP - NOT : implementa envio de notificacoes
+  APP ..> ORG : consulta destinatarios e perfis
 }
-database "PostgreSQL 17\nesquema trilha" as DB_trilha
-REPO --> DB_trilha : JDBC/TLS; papel app
-node "Serviço de e-mail (externo)" as EMAIL <<externo>>
+database "PostgreSQL 17\nesquema trilha" as DB
+REPO --> DB : JDBC/TLS; papel app
+node "Servico de e-mail (externo)" as EMAIL <<externo>>
 SMTP_ADAPTER --> EMAIL : SMTP com TLS
 legend right
   |= Símbolo |= Significado |

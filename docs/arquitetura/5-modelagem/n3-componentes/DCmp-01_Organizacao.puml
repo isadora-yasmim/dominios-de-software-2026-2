@@ -9,6 +9,8 @@ package "trilha.organizacao" {
   component "Repositórios\nColaborador, PerfilColaborador, Cargo, Equipe, ImportacaoCadastro, ConfiguracaoOrganizacao" as REPO
   API --> APP : DTOs / comandos
   APP --> REPO : persistência
+  interface "OrganizacaoService" as I_ORG
+  APP - I_ORG : fornece servicos de organizacao
   interface "Auditoria" as AUD
   APP ..> AUD : requer registro de auditoria
   interface "DadosDoTitular" as TITULAR
@@ -16,12 +18,12 @@ package "trilha.organizacao" {
 }
 database "PostgreSQL 17\nesquema trilha" as DB_trilha
 REPO --> DB_trilha : JDBC/TLS; papel app
-component "ConfiguracaoOrganizacao" as CONFIG
+artifact "URL configurada do canal" as URL_DENUNCIA
 node "Canal de denúncias (externo)" as DENUNCIA <<externo>>
-CONFIG ..> DENUNCIA : URL configurada; acesso pelo navegador via HTTPS
+URL_DENUNCIA ..> DENUNCIA : navegador abre link HTTPS
 note right of DENUNCIA
 Não há chamada do backend nem troca de dados.
-A interface abre o link no navegador.
+A SPA abre o link no navegador.
 end note
 legend right
   |= Símbolo |= Significado |
