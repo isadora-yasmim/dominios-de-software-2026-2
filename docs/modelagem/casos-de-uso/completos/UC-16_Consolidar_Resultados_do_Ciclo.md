@@ -44,7 +44,7 @@ Não tem ator próprio: é executado pelo **Sistema** a pedido do Gestor ou do R
 
 ## 7. Cenário de sucesso principal
 
-1. O Sistema reúne as respostas enviadas do ciclo, por avaliado e por modalidade, incluindo as ocultadas pelo RH, que entram no cálculo (UC16-D02).
+1. O Sistema reúne as respostas enviadas do ciclo, por avaliado e por modalidade.
 2. O Sistema calcula, para cada avaliado, o valor de cada competência e de cada indicador em cada modalidade, aplicando os pesos configurados no ciclo (RF-010, RF-032).
 3. O Sistema conta as respostas de cada valor e, nas modalidades confidenciais e anônimas, compara com o mínimo de respondentes do ciclo (RN-005).
 4. O Sistema agrupa na categoria agregado os valores de modalidades abaixo do mínimo (RN-005; UC16-D01).
