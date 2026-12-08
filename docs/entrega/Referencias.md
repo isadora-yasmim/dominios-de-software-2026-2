@@ -1,7 +1,7 @@
 # Referências
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.9 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.10 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -170,6 +170,7 @@ Os prompts completos, na ordem em que foram enviados, estão no [Apêndice II](a
 | REF-102 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os diagramas DCD-01 a DCD-08 e o dicionário DDC-01 a DDC-08 a partir da issue #99, do modelo ER (#52), do dicionário de dados (#53) e do DPac (#90). Questão: Apêndice II, Seção II.13. | [DCD – Diagramas conceituais](../arquitetura/5-modelagem/n3-componentes/DCD_Diagramas_Conceituais.md) (#99), Referências; [DDC – Dicionários de classes](../arquitetura/5-modelagem/n3-componentes/DDC_Dicionarios_de_Classes.md) (#99), Referências |
 | REF-103 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar o EOBD e os scripts SQL a partir da issue #102, do DDC (#99), das decisões arquiteturais (#80) e do DPac (#90). Questão: Apêndice II, Seção II.14. | [EOBD – Esquemas operacionais](../arquitetura/5-modelagem/n4-codigo/EOBD_Esquemas_Operacionais.md) (#102), Referências |
 | REF-104 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos DCmp-11 a DCmp-19 da SPA e da descrição consolidada a partir da issue #98, do DPac-03, do DCmp do back-end, do PIhc e das decisões arquiteturais. Questão: Apêndice II, Seção II.15. | [DCmp-11 a DCmp-19 do frontend](../arquitetura/5-modelagem/n3-componentes/DCmp_Frontend.md) (#98), Referências |
+| REF-105 | ANTHROPIC. Claude Code (modelo Claude Sonnet 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os DSeq-15 a DSeq-29 e a descrição consolidada a partir da issue #101, dos casos de uso, do DCmp, do DDC, do EOBD e das decisões arquiteturais. Questão: Apêndice II, Seção II.16. | [DSeq entre componentes – Parte 2](../arquitetura/5-modelagem/n3-componentes/DSeq_Componentes_Parte_2.md) (#101), Referências |
 
 ---
 
@@ -199,3 +200,4 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 | 1.7 | 08/12/2026 | Júlia de Souza Nascimento | REF-101: uso de IA na revisão das telas do PIhc (#96) |
 | 1.8 | 08/12/2026 | Ana Luísa Pereira dos Santos | REF-102: uso de IA no ECBD (DCD e DDC, #99) |
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | REF-78: documentação do PostgreSQL 17; REF-103: uso de IA no EOBD (#102) |
+| 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | REF-105: uso de IA nos DSeq entre componentes, parte 2 (#101) |

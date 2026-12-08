@@ -1,0 +1,49 @@
+' DSeq-15 – Login: e-mail e senha · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-15_Login_Senha
+!include ../../templates/estilo.puml
+right footer DSeq-15
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Usuário" as U
+participant "API de organização" as API
+participant "AuthService" as AUTH
+participant "Repositórios de organização" as REPO
+participant "SegurancaSessaoCsrf" as SEG
+
+U -> API : abre a tela de login (T-01)
+API -> AUTH : consultarConfiguracaoPublica()
+AUTH -> REPO : ler ConfiguracaoOrganizacao
+REPO --> AUTH : URL configurada do canal de denúncias
+API --> U : tela de login com o atalho para o canal (RF-064)
+
+U -> API : envia e-mail e senha
+API -> AUTH : autenticar(email, senha)
+AUTH -> REPO : buscar Colaborador por e-mail (com PerfilColaborador)
+REPO --> AUTH : Colaborador (senha_hash, situação, falhas, login_bloqueado_ate)
+
+alt Colaborador inexistente, DESLIGADO ou ANONIMIZADO, ou conta em espera
+  AUTH --> API : falha de autenticação
+  API --> U : 401 com mensagem única (RN-009)
+else senha incorreta
+  AUTH -> REPO : somar 1 em falhas_login_consecutivas e\ndefinir login_bloqueado_ate (espera de 30 s até 1 h)
+  AUTH --> API : falha de autenticação
+  API --> U : 401 com a mesma mensagem única (RN-009)
+else senha confere com o hash Argon2id
+  alt perfil RH ou ADMINISTRADOR (segundo fator obrigatório) ou autenticador ativo
+    AUTH -> SEG : criarSessao(Colaborador, perfis, segundoFatorConcluido = falso)
+    SEG --> AUTH : identificador opaco da sessão
+    AUTH --> API : segundo fator pendente
+    API --> U : cookie SESSION e pedido do código (T-02, ver DSeq-16)
+  else apenas o primeiro fator é exigido
+    AUTH -> REPO : zerar falhas_login_consecutivas e login_bloqueado_ate
+    AUTH -> SEG : criarSessao(Colaborador, perfis)
+    SEG --> AUTH : identificador opaco da sessão
+    AUTH --> API : autenticado
+    API --> U : cookie SESSION e acesso concedido
+  end
+end
+@enduml

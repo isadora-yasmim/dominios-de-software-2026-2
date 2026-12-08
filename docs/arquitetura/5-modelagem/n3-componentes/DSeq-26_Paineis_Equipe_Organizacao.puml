@@ -1,0 +1,49 @@
+' DSeq-26 – Painéis da equipe e da organização (UC-23) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-26_Paineis_Equipe_Organizacao
+!include ../../templates/estilo.puml
+right footer DSeq-26
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Gestor ou RH" as USR
+participant "API de análise" as API
+participant "SegurancaSessaoCsrf" as SEG
+participant "AnaliseService" as ANA
+participant "OrganizacaoService" as ORG
+participant "AvaliacaoService" as AVAL
+participant "DesenvolvimentoService" as DES
+participant "AuditoriaService" as AUD
+
+USR -> API : abre o painel e escolhe período e filtros (equipe, cargo, competência)
+API -> SEG : validar sessão e perfil
+SEG --> API : GESTOR ou RH
+API -> ANA : painelAgregado(usuário, período, filtros)
+ANA -> ORG : OrganizacaoService: escopo (Equipe do Gestor ou toda a organização, por Cargo)
+alt perfil GESTOR
+  ORG --> ANA : apenas a Equipe do Gestor
+else perfil RH
+  ORG --> ANA : organização inteira
+end
+ANA -> AVAL : AvaliacaoService: ResultadoConsolidado do escopo
+AVAL --> ANA : agregados com o mínimo de 3 respondentes (RN-005)
+ANA -> DES : DesenvolvimentoService: Meta atingidas ou não e PlanoAcao em andamento
+ANA -> ANA : agregar por competência e por Cargo, sem identificar pessoas (RH, RF-052)
+API --> USR : painel com período e número de respostas (RNF-007)
+
+opt abre um colaborador ou um plano
+  USR -> API : escolhe o item
+  API -> ANA : detalheDoItem(item)
+  ANA -> ORG : OrganizacaoService: o usuário pode ver esse colaborador?
+  alt sem permissão ou feedback de origem não visível ao usuário
+    ANA --> API : item indisponível (RN-006)
+    API --> USR : 404 sem revelar a existência (ADR-09)
+  else com permissão
+    ANA -> AUD : Auditoria.registrar(CONSULTA, dado individual) em RegistroAuditoria
+    ANA -> DES : DesenvolvimentoService: detalhe do PlanoAcao
+    API --> USR : detalhe do item
+  end
+end
+@enduml

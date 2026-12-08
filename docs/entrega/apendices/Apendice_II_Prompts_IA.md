@@ -491,62 +491,31 @@ Branch: `<nº-da-issue>-<descricao-curta>` · PR com `Closes #<nº>` e aprovaç�
 **Mensagem 1**
 
 ```text
-EOBD – Esquema operacional de banco de dados
- #102
+Contexto: Domínios de Software (UFG), projeto Trilha. Já existem o ECBD (#99), as decisões arquiteturais (#80, PostgreSQL) e o DPac.
 
-Open
-
-Open
-EOBD – Esquema operacional de banco de dados
-#102
-Description
-@isadora-yasmim
-isadora-yasmim
-opened 3w ago
-Owner
-Para cada ECBD de #99.
-
-
-Tabelas com atributos, tipos e tamanhos no SGBD escolhido em Definir a stack tecnológica e registrar as decisões arquiteturais #80
-
-Chaves primárias, estrangeiras, índices e restrições (NOT NULL, UNIQUE, CHECK)
-
-Tratamento físico do anonimato e de dados pessoais (criptografia, separação de tabelas)
-
-(Opcional) script DDL em docs/arquitetura/eobd/
-Artefato: EOBD
-
-Autor(a): Ana Luísa Pereira dos Santos · Revisor(a): Verônica Ribeiro Oliveira Palmeira (regra 3 do enunciado: a mesma pessoa não pode ser autora e revisora do mesmo item)
-
-Branch: <nº-da-issue>-<descricao-curta> · PR com Closes #<nº> e aprovação de outro integrante.
-
-vamos fazer essa agr
+Tarefa: issue #102, EOBD (esquema operacional de banco de dados), um para cada ECBD.
+Incluir:
+- tabelas com atributos, tipos e tamanhos no PostgreSQL;
+- chaves primárias, estrangeiras, índices e restrições (NOT NULL, UNIQUE, CHECK);
+- tratamento físico do anonimato e dos dados pessoais (criptografia, separação de tabelas);
+- scripts DDL em docs/arquitetura/eobd/.
+Seguir: docs/arquitetura/Padroes.md.
+Autora: Ana Luísa. Revisora: Verônica.
+Não faça commit.
 ```
 
 **Mensagem 2** (revisão do PR do EOBD, colada pela integrante)
 
 ```text
-tivemos esses comentarios: Oi, Ana! Revisei o EOBD e os 12 scripts. O trabalho está muito bom: o tratamento físico do anonimato está bem justificado, e as decisões D-04, D-13 e D-14 deixam claro o que ainda depende do grupo. Apliquei os scripts num banco vazio e eles rodaram sem erro, com 62 tabelas e 113 chaves estrangeiras, como diz o documento. Mesmo assim, encontrei alguns pontos para corrigir antes do merge:
-1. Não dá para cadastrar o primeiro colaborador nem a primeira equipe (bloqueante)
-`colaborador.equipe_id` é `NOT NULL` com FK para `equipe`, e `equipe.gestor_id` é `NOT NULL` com FK para `colaborador`. Como as FKs do `V010` não são adiáveis, a primeira linha de cada tabela sempre fica sem a outra para referenciar. Testei as três formas e todas falham:
+Contexto: EOBD e scripts SQL do #102 já entregues. A Verônica revisou a PR.
 
-* inserir a equipe primeiro: viola `fk_equipe_gestor_id`;
-* inserir o colaborador primeiro: viola `fk_colaborador_equipe_id`;
-* inserir os dois na mesma transação: viola `fk_equipe_gestor_id` do mesmo jeito.
-
-Colocar as FKs no `V010` só resolve a criação das tabelas, não a inclusão dos dados. Com isso, o UC-01 e a importação do UC-02 não funcionam num banco novo. Sugestão: declarar `fk_equipe_gestor_id` (ou `fk_colaborador_equipe_id`) como `DEFERRABLE INITIALLY DEFERRED`, para as duas linhas entrarem na mesma transação, e explicar isso na D-06.
-2. `modalidade_ciclo.min_respondentes` aceita 1 (anonimato)
-O `V005` tem `CHECK (min_respondentes >= 1)`, mas o DDC-04 diz que o valor "herda o valor da organização (RN-005). Não pode ser menor que ele", e `configuracao_organizacao.min_respondentes` nunca é menor que 3. Hoje o banco aceita uma modalidade `ANONIMO` ou `CONFIDENCIAL` com mínimo 1, e é exatamente esse mínimo que a própria seção de anonimato aponta como a proteção que resta (parágrafo "Risco que continua"). Sugestão: `CHECK (min_respondentes >= 3)` e ajustar a linha do mecanismo 7 na Tabela 89.
-3. `disponibilidade_agenda` sem a regra `inicio < fim`
-O DDC-03 tem "Anterior a `fim`" e "Posterior a `inicio`", e a D-07 diz que as regras que o banco consegue garantir viraram `CHECK`. Essa ficou de fora: inseri um horário com `fim` antes de `inicio` e o banco aceitou. Sugestão: `CONSTRAINT ck_disponibilidade_agenda_periodo CHECK (fim > inicio)`, também na tabela de restrições do EOBD-03.
-4. `UNIQUE` duplicada em `plano_acao`
-O `V006` declara a mesma restrição duas vezes: `uk_plano_acao_feedback_id UNIQUE (feedback_id)` e `uk_plano_acao_feedback UNIQUE (feedback_id)`. O documento lista só a `uk_plano_acao_feedback`. Basta remover a `uk_plano_acao_feedback_id` do script.
-5. Ajustes menores
-
-* Índices redundantes no `V011`: `ix_convite_avaliacao_avaliador_id` repete a coluna do índice parcial `ix_convite_avaliacao_avaliador_id_parcial`, e `ix_notificacao_destinatario_id` repete a do `ix_notificacao_destinatario_id_parcial`. Se o índice completo for para a FK, dá para manter só ele e tirar o parcial, ou explicar na tabela de índices por que os dois ficam.
-* `ck_ciclo_avaliacao_periodo`: a condição `data_fim IS NULL OR ...` não tem efeito, porque `data_fim` é `NOT NULL`. Pode ficar só `data_fim >= data_inicio`.
-
-Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, me chama!
+Tarefa: aplicar os ajustes abaixo nos scripts e no documento, e testar no PostgreSQL local.
+1. FK adiável entre colaborador.equipe_id e equipe.gestor_id (explicar na D-06).
+2. modalidade_ciclo.min_respondentes: CHECK >= 3.
+3. disponibilidade_agenda: CHECK fim > inicio.
+4. plano_acao: remover a UNIQUE duplicada.
+5. V011: índices redundantes; ck_ciclo_avaliacao_periodo só com data_fim >= data_inicio.
+Não faça commit.
 ```
 
 ---
@@ -561,6 +530,33 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 | Integrante | Júlia de Souza Nascimento |
 | Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
 | O que a IA fez | Explicou a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada, e aplicou os ajustes pedidos na revisão da PR #138. |
+
+---
+
+## II.16 DSeq entre componentes, parte 2 (#101)
+<!-- sessao: session_01AMqANZHeFXSFPFoo2iLFPZ -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-105 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Sonnet 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Ana Luísa Pereira dos Santos |
+| Artefato | DSeq-15 a DSeq-29 e `DSeq_Componentes_Parte_2.md` em `docs/arquitetura/5-modelagem/n3-componentes/`; linha 16 do `README.md` |
+| O que a IA fez | Leu o guia de padrões, os DCmp, o DDC, o EOBD, os ADR-06 a ADR-13 e os casos de uso UC-01, UC-02, UC-18 a UC-23, UC-25, UC-27 e UC-30. Propôs os 15 diagramas de sequência entre componentes (login em quatro diagramas, organização, desenvolvimento, painéis e privacidade), escreveu o código PlantUML, gerou as imagens e a descrição consolidada e montou a tabela de cobertura das classes do ECBD. Apontou na descrição as pendências que dependem do grupo |
+
+**Mensagem 1**
+
+```text
+Contexto: Domínios de Software (UFG), projeto Trilha. Repositório já tem DCmp, DDC, EOBD e ADR.
+
+Tarefa: issue #101, DSeq entre componentes, parte 2 (DSeq-15 a DSeq-29).
+Cobrir: login com 2 etapas; UC-01 e UC-02; UC-18 a UC-21; UC-22 e UC-23; UC-25, UC-27 e UC-30.
+Regra: toda classe do ECBD deve aparecer em algum DSeq (conferir com o #100).
+Seguir: docs/arquitetura/Padroes.md e os templates.
+Autora: Ana Luísa. Revisor: Davi.
+Não faça commit.
+```
 
 ---
 
@@ -580,3 +576,4 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
+| 1.12 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.16: DSeq entre componentes, parte 2 (issue #101) |

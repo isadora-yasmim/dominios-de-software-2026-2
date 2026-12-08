@@ -1,0 +1,48 @@
+' DSeq-24 – Definição de meta de desenvolvimento (UC-21) · Issue #101 · Autora: Ana Luísa Pereira dos Santos · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79)
+
+@startuml DSeq-24_Definicao_Meta
+!include ../../templates/estilo.puml
+right footer DSeq-24
+autonumber
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor "Gestor" as GES
+actor "Colaborador" as COL
+participant "API de desenvolvimento" as API
+participant "DesenvolvimentoService" as DES
+participant "OrganizacaoService" as ORG
+participant "CompetenciaService" as COMP
+participant "Repositórios de desenvolvimento" as REPO
+participant "AuditoriaService" as AUD
+participant "NotificacaoService" as NOT
+
+GES -> API : informa descrição, competência, indicador, valor esperado e prazo
+opt a tela ainda está incompleta
+  GES -> API : salva o rascunho
+  API -> DES : salvarRascunhoMeta(campo)
+  DES -> REPO : gravar o rascunho
+end
+GES -> API : confirma o registro da meta
+API -> DES : criarMeta(escopo, dados)
+DES -> ORG : OrganizacaoService: o colaborador ou a Equipe pertence ao Gestor?
+DES -> COMP : CompetenciaService: a Competencia existe e está ativa?
+alt dado inválido ou fora do escopo do Gestor
+  DES --> API : erro por campo (RNF-021)
+  API --> GES : 422 com o campo e como corrigir
+else meta individual (INDIVIDUAL)
+  DES -> REPO : gravar Meta e Indicador (valor esperado e prazo)
+  DES -> AUD : Auditoria.registrar(CRIACAO, Meta)
+  DES -> NOT : Notificador: avisar o colaborador da nova meta (Notificacao)
+  API --> GES : meta aguardando confirmação
+  COL -> API : confirma a meta
+  API -> DES : confirmarMeta(meta)
+  DES -> REPO : registrar a confirmação e deixar a Meta EM_ANDAMENTO
+  API --> COL : meta em andamento no painel (DSeq-25)
+else meta de equipe (EQUIPE)
+  DES -> REPO : gravar Meta da Equipe e Indicador, por período
+  DES -> AUD : Auditoria.registrar(CRIACAO, Meta)
+  API --> GES : meta registrada, sem confirmação individual (UC21-D02)
+end
+@enduml
