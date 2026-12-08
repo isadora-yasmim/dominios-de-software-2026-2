@@ -1,7 +1,7 @@
 # Guia de padrões da arquitetura
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #79 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #79 e #89 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
 
 | Item | Descrição |
 |---|---|
@@ -180,7 +180,7 @@ Todos os diagramas são feitos em **PlantUML**, com notação **UML 2.5**, já u
 | Item | Diagrama UML no PlantUML |
 |---|---|
 | DImp | Implantação (`node`, `artifact`, `database`, `actor`) |
-| DCdu | Casos de uso (`actor`, `usecase`, `rectangle`), partindo do [`Diagrama_Casos_de_Uso.puml`](../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.puml) da 1ª etapa, já no estilo deste guia |
+| DCdu | Casos de uso (`actor`, `usecase`, `rectangle`), em [`DCdu_Casos_de_Uso.puml`](5-modelagem/n1-contexto/DCdu_Casos_de_Uso.puml), que veio da 1ª etapa e já está no estilo deste guia |
 | DPac | Pacotes (`package`) |
 | DCmp | Componentes (`component`, interfaces fornecidas `()` e requeridas) |
 | DCD e DCla | Classes (`class`, `enum`) |
@@ -230,6 +230,7 @@ As cores têm significado fixo. Ninguém usa outras cores sem acrescentá-las pr
 | Elemento que guarda ou trata dado confidencial ou anônimo (ADR-10) | `#FBE5D6` | `#C55A11` | Estereótipo `<<confidencial>>` |
 | Pacote ou agrupamento | `#FFFFFF` | `#9DA9BF` | Padrão de `package` |
 | Nota | `#FFF2CC` | `#BF9000` | Padrão de `note` |
+| Caso de uso de outra área, repetido só para mostrar uma relação (DCdu) | `#EEF2F8` | `#2F5597` | Cor no próprio caso de uso: `usecase "..." as UC08 #EEF2F8` |
 | Setas | — | `#444444` | Padrão |
 
 Todo diagrama que usa os estereótipos `<<externo>>` ou `<<confidencial>>`, ou qualquer símbolo que não seja UML padrão, tem uma **legenda** no canto inferior direito, no formato do [`Template_Diagrama.puml`](templates/Template_Diagrama.puml). Nos DSeq, os estereótipos aparecem só como texto, sem cor.
@@ -367,3 +368,4 @@ A lista consolidada do projeto está em [Referências](../entrega/Referencias.md
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Versão inicial: estrutura de pastas, identificadores, cabeçalho padrão, estilo PlantUML, regras de figuras e tabelas e templates (issue #79) |
 | 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Tabela 2 atualizada com os módulos definitivos do DPac (#90): `notificacao` (08) e `compartilhado` (09), check-in em `desenvolvimento` e `VinculoConfidencial` em `privacidade`; numeração dos DCmp ligada aos pacotes na Tabela 1, com os DCmp do front-end na ordem do DPac-03 |
+| 1.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 3: cor de caso de uso de outra área (DCdu); seção 4.1: fonte do DCdu na pasta n1-contexto (issue #89) |

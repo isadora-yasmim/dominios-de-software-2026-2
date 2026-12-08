@@ -1,29 +1,13 @@
-' Diagramas de casos de uso - Sistema de Feedback e Gestao de Competencias
-' Issue #47 - base: Lista Geral de Requisitos (#45)
-' Renderizar: java -jar plantuml.jar -charset UTF-8 -tpng -tsvg Diagrama_Casos_de_Uso.puml
-' Gera uma imagem por diagrama, com o nome indicado em @startuml
+' DCdu-01 a DCdu-08 – Diagramas de casos de uso · Issue #89 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Júlia de Souza Nascimento
+' Origem: Diagrama_Casos_de_Uso.puml da 1ª etapa (#47, corrigido em #55), movido para cá e ajustado ao guia de padrões (#79).
+' Descrição dos atores e casos de uso: docs/modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
 
-@startuml UC_00_Visao_Geral
+@startuml DCdu-01_Visao_Geral
+!include ../../templates/estilo.puml
+right footer DCdu-01
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Visão geral dos casos de uso
 
 actor "Colaborador" as COL
 actor "Gestor" as GES
@@ -125,27 +109,10 @@ UC17 .> UC15 : <<extend>>
 UC15 .> UC16 : <<include>>
 @enduml
 
-@startuml UC_01_Organizacao
+@startuml DCdu-02_Organizacao_e_Parametros
+!include ../../templates/estilo.puml
+right footer DCdu-02
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Organização e parâmetros
 
 actor "Colaborador" as COL
 actor "Gestor" as GES
@@ -171,27 +138,10 @@ UC03 <-- ADM
 UC02 .> UC01 : <<extend>>
 @enduml
 
-@startuml UC_02_Feedback
+@startuml DCdu-03_Feedback_do_Dia_a_Dia
+!include ../../templates/estilo.puml
+right footer DCdu-03
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Feedback do dia a dia
 
 actor "Colaborador" as COL
 actor "Gestor" as GES
@@ -217,27 +167,10 @@ GES --> UC07
 UC07 .> UC06 : <<extend>>
 @enduml
 
-@startuml UC_03_Ciclo_Formal
+@startuml DCdu-04_Ciclo_de_Avaliacao_Formal
+!include ../../templates/estilo.puml
+right footer DCdu-04
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Ciclo de avaliação formal
 
 actor "Colaborador" as COL
 actor "Gestor" as GES
@@ -265,27 +198,10 @@ UC17 .> UC15 : <<extend>>
 UC15 .> UC16 : <<include>>
 @enduml
 
-@startuml UC_04_Plano_e_Metas
+@startuml DCdu-05_Plano_de_Acao_e_Metas
+!include ../../templates/estilo.puml
+right footer DCdu-05
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Plano de ação e metas
 
 actor "Colaborador" as COL
 actor "Gestor" as GES
@@ -303,29 +219,17 @@ COL --> UC20
 COL --> UC21
 COL --> UC19
 UC19 .> UC08 : <<extend>>\n(feedback construtivo)
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Caso de uso desta área |
+  |<#EEF2F8> | Caso de uso de outra área, repetido para mostrar a extensão |
+endlegend
 @enduml
 
-@startuml UC_05_Historico_e_Analise
+@startuml DCdu-06_Historico_e_Analise
+!include ../../templates/estilo.puml
+right footer DCdu-06
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Histórico e análise
 
 actor "Colaborador" as COL
 actor "Gestor" as GES
@@ -344,27 +248,10 @@ UC23 <-- RH
 UC24 <-- RH
 @enduml
 
-@startuml UC_06_Privacidade
+@startuml DCdu-07_Privacidade_LGPD
+!include ../../templates/estilo.puml
+right footer DCdu-07
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Privacidade (LGPD)
 
 actor "Colaborador" as COL
 actor "RH" as RH
@@ -387,27 +274,10 @@ UC27 <-- DPO
 UC29 <-- DPO
 @enduml
 
-@startuml UC_07_Rotinas_Automaticas
+@startuml DCdu-08_Rotinas_Automaticas
+!include ../../templates/estilo.puml
+right footer DCdu-08
 left to right direction
-skinparam shadowing false
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam actorStyle awesome
-skinparam ArrowColor #444444
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #2F5597
-}
-skinparam rectangle {
-  BorderColor #2F5597
-  BorderThickness 2
-}
-skinparam package {
-  BorderColor #9DA9BF
-  FontColor #2F5597
-}
-
-title Rotinas automáticas
 
 actor "Relógio do\nsistema" <<tempo>> as REL
 

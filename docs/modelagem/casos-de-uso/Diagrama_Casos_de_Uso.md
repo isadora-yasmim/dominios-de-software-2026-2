@@ -4,7 +4,7 @@
 **Referência:** Larman, *Utilizando UML e Padrões*, cap. 6
 **Issue:** #47 · **Data:** 17/11/2026
 **Entrada:** [Lista Geral de Requisitos](../../analise/Lista_Geral_Requisitos.md) (#45), versão 1.1
-**Fonte dos diagramas:** [Diagrama_Casos_de_Uso.puml](Diagrama_Casos_de_Uso.puml) (PlantUML; gera todas as imagens desta página)
+**Fonte dos diagramas:** [DCdu_Casos_de_Uso.puml](../../arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.puml) (PlantUML; gera todas as imagens desta página). Na 2ª etapa, a fonte foi movida para a pasta da arquitetura e os diagramas receberam os identificadores DCdu-01 a DCdu-08 ([DCdu_Casos_de_Uso.md](../../arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.md), #89)
 
 ---
 
@@ -165,47 +165,47 @@ Outras ligações entre casos de uso existem, mas não são `include` nem `exten
 
 ## 6. Diagramas
 
-As imagens são geradas pelo arquivo [Diagrama_Casos_de_Uso.puml](Diagrama_Casos_de_Uso.puml), em PNG e em SVG (o SVG pode ser ampliado sem perder qualidade). Todas foram geradas de novo em 18/11/2026, a partir da versão atual do `.puml`. Para alterar um diagrama, edite esse arquivo e gere as imagens de novo:
+As imagens são geradas pelo arquivo [DCdu_Casos_de_Uso.puml](../../arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.puml), em PNG, no padrão do [guia de padrões da arquitetura](../../arquitetura/Padroes.md) (#79). Cada diagrama tem o identificador DCdu-01 a DCdu-08 no rodapé. Para alterar um diagrama, edite esse arquivo e gere as imagens de novo, na raiz do repositório:
 
 ```bash
-java -jar plantuml.jar -charset UTF-8 -tpng Diagrama_Casos_de_Uso.puml
+java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
 ```
 
 ### 6.1 Visão geral
 
-Todos os atores e casos de uso em um único diagrama. A versão em [SVG](img/UC_00_Visao_Geral.svg) pode ser ampliada sem perder qualidade.
+Todos os atores e casos de uso em um único diagrama (DCdu-01).
 
-![Visão geral dos casos de uso](img/UC_00_Visao_Geral.png)
+![Visão geral dos casos de uso](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-01_Visao_Geral.png)
 
 ### 6.2 Organização e parâmetros
 
-![Organização e parâmetros](img/UC_01_Organizacao.png)
+![Organização e parâmetros (DCdu-02)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-02_Organizacao_e_Parametros.png)
 
 ### 6.3 Feedback do dia a dia
 
-![Feedback do dia a dia](img/UC_02_Feedback.png)
+![Feedback do dia a dia (DCdu-03)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-03_Feedback_do_Dia_a_Dia.png)
 
 ### 6.4 Ciclo de avaliação formal
 
-![Ciclo de avaliação formal](img/UC_03_Ciclo_Formal.png)
+![Ciclo de avaliação formal (DCdu-04)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-04_Ciclo_de_Avaliacao_Formal.png)
 
 ### 6.5 Plano de ação e metas
 
 UC-08, em destaque, aparece apenas para mostrar o ponto de extensão do plano de ação. O UC-19 está ligado ao Colaborador, de quem o Gestor herda (seção 4.4).
 
-![Plano de ação e metas](img/UC_04_Plano_e_Metas.png)
+![Plano de ação e metas (DCdu-05)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-05_Plano_de_Acao_e_Metas.png)
 
 ### 6.6 Histórico e análise
 
-![Histórico e análise](img/UC_05_Historico_e_Analise.png)
+![Histórico e análise (DCdu-06)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-06_Historico_e_Analise.png)
 
 ### 6.7 Privacidade (LGPD)
 
-![Privacidade (LGPD)](img/UC_06_Privacidade.png)
+![Privacidade (LGPD) (DCdu-07)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-07_Privacidade_LGPD.png)
 
 ### 6.8 Rotinas automáticas
 
-![Rotinas automáticas](img/UC_07_Rotinas_Automaticas.png)
+![Rotinas automáticas (DCdu-08)](../../arquitetura/5-modelagem/n1-contexto/img/DCdu-08_Rotinas_Automaticas.png)
 
 ---
 

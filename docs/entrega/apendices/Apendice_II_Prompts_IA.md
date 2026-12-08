@@ -260,6 +260,8 @@ Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://gith
 
 ## II.7 Diagramas de pacotes (#90)
 <!-- sessao: adc1d86b-9ae6-4405-8d32-30368fd43de5 -->
+## II.7 Diagramas de casos de uso (#89)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
 
 | Campo | Valor |
 |---|---|
@@ -269,6 +271,11 @@ Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://gith
 | Integrante | Isadora Yasmim da Silva |
 | Artefato | DPac-01 a DPac-03 (`docs/arquitetura/5-modelagem/n2-containers/DPac-0n_*.puml`, imagens em `img/` e `DPac_Pacotes.md`); Tabela 1 e Tabela 2 do guia de padrões (`docs/arquitetura/Padroes.md`); citações de DCmp em `docs/arquitetura/3-rnf-mecanismos/README.md`, `docs/arquitetura/4-ambiente-web/Browser_Servidor_HTTP.md` e `Sessao_Estado.md` |
 | O que a IA fez | Atualizou a `main` local, criou a branch da issue e redigiu os três diagramas de pacotes e sua descrição a partir da issue #90, dos ADR-01 a ADR-13, do modelo ER, dos casos de uso e do protótipo. Propôs a lista definitiva de módulos (com notificações em módulo próprio, check-ins em `desenvolvimento` e vínculo confidencial em `privacidade`, para evitar ciclos), as regras de dependência e a numeração dos pacotes usada pelos DCmp, ECBD e EOBD, e atualizou a Tabela 2 do guia de padrões (mensagem 1). Depois, alinhou à nova numeração as citações de DCmp das seções 3 e 4 e corrigiu, na issue #97, a lista de sistemas externos conforme o ADR-13 (mensagem 2). Por fim, gerou as imagens com o PlantUML 1.2026.10, baixado pela integrante, como pede a seção 4.1 do guia de padrões (mensagem 3), e fez o commit e abriu o PR da issue (mensagem 4) |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | DCdu-01 a DCdu-08 (`docs/arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.puml` e `.md`), com ajustes no diagrama de casos de uso da 1ª etapa, no guia de padrões, na revisão final da 1ª etapa e no README |
+| O que a IA fez | Verificou o que a issue pedia e o que já estava feito, comparou os casos de uso com as decisões arquiteturais e com o DImp-01 (mensagem 1), moveu e adaptou o `.puml` ao guia de padrões e redigiu a descrição dos DCdu (mensagem 2). As imagens PNG foram geradas pelo integrante no PlantUML, a partir do `.puml` |
 
 **Mensagem 1**
 
@@ -312,12 +319,14 @@ sim, pode fazer o commit e abrir o PR
 
 ```text
 revise a pr 130
+Analise se está tudo certo para fazer a issue 89
 ```
 
 **Mensagem 2**
 
 ```text
 pode corrigir os itens na branch
+Pode começar, e instalei o plantuml em C:\Program Files\plantuml, testei o comando java -jar plantuml-1.2026.10.jar -testdot e deu certo
 ```
 
 ---
@@ -330,3 +339,4 @@ pode corrigir os itens na branch
 | 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.5: guia de padrões da arquitetura (issue #79) |
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |
 | 1.3 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.7: diagramas de pacotes (issue #90); seção II.8: revisão do PR #130 |
+| 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |

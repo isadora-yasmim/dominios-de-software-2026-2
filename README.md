@@ -96,7 +96,7 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | **N1 – Contexto** |||||
 | 8 | DImp – diagrama de implantação com atores | 5 | `docs/arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.md` | #87 |
 | 9 | DPN – processos de negócio TO-BE | 5 | — | #88 |
-| 10 | DCdu – diagramas de casos de uso | 5 | — | #89 |
+| 10 | DCdu – diagramas de casos de uso | 5 | `docs/arquitetura/5-modelagem/n1-contexto/DCdu_Casos_de_Uso.md` | #89 |
 | **N2 – Containers** |||||
 | 11 | DPac – diagrama de pacotes | 5 | `docs/arquitetura/5-modelagem/n2-containers/DPac_Pacotes.md` | #90 |
 | 12 | Casos de uso completos (UC-01 a UC-31) | 5 | — | #91 a #95 |
