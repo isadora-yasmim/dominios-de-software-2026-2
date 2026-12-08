@@ -1,7 +1,7 @@
 # Referências
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.1 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -42,7 +42,7 @@
 
 | ID | Referência | Usada em |
 |---|---|---|
-| REF-01 | LARMAN, C. *Utilizando UML e Padrões: uma introdução à análise e ao projeto orientados a objetos e ao desenvolvimento iterativo*. 3. ed. Porto Alegre: Bookman, 2007. Caps. 6 (casos de uso), 7 (outros requisitos: Documento Visão, especificação suplementar, modelo FURPS+ e glossário) e 13 (arquitetura lógica em camadas). <!-- alias: LARMAN Utilizando UML Padrões --> | Cap. 6: [Diagrama de casos de uso](../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md), [Casos de uso completos](../modelagem/casos-de-uso/Casos_de_Uso_Completos.md) e UC-08, UC-13, UC-14, UC-19, UC-25. Cap. 7: [Documento Visão](../especificacao/Documento_Visao.md), [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Dicionário de dados](../especificacao/Dicionario_de_Dados.md). Caps. 6 e 7: [Especificação IEEE 830](../especificacao/Especificacao_Requisitos_IEEE830.md), [README](../../README.md). Cap. 13: [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
+| REF-01 | LARMAN, C. *Utilizando UML e Padrões: uma introdução à análise e ao projeto orientados a objetos e ao desenvolvimento iterativo*. 3. ed. Porto Alegre: Bookman, 2007. Caps. 6 (casos de uso), 7 (outros requisitos: Documento Visão, especificação suplementar, modelo FURPS+ e glossário), 11 (contratos de operação) e 13 (arquitetura lógica em camadas). <!-- alias: LARMAN Utilizando UML Padrões --> | Cap. 6: [Diagrama de casos de uso](../modelagem/casos-de-uso/Diagrama_Casos_de_Uso.md), [Casos de uso completos](../modelagem/casos-de-uso/Casos_de_Uso_Completos.md) e UC-08, UC-13, UC-14, UC-19, UC-25. Cap. 7: [Documento Visão](../especificacao/Documento_Visao.md), [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Dicionário de dados](../especificacao/Dicionario_de_Dados.md). Caps. 6 e 7: [Especificação IEEE 830](../especificacao/Especificacao_Requisitos_IEEE830.md), [README](../../README.md). Cap. 11: [Guia de padrões](../arquitetura/Padroes.md) (#79), modelo de contrato de operação. Cap. 13: [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 
 ---
 
@@ -65,6 +65,8 @@
 | REF-22 | IETF. [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265) – HTTP State Management Mechanism (cookies). 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-23 | IETF. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) – Problem Details for HTTP APIs. 2023. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-24 | OpenAPI Initiative. [OpenAPI Specification](https://spec.openapis.org/oas/latest.html). | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
+| REF-25 | ABNT. *NBR 14724: Informação e documentação – Trabalhos acadêmicos – Apresentação*. Rio de Janeiro: ABNT, 2011. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 5 (identificação e fonte de figuras e tabelas) |
+| REF-26 | OMG. [Unified Modeling Language (UML), versão 2.5.1](https://www.omg.org/spec/UML/2.5.1). 2017. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 4 (notação dos diagramas) |
 
 ---
 
@@ -99,6 +101,8 @@
 | REF-51 | OWASP. [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-52 | OWASP. [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-53 | RICHARDSON, C. [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
+| REF-54 | BROWN, S. [The C4 model for visualising software architecture](https://c4model.com/). | [Guia de padrões](../arquitetura/Padroes.md) (#79), seções 1 e 2 (níveis de contexto, containers, componentes e código) |
+| REF-55 | PLANTUML. [Guia de referência da linguagem](https://plantuml.com/guide). | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 4 (ferramenta e estilo dos diagramas) |
 
 ---
 
@@ -145,6 +149,7 @@ Os prompts completos, na ordem em que foram enviados, estão no [Apêndice II](a
 | REF-91 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 19 nov. 2026. Usado para redigir o planejamento da 2ª etapa e a tabela de autoria e revisão a partir da issue #78. Questão: Apêndice II, Seção II.2. | Planejamento da 2ª etapa (#78, PR #114) |
 | REF-92 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para redigir a primeira versão das decisões arquiteturais a partir da issue #80 e dos artefatos da 1ª etapa. Questão: Apêndice II, Seção II.3. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80), seção 7 |
 | REF-93 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 22 nov. 2026. Usado para consolidar esta lista a partir das seções de referências dos artefatos, redigir o Apêndice II a partir dos registros das sessões e escrever o verificador de referências. Questão: Apêndice II, Seção II.4. | Esta lista, [Apêndice II](apendices/Apendice_II_Prompts_IA.md) e [`scripts/verificar_referencias.py`](../../scripts/verificar_referencias.py) |
+| REF-94 | ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 07 dez. 2026. Usado para redigir a primeira versão do guia de padrões da arquitetura, do estilo PlantUML e dos templates a partir da issue #79 e dos artefatos das issues #78 e #80. Questão: Apêndice II, Seção II.5. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 10 |
 
 ---
 
@@ -155,7 +160,7 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 | Fonte sugerida | Onde deve ser usada | Situação |
 |---|---|---|
 | ISO/IEC/IEEE 12207 (processos de ciclo de vida de software) | Introdução (#81) | Ainda não citada |
-| LARMAN, cap. 11 (contratos de operação) | Contratos CTR-01 a CTR-03 (#105) | Ainda não citado; quando for, acrescentar o capítulo à REF-01 |
+| LARMAN, cap. 11 (contratos de operação) | Contratos CTR-01 a CTR-03 (#105) | Citado no guia de padrões (#79), que define o modelo de contrato; capítulo acrescentado à REF-01. Os contratos (#105) devem citá-lo também |
 | RFC 9110 (semântica do HTTP: métodos, cabeçalhos e status) | Seção 4 – ambiente operacional web (#84, #85) | Ainda não citada |
 
 ---
@@ -165,3 +170,4 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial: referências consolidadas dos artefatos da 1ª etapa e das decisões arquiteturais (#80), com os usos de IA registrados no Apêndice II (issue #107) |
+| 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Referências do guia de padrões (#79): REF-25, REF-26, REF-54, REF-55 e REF-94; cap. 11 acrescentado à REF-01 |
