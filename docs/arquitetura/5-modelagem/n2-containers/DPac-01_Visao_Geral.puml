@@ -1,0 +1,52 @@
+' DPac-01 – Visão geral dos pacotes: front-end, back-end e camadas · Issue #90 · Autora: Isadora Yasmim da Silva · Revisor: Davi Augusto Ferreira de Carvalho
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Decisões: ADR-01, ADR-02, ADR-04 e ADR-05
+' Os módulos de negócio do back-end estão no DPac-02 e as áreas do front-end no DPac-03.
+' "set separator none" permite usar o nome real do pacote (com ponto) como identificador no PlantUML.
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DPac-01_Visao_Geral
+!include ../../templates/estilo.puml
+right footer DPac-01
+set separator none
+
+package "trilha-web (SPA React + TypeScript)" as WEB {
+  package "telas por área\n(DPac-03)" as areas
+  package "cliente da API,\nsessão e roteamento" as nucleo
+  package "componentes\nreutilizáveis" as componentes
+}
+
+package "trilha-api (API REST e rotinas, JAR Spring Boot 3)" as JAR {
+
+  package "trilha.<modulo> (cada módulo de negócio do DPac-02)" as MOD {
+    package "controladores REST\ne DTOs" as api
+    package "serviços, autorização\npor escopo e transações" as aplicacao
+    package "entidades persistentes\n(esquema conceitual)" as dominio
+    package "repositórios" as persistencia
+  }
+
+  package "segurança, sessão,\ncriptografia, erros,\nagendador e interfaces\ncomuns" as trilha.compartilhado
+
+  package "esquemas trilha,\nauditoria e confidencial\n(scripts Flyway)" as db.migration <<schema>>
+}
+
+' ---------- dependências ----------
+areas ..> nucleo : <<use>>
+areas ..> componentes : <<use>>
+nucleo ..> api : <<use>>\nHTTPS + JSON\n/api/v1
+
+api ..> aplicacao : <<use>>
+aplicacao ..> dominio : <<use>>
+aplicacao ..> persistencia : <<use>>
+persistencia ..> dominio : <<use>>
+persistencia ..> db.migration : <<use>>\nJDBC
+MOD ..> trilha.compartilhado : <<use>>
+
+' ---------- legenda ----------
+legend right
+  |= Símbolo |= Significado |
+  | «schema» | Pacote que contém o esquema de banco de dados, instalado no PostgreSQL do DImp-01 |
+  | «use» | O pacote de origem usa elementos do pacote de destino |
+endlegend
+@enduml

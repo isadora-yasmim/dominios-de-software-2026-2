@@ -1,7 +1,7 @@
 # Guia de padrões da arquitetura
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 07/12/2026 · **Issue:** #79 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #79 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
 
 | Item | Descrição |
 |---|---|
@@ -96,7 +96,7 @@ Todo item da seção 5 tem um identificador único no formato **`<Prefixo>-<nn>`
 | `UC` | Caso de uso completo | N2 | Mantém `UC-01` a `UC-31` da 1ª etapa, com o formato e a pasta da 1ª etapa | #91 a #95 |
 | `DPac` | Diagrama de pacotes | N2 | `DPac-01`; vistas adicionais a partir de `DPac-02` | #90 |
 | `PIhc` | Protótipo de IHC por caso de uso | N2 | Mesmo número do caso de uso: `PIhc-08` é o protótipo do `UC-08`; cita as telas pelo ID `T-xx` | #96 |
-| `DCmp` | Diagrama de componentes | N3 | `DCmp-01` a `DCmp-09` back-end; `DCmp-11` a `DCmp-19` front-end | #97, #98 |
+| `DCmp` | Diagrama de componentes | N3 | `DCmp-01` a `DCmp-09` back-end, com o número do pacote (Tabela 2); `DCmp-11` a `DCmp-19` front-end, na ordem da Tabela 5 do DPac | #97, #98 |
 | `DCD` | Diagrama conceitual do ECBD (DCD/MER) de um pacote | N3 | `DCD-mm`, com `mm` = número do módulo (Tabela 2) | #99 |
 | `DDC` | Dicionário de dados do ECBD de um pacote | N3 | `DDC-mm`, com `mm` = número do módulo (Tabela 2) | #99 |
 | `DSeq` | Diagrama de sequência | N3 e N4 | `DSeq-01` a `DSeq-14` parte 1 (#100); `DSeq-15` a `DSeq-29` parte 2 (#101); `DSeq-31` a `DSeq-33` operações de classe (#104) | #100, #101, #104 |
@@ -104,17 +104,21 @@ Todo item da seção 5 tem um identificador único no formato **`<Prefixo>-<nn>`
 | `DCla` | Diagrama de classes de um componente | N4 | `DCla-01` em diante, na ordem dos módulos da Tabela 2 | #103 |
 | `CTR` | Contrato de operação (Larman, cap. 11) | N4 | `CTR-01` a `CTR-03`; `CTR-0n` corresponde a `DSeq-3n` | #105 |
 
-**Tabela 2 – Número de cada módulo.** Usa os módulos propostos no ADR-01 (#80). Se o DPac-01 (#90) mudar a lista, esta tabela é atualizada no mesmo PR.
+**Tabela 2 – Número de cada módulo.** Usa a lista definitiva de módulos do [DPac-02](5-modelagem/n2-containers/DPac_Pacotes.md) (#90), que ajustou a proposta do ADR-01 (decisões D-01 a D-03 do DPac). O número vale para o DCmp do back-end (`DCmp-mm`), o DCD, o DDC e o EOBD do mesmo pacote.
 
 | `mm` | Módulo | Área do modelo ER (#52) |
 |---|---|---|
 | 01 | `organizacao` | Seção 4 |
 | 02 | `competencias` | Seção 5 |
 | 03 | `feedback` | Seção 6 |
-| 04 | `avaliacao` | Seções 7 e 8 (check-in) |
-| 05 | `desenvolvimento` | Seção 8 |
-| 06 | `analise` | Leitura das seções 6 a 8 (pode não ter tabelas próprias; o número fica reservado) |
-| 07 | `privacidade` | Seção 9 |
+| 04 | `avaliacao` | Seção 7, exceto `VinculoConfidencial` |
+| 05 | `desenvolvimento` | Seção 8, inclusive check-ins e indicadores |
+| 06 | `analise` | Leitura das seções 6 a 8 (sem tabelas próprias; tem DCmp-06, mas não tem DCD, DDC nem EOBD) |
+| 07 | `privacidade` | Seção 9 (LGPD e auditoria) e `VinculoConfidencial` (seção 7) |
+| 08 | `notificacao` | Seção 9 (`Notificacao`, `PreferenciaNotificacao`) e tabela de saída de e-mails (ADR-06) |
+| 09 | `compartilhado` | Nenhuma entidade do domínio; tabelas técnicas só no EOBD-09 |
+
+Os pacotes do front-end não têm dados persistentes e usam os números `DCmp-11` a `DCmp-19`, na ordem da Tabela 5 do DPac.
 
 **Regras**
 
@@ -350,6 +354,7 @@ O revisor confere estes itens no PR, além do conteúdo e do checklist de consis
 **Uso de inteligência artificial**
 
 - ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 07 dez. 2026. Usado para redigir a primeira versão deste guia a partir da issue #79 e dos artefatos das issues #78 e #80. Questão: Apêndice II, Seção II.5 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para atualizar a Tabela 2 (número de cada módulo) e a numeração dos DCmp com os pacotes do DPac (#90). Questão: Apêndice II, Seção II.7 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../entrega/Referencias.md).
 
@@ -360,3 +365,4 @@ A lista consolidada do projeto está em [Referências](../entrega/Referencias.md
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Versão inicial: estrutura de pastas, identificadores, cabeçalho padrão, estilo PlantUML, regras de figuras e tabelas e templates (issue #79) |
+| 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Tabela 2 atualizada com os módulos definitivos do DPac (#90): `notificacao` (08) e `compartilhado` (09), check-in em `desenvolvimento` e `VinculoConfidencial` em `privacidade`; numeração dos DCmp ligada aos pacotes na Tabela 1 |
