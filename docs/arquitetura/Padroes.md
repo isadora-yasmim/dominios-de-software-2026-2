@@ -9,7 +9,7 @@
 | Propósito | Fixar, antes da modelagem, como cada item da arquitetura é identificado, descrito, desenhado e apresentado, para que o documento único seja consistente, rastreável e fácil de navegar |
 | Público-alvo | Autores e revisores das issues #81 a #111 |
 | Uso no documento final | Não entra no PDF. Orienta todos os artefatos das seções 1 a 5 e é a base do checklist de revisão (seção 9) |
-| Identificadores | Define os prefixos `DImp`, `DPN`, `DCdu`, `DPac`, `PIhc`, `DCmp`, `DCD`, `DDC`, `DSeq`, `EOBD`, `DCla` e `CTR` (seção 2) |
+| Identificadores | Define os prefixos `DImp`, `DPN`, `DCdu`, `DPac`, `PIhc`, `DCmp`, `DCD`, `DDC`, `DSeq`, `EOBD`, `DCla`, `CTR`, `PI` e `PC` (seção 2) |
 
 ---
 
@@ -364,4 +364,4 @@ A lista consolidada do projeto está em [Referências](../entrega/Referencias.md
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Versão inicial: estrutura de pastas, identificadores, cabeçalho padrão, estilo PlantUML, regras de figuras e tabelas e templates (issue #79) |
 | 1.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 3: cor de caso de uso de outra área (DCdu); seção 4.1: fonte do DCdu na pasta n1-contexto (issue #89) |
-| 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 1: prefixos `PI` e `PC` da seção 2 (issue #82) |
+| 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 1 e cabeçalho: prefixos `PI` e `PC` da seção 2 (issue #82) |

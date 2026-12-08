@@ -294,7 +294,7 @@ Pode começar, e instalei o plantuml em C:\Program Files\plantuml, testei o coma
 | Data de acesso | 08 dez. 2026 |
 | Integrante | Davi Augusto Ferreira de Carvalho |
 | Artefato | Seção 2 (`docs/arquitetura/2-stakeholders/Stakeholders_e_Preocupacoes.md`) e prefixos `PI` e `PC` no guia de padrões |
-| O que a IA fez | Verificou as entradas da issue no repositório (mensagem 1) e redigiu a seção: partes interessadas, preocupações e matriz parte interessada × preocupação × requisito × modelo, a partir do Documento Visão, da Lista Geral e das decisões arquiteturais (mensagem 2) |
+| O que a IA fez | Verificou as entradas da issue no repositório (mensagem 1) e redigiu a seção: partes interessadas, preocupações e matriz parte interessada × preocupação × requisito × modelo, a partir do Documento Visão, da Lista Geral e das decisões arquiteturais (mensagem 2). Depois, aplicou os ajustes pedidos na revisão do PR #128 (mensagem 3) |
 
 **Mensagem 1**
 
@@ -306,6 +306,12 @@ Verifique se está tudo correto para começar a issue https://github.com/isadora
 
 ```text
 Pode começar agora
+```
+
+**Mensagem 3**
+
+```text
+Analise as mudanças pedidas em https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/128
 ```
 
 ---
