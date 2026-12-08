@@ -74,7 +74,7 @@ Os identificadores seguem a convenção que será fixada no guia de padrões (#7
 | #104 | DSeq de operações de classe (3) | 5 (N4) | Isadora | Verônica | Autora dos contratos das mesmas operações |
 | #105 | CTR-01 a CTR-03 – Contratos de operação (Larman, cap. 11) | 5 (N4) | Verônica | Isadora | Autora dos DSeq e do DCla das mesmas operações |
 | **Rastreabilidade, referências e consolidação** ||||||
-| #106 | Matriz de rastreabilidade da arquitetura e verificação de consistência | 2 e apêndice | Davi | Verônica | Analista de qualidade; fará a revisão final |
+| #106 | Matriz de rastreabilidade da arquitetura e verificação de consistência | 2 e apêndice | Davi | Isadora | Revisão assumida por Isadora no PR #147; a Verônica estava prevista |
 | #107 | Referências e apêndice de prompts de IA | Referências e Apêndice II | Isadora | Júlia | Revisão assumida por Júlia no PR #116; a Ana Luísa estava prevista |
 | #108 | Apêndice de reuniões, comunicações e riscos | Apêndice | Ana Luísa | Júlia | Organiza a apresentação e o PDF |
 | #109 | Documento único em PDF | Todas | Júlia | Verônica | Faz a revisão final da arquitetura |
@@ -95,9 +95,9 @@ Nas 34 linhas da seção 3, autor e revisor são pessoas diferentes. A conferên
 |---|---|---|---|---|
 | Ana Luísa Pereira dos Santos | `AnaLuisaPS07` | 7 | 4 | 11 |
 | Davi Augusto Ferreira de Carvalho | `DaviAugusto778` | 7 | 3 | 10 |
-| Isadora Yasmim da Silva | `isadora-yasmim` | 7 | 7 | 14 |
+| Isadora Yasmim da Silva | `isadora-yasmim` | 7 | 8 | 15 |
 | Júlia de Souza Nascimento | `jusouzn` | 6 | 13 | 19 |
-| Verônica Ribeiro Oliveira Palmeira | `Veronicapalmeira` | 7 | 8 | 15 |
+| Verônica Ribeiro Oliveira Palmeira | `Veronicapalmeira` | 7 | 7 | 14 |
 | **Total** | | **34** | **35** | **69** |
 
 Na #86 houve duas revisoras, por isso a soma de revisões é 35. Todos os integrantes são autores de pelo menos um item e revisores de pelo menos um outro.
@@ -123,4 +123,4 @@ Na #86 houve duas revisoras, por isso a soma de revisões é 35. Todos os integr
 | 1.1 | 19/11/2026 | Isadora Yasmim da Silva | Distribuição confirmada pelo grupo, revisores registrados nas issues e situação das pendências atualizada |
 | 1.2 | 19/11/2026 | Isadora Yasmim da Silva | Servidor do Discord criado; convite à docente aguardando o usuário dela |
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Revisora da #100 passa a ser Verônica Ribeiro Oliveira Palmeira (PR #141); totais da seção 4.2 atualizados |
-| 1.4 | 08/12/2026 | Júlia de Souza Nascimento | Revisores das issues #79, #80, #84, #85, #86, #101, #103 e #107 atualizados conforme as aprovações registradas nos PRs; totais da seção 4.2 recalculados |
+| 1.4 | 08/12/2026 | Júlia de Souza Nascimento | Revisores das issues #79, #80, #84, #85, #86, #101, #103, #106 e #107 atualizados conforme as aprovações registradas nos PRs; totais da seção 4.2 recalculados |

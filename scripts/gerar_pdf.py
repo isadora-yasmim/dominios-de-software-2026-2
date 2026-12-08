@@ -9,7 +9,7 @@ A = "docs/arquitetura/"
 M = A + "5-modelagem/"
 SECOES = [
     ("1. Introdução", [A + "1-introducao/Introducao.md"]),
-    ("2. Stakeholders e preocupações", [A + "2-stakeholders/Stakeholders_e_Preocupacoes.md"]),
+    ("2. Stakeholders e preocupações", [A + "2-stakeholders/Stakeholders_e_Preocupacoes.md", A + "2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md"]),
     ("3. Requisitos não funcionais, mecanismos e decisões arquiteturais",
      [A + "3-rnf-mecanismos/README.md", A + "Decisoes_Arquiteturais.md"]),
     ("4. Ambiente operacional web",
@@ -19,7 +19,9 @@ SECOES = [
      [M + "n1-contexto/DImp-01_Implantacao.md", M + "n1-contexto/DPN_Processos_TO_BE.md",
       M + "n1-contexto/DCdu_Casos_de_Uso.md"]),
     ("5. Modelagem C4 – N2 Containers",
-     [M + "n2-containers/DPac_Pacotes.md", M + "n2-containers/PIhc_Prototipos_IHC.md"]),
+     [M + "n2-containers/DPac_Pacotes.md"]
+     + sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/modelagem/casos-de-uso/completos").glob("UC-*.md"))
+     + [M + "n2-containers/PIhc_Prototipos_IHC.md"]),
     ("5. Modelagem C4 – N3 Componentes",
      [M + "n3-componentes/DCmp_Backend.md", M + "n3-componentes/DCmp_Frontend.md",
       M + "n3-componentes/DCD_Diagramas_Conceituais.md", M + "n3-componentes/DDC_Dicionarios_de_Classes.md",
@@ -62,6 +64,21 @@ def comprimir(img):
 
 def render(path, did):
     src = (ROOT / path).read_text(encoding="utf-8")
+    if path.endswith("Autoria_e_Revisao.md"):
+        # No PDF entra só a tabela artefato x autor x revisor (seção 3), sem a coluna de critério interno
+        tab = re.search(r"^## 3\. [^\n]*\n(.*?)^---", src, re.S | re.M).group(1)
+        linhas = []
+        for l in tab.split("\n"):
+            if l.startswith("| **"):
+                l = l.rstrip("|") + "|||||"
+            elif l.startswith("|---"):
+                l = "|---|---|---|---|---|"
+            elif l.startswith("|"):
+                l = " | ".join(l.split(" | ")[:5]) + " |"
+            else:
+                continue
+            linhas.append(l)
+        src = "# Tabela artefato × autor × revisor\n\n" + "\n".join(linhas)
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "attr_list"],
                            extension_configs={"toc": {"slugify": lambda v, s: did + "-" + re.sub(r"[^\w-]+", "-", v.lower()).strip("-")}})
     body = md.convert(src)
@@ -107,15 +124,23 @@ for sec, paths in SECOES:
 
 capa = f"""
 <section class="capa">
-  <div class="inst">Universidade Federal de Goiás · Instituto de Informática</div>
-  <div class="disc">Domínios de Software · 2026/2</div>
-  <h1 class="titulo">Documento de Arquitetura e Desenho Detalhado</h1>
-  <div class="sub">Sistema Web de Feedback e Gestão de Competências</div>
-  <div class="tarefa">2ª Etapa – Arquitetura e Desenho Detalhado (C4 adaptado)</div>
-  <div class="autores"><div class="lbl">Autores</div>{''.join(f'<div>{a}</div>' for a in sorted(AUTORES))}</div>
-  <div class="prof">Docente / PO: Profa. Adriana Silveira de Souza</div>
-  <div class="repo">Repositório: <a href="https://github.com/isadora-yasmim/dominios-de-software-2026-2">github.com/isadora-yasmim/dominios-de-software-2026-2</a></div>
-  <div class="data">Goiânia, 08 de dezembro de 2026</div>
+  <div class="topo">
+    <div class="inst">Universidade Federal de Goiás</div>
+    <div class="disc">Instituto de Informática · INF0296 – Domínios de Software (2026/2)</div>
+  </div>
+  <div>
+    <h1 class="titulo">Documento de Arquitetura e Desenho Detalhado</h1>
+    <div class="sub">Sistema Web de Feedback e Gestão de Competências</div>
+    <div class="tarefa">Parte III – Especificação arquitetural</div>
+  </div>
+  <div>
+    <div class="autores"><div class="lbl">Autores</div>{''.join(f'<div>{a}</div>' for a in sorted(AUTORES))}</div>
+    <div class="prof"><div class="lbl">Docente</div>Profa. Adriana Silveira de Souza</div>
+  </div>
+  <div class="rodape">
+    <div>Repositório: <a href="https://github.com/isadora-yasmim/dominios-de-software-2026-2">github.com/isadora-yasmim/dominios-de-software-2026-2</a></div>
+    <div>Goiânia, dezembro de 2026</div>
+  </div>
 </section>
 <section class="sumario"><h1>Sumário</h1><ol class="toc">{''.join(sumario)}</ol></section>
 """
@@ -123,18 +148,17 @@ capa = f"""
 CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
 body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.45; color: #1f2933; }
-.capa { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center;
-        border-top: 10px solid #1e3a5f; border-bottom: 10px solid #1e3a5f; page-break-after: always; }
-.capa .inst { font-size: 12pt; color: #52606d; letter-spacing: .04em; }
-.capa .disc { font-size: 13pt; margin-top: 6px; font-weight: 600; color: #1e3a5f; }
-.capa .titulo { font-size: 26pt; color: #1e3a5f; margin: 60px 20px 10px; border: 0; }
+.capa { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; }
+.capa .topo { border-bottom: 2px solid #1e3a5f; padding-bottom: 14px; }
+.capa .inst { font-size: 13pt; font-weight: 700; color: #1e3a5f; text-transform: uppercase; letter-spacing: .06em; }
+.capa .disc { font-size: 12pt; margin-top: 6px; color: #3e4c59; }
+.capa .titulo { font-size: 25pt; line-height: 1.25; color: #1e3a5f; margin: 0 10mm 12px; border: 0; padding: 0; }
 .capa .sub { font-size: 15pt; color: #3e4c59; }
-.capa .tarefa { margin-top: 14px; font-size: 11pt; color: #52606d; font-style: italic; }
-.capa .autores { margin: 70px auto 0; font-size: 11.5pt; line-height: 1.7; }
-.capa .autores .lbl { font-weight: 700; color: #1e3a5f; text-transform: uppercase; font-size: 9.5pt; letter-spacing: .1em; }
-.capa .prof { margin-top: 30px; font-size: 11pt; }
-.capa .repo { margin-top: 18px; font-size: 10.5pt; }
-.capa .data { margin-top: 40px; color: #52606d; }
+.capa .tarefa { margin-top: 10px; font-size: 11pt; color: #52606d; }
+.capa .autores { font-size: 11.5pt; line-height: 1.7; }
+.capa .autores .lbl, .capa .prof .lbl { font-weight: 700; color: #1e3a5f; text-transform: uppercase; font-size: 9pt; letter-spacing: .12em; }
+.capa .prof { margin-top: 14px; font-size: 11.5pt; line-height: 1.7; }
+.capa .rodape { border-top: 2px solid #1e3a5f; padding-top: 12px; font-size: 10.5pt; color: #3e4c59; line-height: 1.7; }
 .sumario { page-break-after: always; }
 .toc { list-style: none; padding: 0; }
 .toc > li { margin: 10px 0; }
@@ -161,6 +185,11 @@ pre { background: #f0f4f8; padding: 8px; font-size: 8pt; white-space: pre-wrap; 
 pre code { background: none; padding: 0; }
 blockquote { border-left: 4px solid #9fb3c8; margin: 8px 0; padding: 2px 12px; color: #3e4c59; background: #f8fafc; }
 hr { border: 0; border-top: 1px solid #d9e2ec; margin: 14px 0; }
+td, th, p, li { overflow-wrap: anywhere; }
+td code, th code, p code, li code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
+pre { overflow-wrap: anywhere; word-break: break-all; }
+.mermaid svg { max-width: 100% !important; height: auto; }
+.doc, .sumario, .capa { max-width: 178mm; overflow: hidden; }
 .mermaid { text-align: center; margin: 10px 0; page-break-inside: avoid; }
 """
 
