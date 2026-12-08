@@ -89,7 +89,8 @@ Objetivo do usuário.
 
 **10a. Há resposta inadequada a moderar.**
 
-1. O RH modera a resposta (estende UC-17). O cenário continua no passo 10.
+1. Se o ator é o RH (extensão \*a ou 10b), ele modera a resposta (estende UC-17). O cenário continua no passo 10.
+2. Se o ator é o Gestor, ele não modera, porque a moderação é do RH (RF-035). O cenário segue a extensão 10b.
 
 **10b. Quem encerrou o ciclo foi o Gestor e o RH quer revisar as respostas antes da liberação.**
 
