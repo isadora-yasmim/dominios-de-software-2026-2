@@ -40,6 +40,12 @@ rectangle "Provedor de nuvem, região Brasil (ADR-14)" as NUVEM {
   node "Servidor de aplicação\n(contêiner OCI, 2..n instâncias)" as APP {
     node "JVM Java 21\n+ Tomcat" as JVM <<executionEnvironment>> {
       artifact "API REST e rotinas\n(JAR Spring Boot 3)" as JAR
+    note right of JAR
+      Componentes internos (DCmp-01 a DCmp-09):
+      organizacao, competencias, feedback, avaliacao,
+      desenvolvimento, analise, privacidade, notificacao
+      e compartilhado. Detalhes na descrição do DCmp backend.
+    end note
     }
   }
 

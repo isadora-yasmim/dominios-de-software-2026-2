@@ -38,7 +38,7 @@ Fonte: elaborado pelo grupo (2026), com base no ADR-03, ADR-04, ADR-05, ADR-06, 
 
 O diagrama mostra o ambiente de **produção**. Os seis atores humanos do diagrama de casos de uso usam o sistema pelo navegador do próprio dispositivo, que baixa a SPA do servidor web e conversa com a API apenas por HTTPS. O **Nginx** é o único ponto de entrada público (ADR-03): termina o TLS, serve os arquivos da SPA e encaminha `/api/` às instâncias do servidor de aplicação.
 
-O servidor de aplicação roda o **JAR Spring Boot** com Tomcat embutido (ADR-04), em pelo menos duas instâncias (ADR-14). O mesmo artefato contém a API REST e as rotinas agendadas que o ator **Relógio do sistema** dispara (UC-30 e UC-31, ADR-06).
+O servidor de aplicação roda o **JAR Spring Boot** com Tomcat embutido (ADR-04), em pelo menos duas instâncias (ADR-14). O mesmo artefato contém a API REST e as rotinas agendadas que o ator **Relógio do sistema** dispara (UC-30 e UC-31, ADR-06). Ele empacota os nove pacotes com componentes detalhados em `DCmp-01` a `DCmp-09` ([DCmp do backend](../n3-componentes/DCmp_Backend.md)); não são serviços implantáveis separados.
 
 O **esquema de banco de dados é instalado no servidor de banco**, no PostgreSQL 17 gerenciado pelo provedor, dividido nos esquemas `trilha`, `auditoria` e `confidencial` (ADR-05). A aplicação acessa o esquema `confidencial` com um papel de banco próprio, `app_confidencial`, usado só pelo componente de vínculo confidencial (ADR-10). As chaves de criptografia ficam no cofre de segredos, fora do banco e do código (ADR-11).
 
@@ -96,7 +96,7 @@ Ficam de fora do diagrama: os ambientes de desenvolvimento e homologação, que 
 - **Uma linha por papel de banco.** As três ligações entre a API e o banco mostram a separação de acesso do ADR-05 e do ADR-10, que é aplicada pelo banco e não só pelo código.
 - **Relógio do sistema ligado ao JAR.** As rotinas não têm nó próprio: rodam no agendador do Spring dentro do mesmo artefato (ADR-04, ADR-06). O ator foi mantido para que os atores do DImp sejam os mesmos do DCdu.
 - **Monitoramento fora dos sistemas externos.** O ADR-13 define exatamente dois sistemas externos (e-mail e canal de denúncias). O monitoramento do ADR-14 é serviço de operação, sem troca de dados do domínio, e aparece só na nota.
-- **Nome dos componentes.** O DImp mostra artefatos, não componentes. A coerência com os DCmp (item j do checklist do Apêndice 2) depende dos DCmp #97 e #98, que ainda não existem. Quando forem feitos: a SPA e o JAR do DImp devem corresponder ao DCmp do front-end e ao do back-end, e o componente de vínculo confidencial deve aparecer no DCmp do back-end como o único que usa o papel `app_confidencial`.
+- **Nome dos componentes (item j do checklist).** O JAR do DImp contém os módulos `organizacao`, `competencias`, `feedback`, `avaliacao`, `desenvolvimento`, `analise`, `privacidade`, `notificacao` e `compartilhado`, detalhados como `DCmp-01` a `DCmp-09` no [DCmp do backend](../n3-componentes/DCmp_Backend.md). São componentes internos do mesmo artefato, não unidades implantáveis separadas. O componente de vínculo confidencial é o único que usa o papel `app_confidencial`.
 
 ### Rastreabilidade
 
@@ -118,7 +118,7 @@ Ficam de fora do diagrama: os ambientes de desenvolvimento e homologação, que 
 | Item | Situação |
 |---|---|
 | b) Onde o esquema de banco de dados é instalado | Atendido: servidor de banco, PostgreSQL 17, esquemas `trilha`, `auditoria` e `confidencial` |
-| j) Todo componente do DImp aparece em algum DCmp e vice-versa | Pendente dos DCmp (#97, #98); ver "Decisões e observações" |
+| j) Todo componente do DImp aparece em algum DCmp e vice-versa | Atendido para o backend: os nove módulos do JAR correspondem a DCmp-01 a DCmp-09; a SPA e seus pacotes são detalhados no DCmp do frontend (#98) |
 
 ---
 

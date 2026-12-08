@@ -1,0 +1,34 @@
+@startuml DCmp-01_Organizacao
+!include ../../templates/estilo.puml
+right footer DCmp-01
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.organizacao" {
+  component "API de organização" as API
+  component "Aplicação e domínio\nAuthService\nOrganizacaoService" as APP
+  component "Repositórios\nColaborador, PerfilColaborador, Cargo, Equipe, ImportacaoCadastro, ConfiguracaoOrganizacao" as REPO
+  API --> APP : DTOs / comandos
+  APP --> REPO : persistência
+  interface "OrganizacaoService" as I_ORG
+  APP - I_ORG : fornece serviços de organização
+  interface "Auditoria" as AUD
+  APP ..> AUD : requer registro de auditoria
+  interface "DadosDoTitular" as TITULAR
+  APP - TITULAR : exporta, anonimiza ou elimina dados
+}
+database "PostgreSQL 17\nesquema trilha" as DB_trilha
+REPO --> DB_trilha : JDBC/TLS; papel app
+artifact "URL configurada do canal" as URL_DENUNCIA
+node "Canal de denúncias (externo)" as DENUNCIA <<externo>>
+URL_DENUNCIA ..> DENUNCIA : navegador abre link HTTPS
+note right of DENUNCIA
+Não há chamada do backend nem troca de dados.
+A SPA abre o link no navegador.
+end note
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml
