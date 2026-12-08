@@ -551,6 +551,19 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 
 ---
 
+## II.15 Diagramas de componentes do frontend (#98)
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-104 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Júlia de Souza Nascimento |
+| Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
+| O que a IA fez | Explicou a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada, e aplicou os ajustes pedidos na revisão da PR #138. |
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -566,3 +579,4 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 | 1.8 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: mensagem 4, ajustes da revisão do PR #135 |
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
+| 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
