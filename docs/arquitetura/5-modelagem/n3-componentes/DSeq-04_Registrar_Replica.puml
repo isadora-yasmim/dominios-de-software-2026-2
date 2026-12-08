@@ -1,4 +1,4 @@
-' DSeq-04 – Registrar réplica (UC-10) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' DSeq-04 – Registrar réplica (UC-10) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
 ' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
 
 @startuml DSeq-04_Registrar_Replica

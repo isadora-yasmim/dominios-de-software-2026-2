@@ -1,4 +1,4 @@
-' DSeq-08 – Responder avaliação nos modos identificado e confidencial (UC-14) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' DSeq-08 – Responder avaliação nos modos identificado e confidencial (UC-14) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
 ' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
 
 @startuml DSeq-08_Responder_Avaliacao_Identificada_ou_Confidencial

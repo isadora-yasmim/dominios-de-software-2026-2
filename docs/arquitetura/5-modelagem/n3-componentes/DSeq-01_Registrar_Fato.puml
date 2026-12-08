@@ -1,4 +1,4 @@
-' DSeq-01 – Registrar fato observado (UC-06) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' DSeq-01 – Registrar fato observado (UC-06) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
 ' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
 
 @startuml DSeq-01_Registrar_Fato

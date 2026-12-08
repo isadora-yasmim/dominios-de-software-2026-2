@@ -1,4 +1,4 @@
-' DSeq-11 – Liberar e consultar os resultados do ciclo (UC-15, UC-22) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' DSeq-11 – Liberar e consultar os resultados do ciclo (UC-15, UC-22) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
 ' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
 
 @startuml DSeq-11_Liberar_Resultados

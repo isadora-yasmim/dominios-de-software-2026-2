@@ -1,7 +1,7 @@
 # Planejamento da 2ª etapa e tabela de autoria e revisão
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado · **Prazo:** 08/12/2026
-**Versão:** 1.2 · **Issue:** #78 · **Autora:** Isadora Yasmim da Silva · **Revisor(a):** Júlia de Souza Nascimento
+**Versão:** 1.3 · **Issue:** #78 · **Autora:** Isadora Yasmim da Silva · **Revisor(a):** Júlia de Souza Nascimento
 
 | Item | Descrição |
 |---|---|
@@ -66,7 +66,7 @@ Os identificadores seguem a convenção que será fixada no guia de padrões (#7
 | #97 | DCmp do backend | 5 (N3) | Isadora | Júlia | Autora do DCmp do frontend (interfaces entre os dois) |
 | #98 | DCmp do frontend | 5 (N3) | Júlia | Isadora | Autora do DCmp do backend |
 | #99 | ECBD – DCD/MER e DDC por pacote | 5 (N3) | Ana Luísa | Isadora | Autora do modelo ER da 1ª etapa |
-| #100 | DSeq entre componentes – parte 1 (feedback e ciclo de avaliação) | 5 (N3) | Davi | Ana Luísa | Autora da parte 2 (mesma notação e componentes) |
+| #100 | DSeq entre componentes – parte 1 (feedback e ciclo de avaliação) | 5 (N3) | Davi | Verônica | Revisão assumida por Verônica no PR #141; a Ana Luísa, prevista antes, é a autora da parte 2 |
 | #101 | DSeq entre componentes – parte 2 (autenticação, organização, planos, painéis e LGPD) | 5 (N3) | Ana Luísa | Davi | Autor da parte 1 |
 | **N4 – Código** ||||||
 | #102 | EOBD – tabelas, tipos e tamanhos | 5 (N4) | Ana Luísa | Verônica | Confere tamanhos e tipos com os RNF de segurança e LGPD |
@@ -93,11 +93,11 @@ Nas 34 linhas da seção 3, autor e revisor são pessoas diferentes. A conferên
 
 | Integrante | Usuário no GitHub | Autor(a) | Revisor(a) | Total |
 |---|---|---|---|---|
-| Ana Luísa Pereira dos Santos | `AnaLuisaPS07` | 7 | 7 | 14 |
+| Ana Luísa Pereira dos Santos | `AnaLuisaPS07` | 7 | 6 | 13 |
 | Davi Augusto Ferreira de Carvalho | `DaviAugusto778` | 7 | 6 | 13 |
 | Isadora Yasmim da Silva | `isadora-yasmim` | 7 | 7 | 14 |
 | Júlia de Souza Nascimento | `jusouzn` | 6 | 7 | 13 |
-| Verônica Ribeiro Oliveira Palmeira | `Veronicapalmeira` | 7 | 7 | 14 |
+| Verônica Ribeiro Oliveira Palmeira | `Veronicapalmeira` | 7 | 8 | 15 |
 | **Total** | | **34** | **34** | **68** |
 
 Todos os integrantes são autores de pelo menos um item e revisores de pelo menos um outro.
@@ -122,3 +122,4 @@ Todos os integrantes são autores de pelo menos um item e revisores de pelo meno
 | 1.0 | 19/11/2026 | Isadora Yasmim da Silva | Proposta inicial da distribuição de autoria e revisão das issues #78 a #111 |
 | 1.1 | 19/11/2026 | Isadora Yasmim da Silva | Distribuição confirmada pelo grupo, revisores registrados nas issues e situação das pendências atualizada |
 | 1.2 | 19/11/2026 | Isadora Yasmim da Silva | Servidor do Discord criado; convite à docente aguardando o usuário dela |
+| 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Revisora da #100 passa a ser Verônica Ribeiro Oliveira Palmeira (PR #141); totais da seção 4.2 atualizados |

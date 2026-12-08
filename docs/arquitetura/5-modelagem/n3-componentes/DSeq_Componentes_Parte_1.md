@@ -1,7 +1,7 @@
 # Diagramas de sequência entre componentes – parte 1: feedback e ciclo de avaliação
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #100 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #100 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 
 | Item | Descrição |
 |---|---|
@@ -81,7 +81,7 @@
 | Propósito | Mostrar o caminho completo de uma requisição, da tela ao repositório, com a validação de sessão e CSRF, a validação do fato e a auditoria |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-06; RF-011, RF-018, RN-001, RNF-005, RNF-021; ADR-08, ADR-09; DCmp-01, DCmp-03, DCmp-07, DCmp-09, DCmp-11, DCmp-15; T-42; PIhc-06 |
 | Fonte | [`DSeq-01_Registrar_Fato.puml`](DSeq-01_Registrar_Fato.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -108,7 +108,7 @@ O Emissor informa o colaborador observado, a data e a descrição. A requisiçã
 | Propósito | Mostrar o rascunho salvo a cada campo, a definição do modo de identificação pela hierarquia e a diferença entre o envio identificado e o confidencial |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-08; RF-011, RF-013, RF-016, RF-019, RF-021, RF-022, RN-002, RN-003, RN-004, RNF-012, RNF-015, RNF-024; UC08-D01, UC08-D04; ADR-06, ADR-10; DCmp-01, DCmp-03, DCmp-04, DCmp-07, DCmp-08, DCmp-15; T-08 a T-13; PIhc-08 |
 | Fonte | [`DSeq-02_Registrar_Feedback.puml`](DSeq-02_Registrar_Feedback.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -137,7 +137,7 @@ No envio identificado, uma única transação marca o feedback como enviado, cri
 | Propósito | Mostrar a criação da solicitação com o aviso do modo de cada destinatário e as duas respostas possíveis: atender pelo DSeq-02 ou recusar |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-09, UC-08; RF-019, RF-031, RN-004, RNF-005; UC09-D01, UC09-D02; DCmp-01, DCmp-03, DCmp-07, DCmp-08, DCmp-15; T-43; PIhc-09; DSeq-02 |
 | Fonte | [`DSeq-03_Solicitar_Feedback.puml`](DSeq-03_Solicitar_Feedback.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -164,7 +164,7 @@ A simulação calcula, sem gravar, o modo de identificação de cada destinatár
 | Propósito | Mostrar a autorização por escopo na leitura do feedback, o rascunho da réplica e o aviso ao emissor, inclusive quando o feedback é confidencial |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-10; RF-018, RF-020, RN-003, RNF-005, RNF-012; UC10-D01, UC10-D02, UC10-D03, UC10-D04; ADR-09, ADR-10; DCmp-01, DCmp-03, DCmp-07, DCmp-08, DCmp-15; T-25, T-26; PIhc-10 |
 | Fonte | [`DSeq-04_Registrar_Replica.puml`](DSeq-04_Registrar_Replica.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -191,7 +191,7 @@ Fonte: elaborado pelo grupo (2026), com base no UC-10, no ADR-09, no ADR-10 e no
 | Propósito | Mostrar a sugestão de horários, a recusa de sessão para feedback confidencial e o comunicado e o lembrete gravados no agendamento |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-11, UC-31; RF-037, RF-038, RF-039, RNF-005; UC11-D01, UC11-D02; ADR-06, ADR-13; DCmp-01, DCmp-03, DCmp-07, DCmp-08, DCmp-15; T-46; PIhc-11; DSeq-06 |
 | Fonte | [`DSeq-05_Agendar_Sessao.puml`](DSeq-05_Agendar_Sessao.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -218,7 +218,7 @@ As sugestões vêm só dos horários livres informados no próprio sistema (`Dis
 | Propósito | Mostrar as duas rotinas automáticas de notificação, a trava entre instâncias e a única comunicação do back-end com um sistema externo |
 | Público-alvo | Equipe de desenvolvimento e operação |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-31, UC-11; RF-037, RF-040, DS-10; ADR-06, ADR-11, ADR-13; DCmp-01, DCmp-07, DCmp-08, DCmp-09; DImp-01 |
 | Fonte | [`DSeq-06_Enviar_Lembretes_e_Emails.puml`](DSeq-06_Enviar_Lembretes_e_Emails.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -245,7 +245,7 @@ O Relógio do sistema dispara as rotinas no agendador do Spring. `AgendadorComTr
 | Propósito | Mostrar o planejamento salvo por etapa e a abertura, que cria os convites, os indicadores e os check-ins e notifica avaliados e avaliadores |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-13; RF-005 a RF-007, RF-022 a RF-027, RN-004, RN-005, RNF-015; UC13-D03; ADR-06, ADR-09; DCmp-01, DCmp-02, DCmp-04, DCmp-05, DCmp-07, DCmp-08, DCmp-16; T-29 a T-34; PIhc-13 |
 | Fonte | [`DSeq-07_Planejar_e_Abrir_Ciclo.puml`](DSeq-07_Planejar_e_Abrir_Ciclo.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -272,7 +272,7 @@ O ciclo nasce `PLANEJADO`, com os avaliados confirmados como membros da equipe d
 | Propósito | Mostrar a consulta às evidências dentro das regras de visibilidade, o rascunho preso ao convite e a gravação da resposta com o vínculo confidencial separado |
 | Público-alvo | Equipe de desenvolvimento e responsável pela privacidade |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-14; RF-009, RF-019, RF-022, RF-027, RF-028, RN-001, RN-004, RNF-003, RNF-012, RNF-015; UC14-D01, UC14-D03; DS-12; M-04; ADR-05, ADR-10, ADR-11; DCmp-02, DCmp-03, DCmp-04, DCmp-07, DCmp-16; T-14 a T-18; PIhc-14 |
 | Fonte | [`DSeq-08_Responder_Avaliacao_Identificada_ou_Confidencial.puml`](DSeq-08_Responder_Avaliacao_Identificada_ou_Confidencial.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -299,7 +299,7 @@ Ao abrir o convite, `AvaliacaoService` busca o questionário em `CompetenciaServ
 | Propósito | Mostrar as duas transações separadas, o registro de acesso reduzido no Nginx e a auditoria sem ator na criação da resposta, como pede o ADR-10 |
 | Público-alvo | Equipe de desenvolvimento, operação e responsável pela privacidade |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-14; RN-004, RNF-003, RNF-005; UC14-D02, UC14-D03; DS-12; ADR-03, ADR-10, ADR-12; DCmp-04, DCmp-07, DCmp-16; DImp-01; T-14 a T-18; PIhc-14; DSeq-08 |
 | Fonte | [`DSeq-09_Responder_Avaliacao_Anonima.puml`](DSeq-09_Responder_Avaliacao_Anonima.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -326,7 +326,7 @@ A abertura do convite e o rascunho são os mesmos do DSeq-08. Este diagrama most
 | Propósito | Mostrar a participação sem revelar quem respondeu e o encerramento com a consolidação incluída (UC-16), em uma única transação que é desfeita em caso de falha |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-15, UC-16; RF-010, RF-029, RF-032, RF-033, RN-005, RN-008, RNF-007, RNF-012, RNF-015; UC15-D02, UC15-D03, UC16-D01, UC16-D02; M-08; ADR-10; DCmp-04, DCmp-05, DCmp-07, DCmp-16; T-28, T-35, T-36; PIhc-15, PIhc-16 |
 | Fonte | [`DSeq-10_Encerrar_e_Consolidar_Ciclo.puml`](DSeq-10_Encerrar_e_Consolidar_Ciclo.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -353,7 +353,7 @@ A participação é contada pelos convites, por avaliado, modalidade e situaçã
 | Propósito | Mostrar a liberação explícita dos resultados e a consulta do avaliado, que recebe só o resultado consolidado |
 | Público-alvo | Equipe de desenvolvimento |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | UC-15, UC-22; RF-032, RF-033, RF-035, RN-005, RNF-005, RNF-020; UC15-D01; M-08; ADR-09, ADR-10; DCmp-04, DCmp-07, DCmp-08, DCmp-12, DCmp-16; T-19; PIhc-16 |
 | Fonte | [`DSeq-11_Liberar_Resultados.puml`](DSeq-11_Liberar_Resultados.puml) |
 | Versão | 1.0 (08/12/2026) |
@@ -380,7 +380,7 @@ A liberação só é aceita com o ciclo `ENCERRADO`. Ela grava `RESULTADOS_LIBER
 | Propósito | Mostrar a única leitura do vínculo confidencial por uma pessoa, com a auditoria gravada antes da leitura, como pedem o ADR-10 e o ADR-12 |
 | Público-alvo | Equipe de desenvolvimento, responsável pela privacidade e revisores da matriz da arquitetura |
 | Autor | Davi Augusto Ferreira de Carvalho |
-| Revisora | Ana Luísa Pereira dos Santos |
+| Revisora | Verônica Ribeiro Oliveira Palmeira |
 | Referências | RN-004, RNF-001, RNF-003, RNF-005; DS-12; M-04; ADR-09, ADR-10, ADR-11, ADR-12; PC-02, PC-10; DCmp-01, DCmp-04, DCmp-07, DCmp-16 |
 | Fonte | [`DSeq-12_Consultar_Identidade_Confidencial.puml`](DSeq-12_Consultar_Identidade_Confidencial.puml) |
 | Versão | 1.0 (08/12/2026) |

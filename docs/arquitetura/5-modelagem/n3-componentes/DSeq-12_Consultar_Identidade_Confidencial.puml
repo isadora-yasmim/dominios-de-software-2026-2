@@ -1,4 +1,4 @@
-' DSeq-12 – Consultar a identidade do emissor confidencial (ADR-10, item 6) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' DSeq-12 – Consultar a identidade do emissor confidencial (ADR-10, item 6) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
 ' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
 
 @startuml DSeq-12_Consultar_Identidade_Confidencial

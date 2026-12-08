@@ -1,4 +1,4 @@
-' DSeq-09 – Responder avaliação no modo anônimo (UC-14) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Ana Luísa Pereira dos Santos
+' DSeq-09 – Responder avaliação no modo anônimo (UC-14) · Issue #100 · Autor: Davi Augusto Ferreira de Carvalho · Revisora: Verônica Ribeiro Oliveira Palmeira
 ' Guia de padrões: docs/arquitetura/Padroes.md (#79). Descrição: DSeq_Componentes_Parte_1.md
 
 @startuml DSeq-09_Responder_Avaliacao_Anonima
