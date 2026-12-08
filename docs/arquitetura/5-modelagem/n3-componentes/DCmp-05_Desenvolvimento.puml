@@ -1,0 +1,35 @@
+@startuml DCmp-05_Desenvolvimento
+!include ../../templates/estilo.puml
+right footer DCmp-05
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.desenvolvimento" {
+  component "API de desenvolvimento" as API
+  component "Aplicação e domínio\nDesenvolvimentoService" as APP
+  component "Repositórios\nMeta, Indicador, MedicaoIndicador, CheckIn, PlanoAcao, AcaoPlano" as REPO
+  API --> APP : DTOs / comandos
+  APP --> REPO : persistência
+  interface "DesenvolvimentoService" as I_DEV
+  APP - I_DEV : fornece serviços de desenvolvimento
+  interface "Auditoria" as AUD
+  APP ..> AUD : requer registro de auditoria
+  interface "DadosDoTitular" as TITULAR
+  APP - TITULAR : exporta, anonimiza ou elimina dados
+  interface "Notificador" as NOT
+  APP ..> NOT : solicita lembretes
+  interface "OrganizacaoService" as REQ0
+  APP ..> REQ0 : usa serviço público
+  interface "FeedbackService" as REQ1
+  APP ..> REQ1 : usa serviço público
+  interface "CompetenciaService" as REQ2
+  APP ..> REQ2 : usa serviço público
+}
+database "PostgreSQL 17\nesquema trilha" as DB_trilha
+REPO --> DB_trilha : JDBC/TLS; papel app
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml

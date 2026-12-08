@@ -1,0 +1,52 @@
+@startuml DCmp-07_Privacidade
+!include ../../templates/estilo.puml
+right footer DCmp-07
+top to bottom direction
+skinparam componentStyle uml2
+
+package "trilha.privacidade" {
+  component "API de privacidade" as API
+  component "PrivacidadeService" as PRIV
+  component "AuditoriaService" as AUDIT
+  component "DadosDoTitularService" as TITULAR
+  component "VinculoConfidencialService" as VINC <<confidencial>>
+  component "Repositórios do domínio\nSolicitacaoTitular, Consentimento,\nRegistroAuditoria" as REPO
+  component "RepositorioVinculoConfidencial" as VINC_REPO <<confidencial>>
+  interface "PrivacidadeService" as I_PRIV
+  interface "VinculoConfidencialService" as I_VINC <<confidencial>>
+  PRIV - I_PRIV
+  VINC - I_VINC
+  interface "Auditoria" as I_AUD
+  interface "DadosDoTitular" as I_TITULAR
+  interface "OrganizacaoService" as I_ORG
+
+  API --> PRIV : DTOs / comandos
+  PRIV --> REPO : persistência de dados LGPD
+  PRIV ..> VINC : consulta controlada de identidade
+  PRIV ..> AUDIT : registra a consulta antes de responder
+  VINC --> VINC_REPO : persistência isolada
+  AUDIT - I_AUD
+  TITULAR - I_TITULAR
+  PRIV ..> TITULAR : direitos e retenção
+  PRIV ..> I_ORG : valida perfil e escopo
+}
+
+database "PostgreSQL 17\nesquema trilha" as DB_TRILHA
+database "PostgreSQL 17\nesquema auditoria" as DB_AUDITORIA
+database "PostgreSQL 17\nesquema confidencial" as DB_CONF <<confidencial>>
+node "Cofre de segredos" as VAULT
+artifact "K_vinculo" as KEY <<confidencial>>
+
+REPO --> DB_TRILHA : JDBC/TLS; papel app
+REPO --> DB_AUDITORIA : JDBC/TLS; app\nINSERT/SELECT
+VINC_REPO --> DB_CONF : JDBC/TLS; app_confidencial\npool próprio
+VAULT --> KEY
+KEY ..> VINC : entregue em tempo de execução
+
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml

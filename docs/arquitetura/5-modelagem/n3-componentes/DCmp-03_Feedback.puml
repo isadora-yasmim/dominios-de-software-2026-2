@@ -1,0 +1,37 @@
+@startuml DCmp-03_Feedback
+!include ../../templates/estilo.puml
+right footer DCmp-03
+top to bottom direction
+skinparam componentStyle uml2
+package "trilha.feedback" {
+  component "API de feedback" as API
+  component "Aplicação e domínio\nFeedbackService" as APP
+  component "Repositórios\nFato, Feedback, VersaoFeedback, Replica, SolicitacaoFeedback, SessaoFeedback" as REPO
+  API --> APP : DTOs / comandos
+  APP --> REPO : persistência
+  interface "FeedbackService" as I_FEEDBACK
+  APP - I_FEEDBACK : fornece serviços de feedback
+  interface "Auditoria" as AUD
+  APP ..> AUD : requer registro de auditoria
+  interface "DadosDoTitular" as TITULAR
+  APP - TITULAR : exporta, anonimiza ou elimina dados
+  interface "Notificador" as NOT
+  APP ..> NOT : solicita lembretes
+  interface "ConsultaCiclo" as CIC
+  APP ..> CIC : valida feedback formal
+  interface "OrganizacaoService" as REQ0
+  APP ..> REQ0 : usa serviço público
+  interface "CompetenciaService" as REQ1
+  APP ..> REQ1 : usa serviço público
+  }
+database "PostgreSQL 17\nesquema trilha" as DB_trilha
+REPO --> DB_trilha : JDBC/TLS; papel app
+interface "VinculoConfidencialService" as VINC_REF <<confidencial>>
+APP ..> VINC_REF : persiste vínculo separado
+legend right
+  |= Símbolo |= Significado |
+  |<#FFFFFF> | Componente do backend |
+  |<#F2F2F2> | Sistema externo |
+  |<#FBE5D6> | Dado ou componente confidencial |
+endlegend
+@enduml
