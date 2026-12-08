@@ -1,7 +1,7 @@
 # Referências
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.14 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.15 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -176,6 +176,7 @@ Os prompts completos, na ordem em que foram enviados, estão no [Apêndice II](a
 | REF-108 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos diagramas de sequência de operações de classe DSeq-31 a DSeq-33 e de sua descrição a partir da issue #104, dos DCla (#103), dos casos de uso UC-08, UC-14 e UC-16 e do ADR-10, e para acrescentar as assinaturas `medicoesDoCiclo` (DCla-11) e os parâmetros de `ConsolidadorResultados.consolidar` (DCla-08). Questão: Apêndice II, Seção II.19. | [DSeq de operações de classe](../arquitetura/5-modelagem/n4-codigo/DSeq_Operacoes_de_Classe.md) (#104), seção 9; [DCla do backend](../arquitetura/5-modelagem/n4-codigo/DCla_Backend.md) (#103), Referências |
 | REF-109 | ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos contratos de operação CTR-01 a CTR-03 a partir da issue #105, dos DSeq-31 a DSeq-33 (#104), dos DCla (#103), dos casos de uso UC-08, UC-14 e UC-16 e das decisões arquiteturais, e para revisar os PRs #140, #141 e #143. Questão: Apêndice II, Seção II.20. | [Contratos de operação](../arquitetura/5-modelagem/n4-codigo/CTR_Contratos_de_Operacao.md) (#105), seção 8 |
 | REF-110 | ANTHROPIC. Claude Code (modelo Claude Sonnet 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os DSeq-15 a DSeq-29 e a descrição consolidada a partir da issue #101, dos casos de uso, do DCmp, do DDC, do EOBD e das decisões arquiteturais, e para aplicar os ajustes das revisões. Questão: Apêndice II, Seção II.21. | [DSeq entre componentes – parte 2](../arquitetura/5-modelagem/n3-componentes/DSeq_Componentes_Parte_2.md) (#101), Referências |
+| REF-111 | ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para escrever o script que gera a matriz de rastreabilidade da arquitetura, redigir a sua descrição e conferir os itens a a j do checklist de consistência a partir da issue #106, e para nomear nos DSeq-02 e DSeq-05 as classes do ECBD que faltavam. Questão: Apêndice II, Seção II.22. | [Matriz de rastreabilidade da arquitetura](../arquitetura/2-stakeholders/Matriz_Rastreabilidade_Arquitetura.md) (#106), seção 8; [`scripts/gerar_matriz_arquitetura.py`](../../scripts/gerar_matriz_arquitetura.py); [DSeq entre componentes – parte 1](../arquitetura/5-modelagem/n3-componentes/DSeq_Componentes_Parte_1.md) (#100), versão 1.1 |
 
 ---
 
@@ -210,3 +211,4 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 | 1.12 | 08/12/2026 | Isadora Yasmim da Silva | REF-108: uso de IA nos DSeq de operações de classe (#104); DSeq-31 a DSeq-33 acrescentados em "Usada em" da REF-01, REF-26 e REF-55 |
 | 1.13 | 08/12/2026 | Verônica Ribeiro Oliveira Palmeira | REF-109: uso de IA nos contratos de operação (#105); contratos acrescentados em "Usada em" da REF-01 e da REF-23; situação do cap. 11 do Larman atualizada na seção 9; versão do cabeçalho alinhada ao histórico |
 | 1.14 | 08/12/2026 | Ana Luísa Pereira dos Santos | REF-110: uso de IA nos DSeq entre componentes, parte 2 (#101); parte 2 acrescentada em "Usada em" da REF-01, REF-26 e REF-55 |
+| 1.15 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | REF-111: uso de IA na matriz de rastreabilidade da arquitetura (#106) |

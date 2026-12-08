@@ -32,6 +32,10 @@ API -> FS : criarRascunho(usuario, comando)
 FS -> ORG : consultarDirecao(emissor, receptor)
 ORG --> FS : direção pela hierarquia
 FS -> FS : define o modo de identificação (RN-004, UC08-D04)
+opt receptor é uma equipe (UC-08, extensão 3a)
+  FS -> ORG : listarMembros(equipe, data do feedback)
+  ORG --> FS : membros da equipe na data (M-09)
+end
 opt modalidade formal
   FS -> CIC : listarCiclosElegiveis(emissor, receptor)
   CIC --> FS : ciclos abertos, objetivos e indicadores
@@ -57,7 +61,8 @@ ATOR -> UI : pede para enviar
 UI -> CLI : verificarTermos(textos)
 CLI -> API : POST /api/v1/feedbacks/{id}/verificacao
 API -> FS : verificarEnvio(usuario, id)
-FS -> FS : confere RN-002 (pelo menos um fato) e a lista de termos (RNF-024)
+FS -> REPO : buscar TermoOfensivo ativos
+FS -> FS : confere RN-002 (pelo menos um fato) e os termos ofensivos (RNF-024)
 FS --> API : pendências, alertas e público que verá o conteúdo e a identidade
 API --> CLI : 200 OK
 CLI --> UI : resumo
@@ -68,7 +73,7 @@ CLI -> API : POST /api/v1/feedbacks/{id}/envio
 API -> FS : enviarFeedback(usuario, id)
 alt modo identificado
   group transação (esquema trilha)
-    FS -> REPO : marcar ENVIADO, criar VersaoFeedback 1,\nFeedbackFato e FeedbackCompetencia
+    FS -> REPO : marcar ENVIADO, criar VersaoFeedback 1,\nFeedbackFato, FeedbackCompetencia e,\nse o receptor é equipe, MembroFeedbackEquipe
     FS -> AUD : registrar(CRIACAO, Feedback, ator = Emissor)
     FS -> NOT : notificar(receptor, FEEDBACK_RECEBIDO)
     NOT -> NOT : grava Notificacao e mensagem na caixa de saída (ADR-06)
