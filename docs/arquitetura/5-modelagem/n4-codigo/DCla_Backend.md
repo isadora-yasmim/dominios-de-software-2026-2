@@ -1,7 +1,7 @@
 # DCla – Diagramas de classes dos componentes do backend
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #103 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.2 · **Data:** 08/12/2026 · **Issue:** #103 e #104 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -335,7 +335,7 @@ Fonte: elaborado pelo grupo (2026), com base no DCmp-04 e no ADR-10.
 | `AvaliacaoController` | controlador | Endpoints do ciclo, da resposta, da moderação e do resultado (T-14 a T-19, T-28 a T-38) | — |
 | `CicloRequest`, `RespostaRequest`, `ResultadoResponse` | DTO | `ResultadoResponse` traz só dados consolidados e os critérios do cálculo | 400 |
 | `AvaliacaoService` | serviço | Fluxo do ciclo; implementa `ConsultaCiclo` e `DadosDoTitular` | 403 perfil; 404 convite de outro avaliador ou fora do escopo; 409 ciclo fora do status esperado ou convite já respondido; 422 prazo vencido, item obrigatório ausente ou modo não permitido (RN-004) |
-| `ConsolidadorResultados` | serviço | Cálculo da consolidação, sem acesso a banco | — |
+| `ConsolidadorResultados` | serviço | Cálculo da consolidação, sem acesso a banco: recebe as respostas, os questionários e as medições já lidos pelo `AvaliacaoService` (DSeq-33) | — |
 | `CicloAvaliacaoRepository`, `ConviteAvaliacaoRepository`, `RespostaAvaliacaoRepository` | repositório | Consultas próprias. Demais: `ResultadoConsolidadoRepository` | — |
 
 ---
@@ -417,7 +417,7 @@ Fonte: elaborado pelo grupo (2026), com base no DCmp-05.
 |---|---|---|---|
 | `DesenvolvimentoController` | controlador | Planos (T-20 a T-22), metas (T-23, T-24, T-64) e check-ins (T-59) | — |
 | `PlanoAcaoRequest`, `MetaRequest`, `CheckInRequest` | DTO | Entrada da API; o plano recebe só `feedbackId`, e os participantes são definidos pelo serviço | 400 |
-| `DesenvolvimentoService` | serviço | `criarPlanoAcao` (UC-19, alternativa sugerida para o #104) lê o feedback de origem e aplica RN-006; metas, medições e check-ins; operações chamadas por `avaliacao` (`criarIndicadoresDoCiclo`, `agendarCheckInsDoCiclo`); rotina `lembrarPrazos`; `DadosDoTitular` | 403 quem não é participante; 404 feedback ou plano fora do escopo; 409 já existe plano para o feedback; 422 feedback não construtivo ou datas inválidas |
+| `DesenvolvimentoService` | serviço | `criarPlanoAcao` (UC-19, alternativa sugerida para o #104) lê o feedback de origem e aplica RN-006; metas, medições e check-ins; operações chamadas por `avaliacao` (`criarIndicadoresDoCiclo`, `agendarCheckInsDoCiclo`, `medicoesDoCiclo`); rotina `lembrarPrazos`; `DadosDoTitular` | 403 quem não é participante; 404 feedback ou plano fora do escopo; 409 já existe plano para o feedback; 422 feedback não construtivo ou datas inválidas |
 | `MetaRepository`, `PlanoAcaoRepository`, `CheckInRepository` | repositório | Consultas próprias. Demais: `IndicadorRepository`, `ConfiguracaoCheckInRepository` | — |
 
 ---
@@ -715,7 +715,7 @@ Toda tabela do EOBD corresponde a uma classe ou a uma coleção de classe nos DC
 
 ## Operações para os DSeq e contratos
 
-A issue #104 escolhe três operações com regra de negócio, e a #105 escreve um contrato para cada. As sugeridas estão nos DCla com estas assinaturas:
+A issue #104 escolheu as três primeiras operações da Tabela 14, detalhadas nos DSeq-31 a DSeq-33 ([DSeq de operações de classe](DSeq_Operacoes_de_Classe.md)); a #105 escreve um contrato para cada. As alternativas ficam com os DSeq entre componentes (#101). As assinaturas nos DCla são:
 
 **Tabela 14 – Operações candidatas aos DSeq-31 a DSeq-33 e aos CTR-01 a CTR-03.**
 
@@ -737,7 +737,7 @@ A issue #104 escolhe três operações com regra de negócio, e a #105 escreve u
 |---|---|
 | a) Classes do MER/DCD no dicionário | Atendido pelo ECBD (#99). Toda entidade dos DCla vem do DCD ou dos acréscimos do EOBD (Tabela 12) |
 | c) DImp, DPac e DCmp mostram o banco | Os repositórios dos DCla correspondem aos componentes de persistência dos DCmp; os esquemas `trilha`, `auditoria` e `confidencial` são os do EOBD |
-| f) Toda operação do DCla aparece em DSeq e tem contrato | Pendente: depende dos DSeq (#100, #101, #104) e dos contratos (#105). Os contratos são exigidos para 3 operações (Tabela 14); as demais operações devem aparecer nos DSeq entre componentes |
+| f) Toda operação do DCla aparece em DSeq e tem contrato | Parcial: as três operações da Tabela 14 escolhidas pela #104 aparecem nos DSeq-31 a DSeq-33 e terão os contratos CTR-01 a CTR-03 (#105); as demais operações devem aparecer nos DSeq entre componentes (#100, #101) |
 | j) Componentes coerentes entre DImp, DPac, DCmp e DCla | Atendido: cada componente dos DCmp-01 a DCmp-09 tem classe correspondente (Tabela 2 e Tabela 11), nos pacotes do DPac-02, dentro do JAR do DImp-01 |
 
 ---
@@ -774,6 +774,7 @@ A issue #104 escolhe três operações com regra de negócio, e a #105 escreve u
 
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para redigir a primeira versão dos diagramas de classes DCla-01 a DCla-29 e de suas descrições a partir da issue #103, dos DCmp (#97, #98), do ECBD (#99), do EOBD (#102) e das decisões arquiteturais (#80). Questão: Apêndice II, Seção II.16 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #140 e corrigir os DCla-05, DCla-06 e DCla-13 (emissor oculto também no modo anônimo, ADR-10, item 1), gerar de novo as imagens dos DCla-05, DCla-06, DCla-10 e DCla-13 e resolver o conflito de mesclagem com a `main`. Questão: Apêndice II, Seção II.18 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para acrescentar `medicoesDoCiclo` ao DCla-11 e os parâmetros `questionarios` e `medicoes` a `ConsolidadorResultados.consolidar` no DCla-08, junto com os DSeq-31 a DSeq-33 (#104). Questão: Apêndice II, Seção II.19 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
 
@@ -785,3 +786,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Isadora Yasmim da Silva | Versão inicial: DCla-01 a DCla-20 (issue #103) |
 | 1.1 | 08/12/2026 | Isadora Yasmim da Silva | Revisão do PR #140: emissor oculto nos modos confidencial e anônimo (DCla-05, DCla-06, DCla-13); imagem do DCla-10 gerada de novo |
+| 1.2 | 08/12/2026 | Isadora Yasmim da Silva | DSeq de operações (#104, decisão D-05): `DesenvolvimentoService.medicoesDoCiclo` (DCla-11) e parâmetros `questionarios` e `medicoes` em `ConsolidadorResultados.consolidar` (DCla-08); Tabelas 14 e 15 atualizadas |
