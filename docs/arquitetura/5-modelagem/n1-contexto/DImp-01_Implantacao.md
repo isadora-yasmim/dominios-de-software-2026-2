@@ -1,7 +1,7 @@
 # Diagrama de implantação com atores
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.0 · **Data:** 08/12/2026 · **Issue:** #87 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
+**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #87 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
 
 | Item | Descrição |
 |---|---|
@@ -26,7 +26,7 @@
 | Revisora | Isadora Yasmim da Silva |
 | Referências | ADR-01, ADR-02, ADR-03, ADR-04, ADR-05, ADR-06, ADR-08, ADR-10, ADR-11, ADR-12, ADR-13, ADR-14; RF-002, RF-064; RNF-003, RNF-004, RNF-005, RNF-010, RNF-011, RNF-029, RNF-033; RN-009; UC-30, UC-31 |
 | Fonte | [`DImp-01_Implantacao.puml`](DImp-01_Implantacao.puml) |
-| Versão | 1.0 (08/12/2026) |
+| Versão | 1.1 (08/12/2026) |
 
 **Figura 1 – Implantação do sistema com atores (DImp-01).**
 
@@ -90,6 +90,9 @@ Ficam de fora do diagrama: os ambientes de desenvolvimento e homologação, que 
 
 ### Decisões e observações
 
+- **Quantidade de elementos (7 ± 2).** Os elementos principais do diagrama são os **8 nós**: dispositivo do usuário, servidor web, servidor de aplicação, cofre de segredos, servidor de banco, armazenamento de backup, serviço de e-mail e canal de denúncias. Os 7 atores não entram nessa conta: são exigidos pela issue e vêm do DCdu, com os mesmos nomes.
+- **Legibilidade.** O diagrama é desenhado de cima para baixo e com rótulos curtos, para caber numa página A4 sem reduzir a fonte. Os detalhes de cada ligação (portas, redirecionamento da porta 80, permissões de cada papel de banco) ficam na Tabela 2.
+- **Nota.** A nota sobre o ambiente de produção e o monitoramento vale para o diagrama inteiro e por isso fica solta, sem ligação a um nó.
 - **Uma linha por papel de banco.** As três ligações entre a API e o banco mostram a separação de acesso do ADR-05 e do ADR-10, que é aplicada pelo banco e não só pelo código.
 - **Relógio do sistema ligado ao JAR.** As rotinas não têm nó próprio: rodam no agendador do Spring dentro do mesmo artefato (ADR-04, ADR-06). O ator foi mantido para que os atores do DImp sejam os mesmos do DCdu.
 - **Monitoramento fora dos sistemas externos.** O ADR-13 define exatamente dois sistemas externos (e-mail e canal de denúncias). O monitoramento do ADR-14 é serviço de operação, sem troca de dados do domínio, e aparece só na nota.
@@ -143,3 +146,4 @@ A lista consolidada do projeto está em [Referências](../../../entrega/Referenc
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Versão inicial (issue #87) |
+| 1.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Ajustes da revisão do PR #126: layout de cima para baixo e rótulos curtos (legibilidade em A4), registro dos 7 ± 2 elementos e nota solta |

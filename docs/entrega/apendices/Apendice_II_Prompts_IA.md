@@ -212,7 +212,7 @@ A main recebeu um novo merge, verifique se há algo novo há se adaptar
 | Data de acesso | 07 e 08 dez. 2026 |
 | Integrante | Davi Augusto Ferreira de Carvalho |
 | Artefato | DImp-01 (`docs/arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.puml` e `.md`) e cor de artefato confidencial em `docs/arquitetura/templates/estilo.puml` |
-| O que a IA fez | Levantou as issues do integrante que já podiam ser feitas (mensagens 1 e 2) e redigiu o DImp-01 e sua descrição a partir da issue #87 e dos ADR-03 a ADR-06 e ADR-10 a ADR-14 (mensagem 3). Depois, redigiu a descrição do PR no formato dos PRs do grupo (mensagem 4) e conferiu o DImp-01 com as seções 3 e 4 (#83 a #86), acrescentando os vínculos com elas e o caminho do DImp-01 no README (mensagem 5). A imagem PNG foi gerada pelo integrante no PlantUML, a partir do `.puml` |
+| O que a IA fez | Levantou as issues do integrante que já podiam ser feitas (mensagens 1 e 2) e redigiu o DImp-01 e sua descrição a partir da issue #87 e dos ADR-03 a ADR-06 e ADR-10 a ADR-14 (mensagem 3). Depois, redigiu a descrição do PR no formato dos PRs do grupo (mensagem 4) e conferiu o DImp-01 com as seções 3 e 4 (#83 a #86), acrescentando os vínculos com elas e o caminho do DImp-01 no README (mensagem 5). Preparou uma versão do `.puml` com o estilo embutido para gerar o PNG no site do PlantUML (mensagem 6) e aplicou os ajustes pedidos na revisão do PR #126: layout compacto, registro dos 7 ± 2 elementos e nota solta (mensagem 7). A imagem PNG foi gerada pelo integrante no PlantUML, a partir do `.puml` |
 
 **Mensagem 1**
 
@@ -242,6 +242,18 @@ Faça o PR mais parecido com os outros prs dos meus colegas
 
 ```text
 Analise o estado atual e veja se os arquivos da issue 87 estao condizentes
+```
+
+**Mensagem 6**
+
+```text
+nao estou conseguindo baixar, é nescessario fazer esse comando?
+```
+
+**Mensagem 7**
+
+```text
+Antes de começar os comitts dessa, a isadora pediu mudanças na pr https://github.com/isadora-yasmim/dominios-de-software-2026-2/pull/126, verifique elas
 ```
 
 ---
