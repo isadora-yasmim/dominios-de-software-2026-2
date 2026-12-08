@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.1 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.2 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -202,9 +202,54 @@ A main recebeu um novo merge, verifique se há algo novo há se adaptar
 
 ---
 
+## II.6 Diagrama de implantação com atores (#87)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-95 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 07 e 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | DImp-01 (`docs/arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.puml` e `.md`) e cor de artefato confidencial em `docs/arquitetura/templates/estilo.puml` |
+| O que a IA fez | Levantou as issues do integrante que já podiam ser feitas (mensagens 1 e 2) e redigiu o DImp-01 e sua descrição a partir da issue #87 e dos ADR-03 a ADR-06 e ADR-10 a ADR-14 (mensagem 3). Depois, redigiu a descrição do PR no formato dos PRs do grupo (mensagem 4) e conferiu o DImp-01 com as seções 3 e 4 (#83 a #86), acrescentando os vínculos com elas e o caminho do DImp-01 no README (mensagem 5). A imagem PNG foi gerada pelo integrante no PlantUML, a partir do `.puml` |
+
+**Mensagem 1**
+
+```text
+Veja quais das issues atrelada a mim estão disponiveis para ser feita
+```
+
+**Mensagem 2**
+
+```text
+Analise novamente o repositorio para ver o estado e ver qual issue está mais propensa a ser feita
+```
+
+**Mensagem 3**
+
+```text
+Começe a 87
+```
+
+**Mensagem 4**
+
+```text
+Faça o PR mais parecido com os outros prs dos meus colegas
+```
+
+**Mensagem 5**
+
+```text
+Analise o estado atual e veja se os arquivos da issue 87 estao condizentes
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
 |---|---|---|---|
 | 1.0 | 22/11/2026 | Isadora Yasmim da Silva | Versão inicial com as seções II.1 a II.4 (issue #107) |
 | 1.1 | 07/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.5: guia de padrões da arquitetura (issue #79) |
+| 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |

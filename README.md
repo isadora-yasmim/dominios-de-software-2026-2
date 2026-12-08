@@ -94,7 +94,7 @@ A 2ª etapa entrega um **documento único em PDF** com a arquitetura do sistema 
 | 6 | Requisitos não funcionais (ISO/IEC 25010) e mecanismos arquiteturais | 3 | — | #83 |
 | 7 | Ambiente operacional web: papéis, HTTP, ciclo da requisição, sessão e estado | 4 | — | #84, #85, #86 |
 | **N1 – Contexto** |||||
-| 8 | DImp – diagrama de implantação com atores | 5 | — | #87 |
+| 8 | DImp – diagrama de implantação com atores | 5 | `docs/arquitetura/5-modelagem/n1-contexto/DImp-01_Implantacao.md` | #87 |
 | 9 | DPN – processos de negócio TO-BE | 5 | — | #88 |
 | 10 | DCdu – diagramas de casos de uso | 5 | — | #89 |
 | **N2 – Containers** |||||
