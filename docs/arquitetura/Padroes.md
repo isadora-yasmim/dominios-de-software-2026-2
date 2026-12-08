@@ -1,7 +1,7 @@
 # Guia de padrões da arquitetura
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.3 · **Data:** 08/12/2026 · **Issue:** #79, #89, #82 e #90 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
+**Versão:** 1.4 · **Data:** 08/12/2026 · **Issue:** #79, #89, #82, #90 e #103 · **Autor:** Davi Augusto Ferreira de Carvalho · **Revisora:** Isadora Yasmim da Silva
 
 | Item | Descrição |
 |---|---|
@@ -101,7 +101,7 @@ Todo item da seção 5 tem um identificador único no formato **`<Prefixo>-<nn>`
 | `DDC` | Dicionário de dados do ECBD de um pacote | N3 | `DDC-mm`, com `mm` = número do módulo (Tabela 2) | #99 |
 | `DSeq` | Diagrama de sequência | N3 e N4 | `DSeq-01` a `DSeq-14` parte 1 (#100); `DSeq-15` a `DSeq-29` parte 2 (#101); `DSeq-31` a `DSeq-33` operações de classe (#104) | #100, #101, #104 |
 | `EOBD` | Esquema operacional de banco de dados (tabelas, tipos e tamanhos) | N4 | `EOBD-mm`, com `mm` = número do módulo (Tabela 2) | #102 |
-| `DCla` | Diagrama de classes de um componente | N4 | `DCla-01` em diante, na ordem dos módulos da Tabela 2 | #103 |
+| `DCla` | Diagrama de classes de um componente | N4 | `DCla-01` a `DCla-20` back-end, sequencial na ordem dos módulos da Tabela 2 (um diagrama de API e aplicação e um ou dois de domínio por módulo, para manter 7 ± 2 elementos); `DCla-21` a `DCla-29` front-end, na ordem do DPac-03 | #103 |
 | `CTR` | Contrato de operação (Larman, cap. 11) | N4 | `CTR-01` a `CTR-03`; `CTR-0n` corresponde a `DSeq-3n` | #105 |
 | `PI` | Parte interessada (stakeholder) | Seção 2 | `PI-01` em diante | #82 |
 | `PC` | Preocupação (concern) de parte interessada | Seção 2 | `PC-01` em diante | #82 |
@@ -359,6 +359,7 @@ O revisor confere estes itens no PR, além do conteúdo e do checklist de consis
 - ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 07 dez. 2026. Usado para redigir a primeira versão deste guia a partir da issue #79 e dos artefatos das issues #78 e #80. Questão: Apêndice II, Seção II.5 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para atualizar a Tabela 2 (número de cada módulo) e a numeração dos DCmp com os pacotes do DPac (#90). Questão: Apêndice II, Seção II.10 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
 - ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para revisar o PR #130 e trocar a citação da tabela de numeração do DPac pela ordem do DPac-03 na numeração dos DCmp do front-end (regra 3 da seção 5.4). Questão: Apêndice II, Seção II.11 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para atualizar a faixa de identificadores dos DCla na Tabela 1, junto com os diagramas de classes DCla-01 a DCla-29 (#103). Questão: Apêndice II, Seção II.16 ([Apêndice II](../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../entrega/Referencias.md).
 
@@ -372,3 +373,4 @@ A lista consolidada do projeto está em [Referências](../entrega/Referencias.md
 | 1.1 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 3: cor de caso de uso de outra área (DCdu); seção 4.1: fonte do DCdu na pasta n1-contexto (issue #89) |
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Tabela 1 e cabeçalho: prefixos `PI` e `PC` da seção 2 (issue #82) |
 | 1.3 | 08/12/2026 | Isadora Yasmim da Silva | Tabela 2 atualizada com os módulos definitivos do DPac (#90): `notificacao` (08) e `compartilhado` (09), check-in em `desenvolvimento` e `VinculoConfidencial` em `privacidade`; numeração dos DCmp ligada aos pacotes na Tabela 1, com os DCmp do front-end na ordem do DPac-03 |
+| 1.4 | 08/12/2026 | Isadora Yasmim da Silva | Tabela 1: faixas dos DCla do back-end (`DCla-01` a `DCla-20`) e do front-end (`DCla-21` a `DCla-29`) (issue #103) |

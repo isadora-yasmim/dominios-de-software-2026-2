@@ -1,0 +1,1818 @@
+' DCla-01 a DCla-20 – Diagramas de classes dos componentes do backend · Issue #103 · Autora: Isadora Yasmim da Silva · Revisora: Ana Luísa Pereira dos Santos
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Componentes: DCmp-01 a DCmp-09 (#97) · Dados: DCD/DDC (#99) e EOBD (#102)
+' Descrição em DCla_Backend.md. Um diagrama por bloco @startuml.
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+' =====================================================================
+' organizacao (DCmp-01)
+' =====================================================================
+
+@startuml DCla-01_Organizacao_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-01
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.organizacao" {
+  class AuthController <<controlador>> {
+    - authService : AuthService
+    + login(req : LoginRequest) : SessaoResponse
+    + verificarSegundoFator(req : SegundoFatorRequest) : SessaoResponse
+    + sessaoAtual(ator : UsuarioAutenticado) : SessaoResponse
+    + solicitarRedefinicaoSenha(email : String) : void
+    + logout() : void
+  }
+  class OrganizacaoController <<controlador>> {
+    - organizacaoService : OrganizacaoService
+    + listarColaboradores(filtro : FiltroColaborador, pagina : Pageable) : Page<ColaboradorResponse>
+    + cadastrarColaborador(req : ColaboradorRequest) : ColaboradorResponse
+    + atualizarColaborador(id : UUID, req : ColaboradorRequest) : ColaboradorResponse
+    + importarPlanilha(arquivo : MultipartFile) : ImportacaoResponse
+    + atualizarConfiguracao(req : ConfiguracaoRequest) : ConfiguracaoResponse
+  }
+  class LoginRequest <<DTO>> {
+    + email : String
+    + senha : String
+  }
+  class ColaboradorRequest <<DTO>> {
+    + matricula : String
+    + nome : String
+    + email : String
+    + dataNascimento : LocalDate
+    + dataAdmissao : LocalDate
+    + cargoId : UUID
+    + equipeId : UUID
+    + gestorId : UUID
+    + perfis : Set<Perfil>
+  }
+  class ColaboradorResponse <<DTO>> {
+    + id : UUID
+    + nome : String
+    + cargo : String
+    + equipe : String
+    + situacao : SituacaoColaborador
+    + perfis : Set<Perfil>
+  }
+  class AuthService <<serviço>> {
+    - colaboradorRepository : ColaboradorRepository
+    - auditoria : Auditoria
+    + autenticar(email : String, senha : String) : ResultadoAutenticacao
+    + verificarTotp(colaboradorId : UUID, codigo : String) : void
+    + usarCodigoRecuperacao(colaboradorId : UUID, codigo : String) : void
+    + redefinirSenha(token : String, novaSenha : String) : void
+    - registrarFalha(c : Colaborador) : void
+  }
+  class OrganizacaoService <<serviço>> {
+    - colaboradorRepository : ColaboradorRepository
+    - auditoria : Auditoria
+    + buscarColaborador(id : UUID) : ColaboradorResumo
+    + ehGestorDireto(gestorId : UUID, colaboradorId : UUID) : boolean
+    + membrosDaEquipe(gestorId : UUID) : List<ColaboradorResumo>
+    + perfisDe(colaboradorId : UUID) : Set<Perfil>
+    + cadastrarColaborador(req : ColaboradorRequest, ator : UsuarioAutenticado) : Colaborador
+    + importarCsv(arquivo : InputStream, ator : UsuarioAutenticado) : ImportacaoCadastro
+    + obterConfiguracao() : ConfiguracaoOrganizacao
+    + exportar(titularId : UUID) : DadosExportados
+    + anonimizar(titularId : UUID) : void
+    + eliminar(titularId : UUID) : void
+  }
+  interface ColaboradorRepository <<repositório>> {
+    + findByEmail(email : String) : Optional<Colaborador>
+    + findByGestorId(gestorId : UUID) : List<Colaborador>
+    + existsByMatricula(matricula : String) : boolean
+  }
+}
+
+package "trilha.compartilhado (DCla-19)" as COMP {
+  interface Auditoria
+  interface DadosDoTitular
+}
+
+AuthController "1" --> "1" AuthService
+OrganizacaoController "1" --> "1" OrganizacaoService
+AuthController ..> LoginRequest : recebe
+OrganizacaoController ..> ColaboradorRequest : recebe
+OrganizacaoController ..> ColaboradorResponse : devolve
+AuthService --> ColaboradorRepository
+OrganizacaoService --> ColaboradorRepository
+OrganizacaoService ..|> DadosDoTitular
+AuthService ..> Auditoria : registra login
+OrganizacaoService ..> Auditoria : registra cadastro
+
+note bottom of AuthService
+  Senha em Argon2id; TOTP obrigatório para RH e
+  Administrador (ADR-07). Mensagem de erro não diz
+  qual dado está errado. A sessão é trocada a cada
+  login e elevação de privilégio (ADR-08).
+end note
+@enduml
+
+@startuml DCla-02_Organizacao_Dominio
+!include ../../templates/estilo.puml
+right footer DCla-02
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.organizacao.dominio" {
+  class Colaborador <<entidade>> {
+    - id : UUID
+    - matricula : String
+    - nome : String
+    - email : String
+    - senhaHash : String
+    - doisFatoresAtivo : boolean
+    - totpSegredoCifrado : byte[]
+    - falhasLoginConsecutivas : int
+    - loginBloqueadoAte : OffsetDateTime
+    - dataNascimento : LocalDate
+    - dataAdmissao : LocalDate
+    - dataDesligamento : LocalDate
+    - situacao : SituacaoColaborador
+    + possuiPerfil(p : Perfil) : boolean
+    + concederPerfil(p : Perfil, data : LocalDate) : void
+    + ehMenorDeIdade(hoje : LocalDate) : boolean
+    + estaBloqueado(agora : OffsetDateTime) : boolean
+    + registrarFalhaLogin(agora : OffsetDateTime) : void
+    + desligar(data : LocalDate) : void
+    + anonimizar() : void
+  }
+  class PerfilColaborador <<entidade>> {
+    - perfil : Perfil
+    - concedidoEm : LocalDate
+  }
+  class Cargo <<entidade>> {
+    - id : UUID
+    - nome : String
+    - descricao : String
+    - ativo : boolean
+    + desativar() : void
+  }
+  class Equipe <<entidade>> {
+    - id : UUID
+    - nome : String
+    - ativa : boolean
+    + definirGestor(c : Colaborador) : void
+    + desativar() : void
+  }
+  class ImportacaoCadastro <<entidade>> {
+    - id : UUID
+    - dataHora : OffsetDateTime
+    - arquivo : String
+    - linhasImportadas : int
+    - linhasComErro : int
+    - logErros : String
+    + registrarErro(linha : int, motivo : String) : void
+  }
+  class ConfiguracaoOrganizacao <<entidade>> {
+    - id : int
+    - nomeOrganizacao : String
+    - minRespondentes : int
+    - retencaoPosDesligamentoMeses : int
+    - avisoPrivacidade : String
+    - encarregadoNome : String
+    - encarregadoContato : String
+    - urlCanalDenuncia : String
+    - declaracaoAcessibilidade : String
+    + definirMinRespondentes(n : int) : void
+  }
+  class CodigoRecuperacao <<entidade>> {
+    - id : UUID
+    - codigoHash : String
+    - criadoEm : OffsetDateTime
+    - usadoEm : OffsetDateTime
+    + usar(agora : OffsetDateTime) : void
+  }
+  class TokenRedefinicaoSenha <<entidade>> {
+    - id : UUID
+    - tokenHash : String
+    - criadoEm : OffsetDateTime
+    - expiraEm : OffsetDateTime
+    - usadoEm : OffsetDateTime
+    + valido(agora : OffsetDateTime) : boolean
+    + usar(agora : OffsetDateTime) : void
+  }
+}
+
+Cargo "1" <-- "0..*" Colaborador : cargo
+Equipe "1" <-- "0..*" Colaborador : equipe
+Colaborador "0..*" --> "0..1" Colaborador : gestor
+Colaborador "1" *-- "1..*" PerfilColaborador : perfis
+Equipe "0..*" --> "1" Colaborador : gestor
+Equipe "0..*" --> "0..1" Equipe : equipeSuperior
+ImportacaoCadastro "0..*" --> "1" Colaborador : executadaPor
+Colaborador "1" *-- "0..10" CodigoRecuperacao
+Colaborador "1" *-- "0..*" TokenRedefinicaoSenha
+
+note right of ConfiguracaoOrganizacao
+  {id = 1}: uma linha por instalação (RN-010)
+  {minRespondentes >= 3} (RN-005)
+end note
+note bottom of Colaborador
+  {email e matricula únicos}
+  Sem campo de dado sensível (RN-013);
+  menor de idade identificado pela data
+  de nascimento (RN-016).
+end note
+@enduml
+
+' =====================================================================
+' competencias (DCmp-02)
+' =====================================================================
+
+@startuml DCla-03_Competencias_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-03
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.competencias" {
+  class CompetenciaController <<controlador>> {
+    - competenciaService : CompetenciaService
+    + listar(ativas : boolean) : List<CompetenciaResponse>
+    + criar(req : CompetenciaRequest) : CompetenciaResponse
+    + definirDoCargo(cargoId : UUID, itens : List<CargoCompetenciaRequest>) : void
+    + atribuir(req : AtribuicaoRequest) : List<AtribuicaoResponse>
+  }
+  class QuestionarioController <<controlador>> {
+    - competenciaService : CompetenciaService
+    + listar(modelos : boolean) : List<QuestionarioResumo>
+    + salvar(req : QuestionarioRequest) : QuestionarioResponse
+    + copiar(id : UUID) : QuestionarioResponse
+  }
+  class CompetenciaRequest <<DTO>> {
+    + nome : String
+    + descricao : String
+  }
+  class AtribuicaoRequest <<DTO>> {
+    + competenciaId : UUID
+    + colaboradorIds : Set<UUID>
+    + dataInicio : LocalDate
+    + dataFim : LocalDate
+    + justificativa : String
+  }
+  class QuestionarioRequest <<DTO>> {
+    + titulo : String
+    + descricao : String
+    + ehModelo : boolean
+    + perguntas : List<PerguntaRequest>
+  }
+  class CompetenciaService <<serviço>> {
+    - competenciaRepository : CompetenciaRepository
+    - questionarioRepository : QuestionarioRepository
+    - organizacaoService : OrganizacaoService
+    - auditoria : Auditoria
+    + criarCompetencia(req : CompetenciaRequest, ator : UsuarioAutenticado) : Competencia
+    + definirCompetenciasDoCargo(cargoId : UUID, itens : List<CargoCompetenciaRequest>, ator : UsuarioAutenticado) : void
+    + atribuirCompetencia(req : AtribuicaoRequest, ator : UsuarioAutenticado) : List<CompetenciaAtribuida>
+    + salvarQuestionario(req : QuestionarioRequest, ator : UsuarioAutenticado) : Questionario
+    + copiarQuestionario(id : UUID, ator : UsuarioAutenticado) : Questionario
+    + competenciasEsperadas(colaboradorId : UUID, data : LocalDate) : List<CompetenciaResumo>
+    + buscarQuestionario(id : UUID) : QuestionarioResumo
+    + exportar(titularId : UUID) : DadosExportados
+    + anonimizar(titularId : UUID) : void
+    + eliminar(titularId : UUID) : void
+  }
+  interface CompetenciaRepository <<repositório>> {
+    + findByAtivaTrue() : List<Competencia>
+    + existsByNomeIgnoreCase(nome : String) : boolean
+  }
+  interface QuestionarioRepository <<repositório>> {
+    + findByEhModeloTrue() : List<Questionario>
+    + findByEhPadraoOrganizacaoTrue() : Optional<Questionario>
+  }
+}
+
+package "Outros pacotes" as EXT {
+  interface "OrganizacaoService\n(DCla-01)" as OrganizacaoService
+  interface "Auditoria\n(DCla-19)" as Auditoria
+  interface "DadosDoTitular\n(DCla-19)" as DadosDoTitular
+}
+
+CompetenciaController "1" --> "1" CompetenciaService
+QuestionarioController "1" --> "1" CompetenciaService
+CompetenciaController ..> CompetenciaRequest : recebe
+CompetenciaController ..> AtribuicaoRequest : recebe
+QuestionarioController ..> QuestionarioRequest : recebe
+CompetenciaService --> CompetenciaRepository
+CompetenciaService --> QuestionarioRepository
+CompetenciaService ..> OrganizacaoService : valida cargo e gestor
+CompetenciaService ..> Auditoria
+CompetenciaService ..|> DadosDoTitular
+@enduml
+
+@startuml DCla-04_Competencias_Dominio
+!include ../../templates/estilo.puml
+right footer DCla-04
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.competencias.dominio" {
+  class Competencia <<entidade>> {
+    - id : UUID
+    - nome : String
+    - descricao : String
+    - ativa : boolean
+    + desativar() : void
+  }
+  class CargoCompetencia <<entidade>> {
+    - cargoId : UUID
+    - peso : BigDecimal
+  }
+  class CompetenciaAtribuida <<entidade>> {
+    - id : UUID
+    - colaboradorId : UUID
+    - atribuidaPor : UUID
+    - dataInicio : LocalDate
+    - dataFim : LocalDate
+    - justificativa : String
+    + vigenteEm(data : LocalDate) : boolean
+    + encerrar(data : LocalDate) : void
+  }
+  class Questionario <<entidade>> {
+    - id : UUID
+    - titulo : String
+    - descricao : String
+    - ehModelo : boolean
+    - ehPadraoOrganizacao : boolean
+    - versao : int
+    - criadoPor : UUID
+    - criadoEm : OffsetDateTime
+    + adicionarPergunta(p : Pergunta) : void
+    + reordenar(ids : List<UUID>) : void
+    + copiar(autorId : UUID) : Questionario
+  }
+  class Pergunta <<entidade>> {
+    - id : UUID
+    - cargoId : UUID
+    - colaboradorAlvoId : UUID
+    - enunciado : String
+    - tipoResposta : TipoResposta
+    - escalaMin : int
+    - escalaMax : int
+    - peso : BigDecimal
+    - ordem : int
+    - obrigatoria : boolean
+    + aceita(valor : String) : boolean
+  }
+}
+
+Competencia "1" <-- "0..*" CargoCompetencia : competencia
+Competencia "1" <-- "0..*" CompetenciaAtribuida : competencia
+Questionario "1" *-- "1..*" Pergunta : perguntas
+Questionario "0..*" --> "0..1" Questionario : questionarioOrigem
+Pergunta "0..*" --> "0..1" Competencia : competencia
+
+note right of Pergunta
+  {escalaMin < escalaMax quando
+   tipoResposta = ESCALA_ORDINAL}
+  {ordem única no questionário}
+  Enunciado sobre comportamento observável,
+  sem critério discriminatório (RN-001, RN-014).
+end note
+note bottom of CompetenciaAtribuida
+  {dataFim = null ou dataFim >= dataInicio}
+  A atribuição a um grupo gera
+  uma instância por membro (DDC-02).
+end note
+@enduml
+
+' =====================================================================
+' feedback (DCmp-03)
+' =====================================================================
+
+@startuml DCla-05_Feedback_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-05
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.feedback" {
+  class FeedbackController <<controlador>> {
+    - feedbackService : FeedbackService
+    + registrarFato(req : FatoRequest) : FatoResponse
+    + confirmarRelato(fatoId : UUID) : void
+    + salvarRascunho(req : FeedbackRequest) : FeedbackResponse
+    + registrarFeedback(id : UUID, req : FeedbackRequest) : FeedbackResponse
+    + editar(id : UUID, req : FeedbackRequest) : FeedbackResponse
+    + registrarReplica(id : UUID, req : ReplicaRequest) : ReplicaResponse
+  }
+  class SessaoFeedbackController <<controlador>> {
+    - feedbackService : FeedbackService
+    + solicitarFeedback(req : SolicitacaoRequest) : SolicitacaoResponse
+    + agendarSessao(req : SessaoRequest) : SessaoResponse
+    + avaliarSessao(id : UUID, req : AvaliacaoSessaoRequest) : void
+  }
+  class FatoRequest <<DTO>> {
+    + observadoId : UUID
+    + observadoEquipeId : UUID
+    + dataOcorrencia : LocalDate
+    + descricao : String
+    + ehRelato : boolean
+    + relatorId : UUID
+  }
+  class FeedbackRequest <<DTO>> {
+    + receptorColaboradorId : UUID
+    + receptorEquipeId : UUID
+    + tipo : TipoFeedback
+    + modalidade : ModalidadeFeedback
+    + direcao : DirecaoFeedback
+    + cicloId : UUID
+    + solicitacaoId : UUID
+    + dataFeedback : LocalDate
+    + fatoIds : Set<UUID>
+    + competenciaIds : Set<UUID>
+    + conteudo : ConteudoFeedback
+  }
+  class FeedbackResponse <<DTO>> {
+    + id : UUID
+    + emissor : String
+    + receptor : String
+    + tipo : TipoFeedback
+    + modoIdentificacao : ModoIdentificacao
+    + status : StatusFeedback
+    + versaoVigente : ConteudoFeedback
+    + alertasTermoOfensivo : List<String>
+  }
+  class FeedbackService <<serviço>> {
+    - feedbackRepository : FeedbackRepository
+    - fatoRepository : FatoRepository
+    - organizacaoService : OrganizacaoService
+    - competenciaService : CompetenciaService
+    - consultaCiclo : ConsultaCiclo
+    - vinculoConfidencial : VinculoConfidencialService
+    - notificador : Notificador
+    - auditoria : Auditoria
+    + registrarFato(req : FatoRequest, ator : UsuarioAutenticado) : Fato
+    + confirmarRelato(fatoId : UUID, ator : UsuarioAutenticado) : void
+    + salvarRascunho(req : FeedbackRequest, ator : UsuarioAutenticado) : Feedback
+    + registrarFeedback(id : UUID, req : FeedbackRequest, ator : UsuarioAutenticado) : Feedback
+    + editarFeedback(id : UUID, conteudo : ConteudoFeedback, ator : UsuarioAutenticado) : VersaoFeedback
+    + ampliarVisibilidade(id : UUID, destinatarios : Set<UUID>, ator : UsuarioAutenticado) : void
+    + registrarReplica(feedbackId : UUID, texto : String, ator : UsuarioAutenticado) : Replica
+    + solicitarFeedback(req : SolicitacaoRequest, ator : UsuarioAutenticado) : SolicitacaoFeedback
+    + agendarSessao(req : SessaoRequest, ator : UsuarioAutenticado) : SessaoFeedback
+    + avaliarSessao(sessaoId : UUID, req : AvaliacaoSessaoRequest, ator : UsuarioAutenticado) : void
+    + feedbacksDoPeriodo(colaboradorId : UUID, inicio : LocalDate, fim : LocalDate, ator : UsuarioAutenticado) : List<FeedbackResumo>
+    + buscarFeedbackDeOrigem(id : UUID, ator : UsuarioAutenticado) : FeedbackResumo
+    - verificarTermosOfensivos(texto : String) : List<String>
+    - verificarEscopo(f : Feedback, ator : UsuarioAutenticado) : void
+  }
+  interface FeedbackRepository <<repositório>> {
+    + findByReceptorColaboradorIdAndStatus(id : UUID, s : StatusFeedback) : List<Feedback>
+    + findByEmissorIdAndStatus(id : UUID, s : StatusFeedback) : List<Feedback>
+  }
+  interface FatoRepository <<repositório>> {
+    + findByAutorIdAndObservadoId(autorId : UUID, observadoId : UUID) : List<Fato>
+  }
+}
+
+FeedbackController "1" --> "1" FeedbackService
+SessaoFeedbackController "1" --> "1" FeedbackService
+FeedbackController ..> FatoRequest : recebe
+FeedbackController ..> FeedbackRequest : recebe
+FeedbackController ..> FeedbackResponse : devolve
+FeedbackService --> FeedbackRepository
+FeedbackService --> FatoRepository
+
+note right of FeedbackService
+  Interfaces requeridas (DCmp-03): OrganizacaoService,
+  CompetenciaService, ConsultaCiclo, Notificador,
+  Auditoria e VinculoConfidencialService «confidencial»;
+  implementa DadosDoTitular (exportar, anonimizar, eliminar).
+  No modo confidencial, emissorId não é gravado no
+  Feedback: vai só para VinculoConfidencialService (ADR-10).
+end note
+@enduml
+
+@startuml DCla-06_Feedback_Dominio_Feedbacks
+!include ../../templates/estilo.puml
+right footer DCla-06
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.feedback.dominio" {
+  class Fato <<entidade>> <<confidencial>> {
+    - id : UUID
+    - autorId : UUID
+    - observadoId : UUID
+    - observadoEquipeId : UUID
+    - dataOcorrencia : LocalDate
+    - descricao : String
+    - ehRelato : boolean
+    - relatorId : UUID
+    - confirmadoPeloAutor : boolean
+    - registradoEm : OffsetDateTime
+    + confirmar(autorId : UUID) : void
+    + podeEmbasarFeedback() : boolean
+  }
+  class Feedback <<entidade>> <<confidencial>> {
+    - id : UUID
+    - emissorId : UUID
+    - peso : BigDecimal
+    - receptorColaboradorId : UUID
+    - receptorEquipeId : UUID
+    - tipo : TipoFeedback
+    - modalidade : ModalidadeFeedback
+    - direcao : DirecaoFeedback
+    - modoIdentificacao : ModoIdentificacao
+    - visibilidade : Visibilidade
+    - cicloId : UUID
+    - dataFeedback : LocalDate
+    - posturaReceptor : PosturaReceptor
+    - agregouValor : Boolean
+    - status : StatusFeedback
+    - enviadoEm : OffsetDateTime
+    - competenciaIds : Set<UUID>
+    - membrosEquipeIds : Set<UUID>
+    + vincularFato(f : Fato) : void
+    + editar(conteudo : ConteudoFeedback, autorId : UUID) : VersaoFeedback
+    + enviar(agora : OffsetDateTime) : void
+    + versaoVigente() : VersaoFeedback
+    + ampliarVisibilidade(ids : Set<UUID>, agora : OffsetDateTime) : void
+    + ehConfidencial() : boolean
+    + registrarAvaliacaoSessao(p : PosturaReceptor, agregou : boolean) : void
+  }
+  class VersaoFeedback <<entidade>> <<confidencial>> {
+    - id : UUID
+    - numero : int
+    - descricao : String
+    - acaoComportamento : String
+    - resultados : String
+    - repercussao : String
+    - aspectoPositivo : String
+    - problema : String
+    - reflexao : String
+    - criadaEm : OffsetDateTime
+    - criadaPor : UUID
+  }
+  class DestinatarioVisibilidade <<embutível>> {
+    - colaboradorId : UUID
+    - ampliadaEm : OffsetDateTime
+  }
+  class Replica <<entidade>> {
+    - id : UUID
+    - autorId : UUID
+    - texto : String
+    - registradaEm : OffsetDateTime
+  }
+  class TermoOfensivo <<entidade>> {
+    - id : UUID
+    - termo : String
+    - ativo : boolean
+    - cadastradoPor : UUID
+    + ocorreEm(texto : String) : boolean
+  }
+}
+
+Feedback "1" *-- "1..*" VersaoFeedback : versoes
+Feedback "0..*" --> "1..*" Fato : fatos
+Feedback "1" *-- "0..*" DestinatarioVisibilidade : destinatarios
+Feedback "1" *-- "0..*" Replica : replicas
+
+note right of Feedback
+  {status = ENVIADO implica fatos >= 1, emissor, receptor,
+   data, tipo e modalidade} (RN-002)
+  {exatamente um entre receptorColaboradorId e receptorEquipeId}
+  {cicloId só quando modalidade = FORMAL}
+  {modoIdentificacao = CONFIDENCIAL implica emissorId = null
+   e criadaPor = null nas versões} (RN-004, ADR-10)
+  {direcao = GESTOR_COLABORADOR implica IDENTIFICADO} (RN-004)
+  Sem operação de exclusão: editar() cria nova versão (RN-003).
+end note
+note bottom of Fato
+  {podeEmbasarFeedback() = not ehRelato
+   or confirmadoPeloAutor} (RF-012)
+  relatorId visível só ao autor do fato.
+end note
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCla-07_Feedback_Dominio_Solicitacoes_Sessoes
+!include ../../templates/estilo.puml
+right footer DCla-07
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.feedback.dominio" {
+  class Feedback <<entidade>> <<confidencial>>
+  class SolicitacaoFeedback <<entidade>> {
+    - id : UUID
+    - solicitanteId : UUID
+    - tema : String
+    - prazo : LocalDate
+    - criadaEm : OffsetDateTime
+    + adicionarDestinatario(colaboradorId : UUID) : void
+    + marcarAtendida(destinatarioId : UUID) : void
+    + recusar(destinatarioId : UUID) : void
+    + ehDestinatario(colaboradorId : UUID) : boolean
+  }
+  class DestinatarioSolicitacao <<entidade>> {
+    - destinatarioId : UUID
+    - status : StatusDestinatario
+  }
+  class SessaoFeedback <<entidade>> {
+    - id : UUID
+    - organizadorId : UUID
+    - dataHora : OffsetDateTime
+    - assunto : String
+    - pautaCompartilhada : String
+    - status : StatusSessao
+    + reagendar(dataHora : OffsetDateTime) : void
+    + realizar() : void
+    + cancelar() : void
+  }
+  class ParticipanteSessao <<entidade>> {
+    - colaboradorId : UUID
+    - anotacaoPrivada : String
+    + anotar(texto : String) : void
+  }
+  class DisponibilidadeAgenda <<entidade>> {
+    - id : UUID
+    - colaboradorId : UUID
+    - inicio : OffsetDateTime
+    - fim : OffsetDateTime
+    + contem(dataHora : OffsetDateTime) : boolean
+  }
+}
+
+SolicitacaoFeedback "1" *-- "1..*" DestinatarioSolicitacao : destinatarios
+Feedback "0..*" --> "0..1" SolicitacaoFeedback : solicitacao
+SessaoFeedback "0..*" --> "0..1" Feedback : feedback
+SessaoFeedback "1" *-- "1..*" ParticipanteSessao : participantes
+
+note right of Feedback
+  Detalhada no DCla-06.
+  {solicitacao != null implica
+   emissor destinatário da solicitação} (RF-031)
+end note
+note bottom of DisponibilidadeAgenda
+  {inicio < fim}
+  Agenda interna; sem integração com
+  agenda corporativa (ADR-13).
+end note
+note bottom of ParticipanteSessao
+  anotacaoPrivada é lida só pelo
+  próprio participante.
+end note
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+' =====================================================================
+' avaliacao (DCmp-04)
+' =====================================================================
+
+@startuml DCla-08_Avaliacao_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-08
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.avaliacao" {
+  class AvaliacaoController <<controlador>> {
+    - avaliacaoService : AvaliacaoService
+    + planejarCiclo(req : CicloRequest) : CicloResponse
+    + abrirCiclo(id : UUID) : void
+    + encerrarCiclo(id : UUID) : void
+    + salvarRascunho(conviteId : UUID, req : RespostaRequest) : void
+    + responder(conviteId : UUID, req : RespostaRequest) : void
+    + ocultarResposta(respostaId : UUID, motivo : String) : void
+    + resultado(cicloId : UUID, avaliadoId : UUID) : ResultadoResponse
+  }
+  class CicloRequest <<DTO>> {
+    + titulo : String
+    + dataInicio : LocalDate
+    + dataFim : LocalDate
+    + competenciaIds : Set<UUID>
+    + modalidades : List<ModalidadeRequest>
+    + avaliadoIds : Set<UUID>
+    + objetivos : List<ObjetivoRequest>
+  }
+  class RespostaRequest <<DTO>> {
+    + itens : List<ItemRespostaRequest>
+  }
+  class ResultadoResponse <<DTO>> {
+    + cicloId : UUID
+    + linhas : List<LinhaResultado>
+    + minRespondentes : int
+    + criteriosDeCalculo : String
+  }
+  class AvaliacaoService <<serviço>> {
+    - cicloRepository : CicloAvaliacaoRepository
+    - conviteRepository : ConviteAvaliacaoRepository
+    - respostaRepository : RespostaAvaliacaoRepository
+    - consolidador : ConsolidadorResultados
+    - organizacaoService : OrganizacaoService
+    - competenciaService : CompetenciaService
+    - feedbackService : FeedbackService
+    - desenvolvimentoService : DesenvolvimentoService
+    - vinculoConfidencial : VinculoConfidencialService
+    - notificador : Notificador
+    - auditoria : Auditoria
+    + planejarCiclo(req : CicloRequest, ator : UsuarioAutenticado) : CicloAvaliacao
+    + abrirCiclo(cicloId : UUID, ator : UsuarioAutenticado) : void
+    + salvarRascunhoResposta(conviteId : UUID, req : RespostaRequest, ator : UsuarioAutenticado) : void
+    + responderAvaliacao(conviteId : UUID, req : RespostaRequest, ator : UsuarioAutenticado) : void
+    + lembrarPendentes(cicloId : UUID, ator : UsuarioAutenticado) : void
+    + encerrarCiclo(cicloId : UUID, ator : UsuarioAutenticado) : void
+    + consolidarResultadosCiclo(cicloId : UUID) : List<ResultadoConsolidado>
+    + liberarResultados(cicloId : UUID, ator : UsuarioAutenticado) : void
+    + ocultarResposta(respostaId : UUID, motivo : String, ator : UsuarioAutenticado) : void
+    + resultadoDoAvaliado(cicloId : UUID, avaliadoId : UUID, ator : UsuarioAutenticado) : ResultadoResponse
+    + consultarIdentidadeEmissor(respostaId : UUID, ator : UsuarioAutenticado) : IdentidadeResponse
+    + ciclosAbertosDoAvaliado(avaliadoId : UUID) : List<CicloResumo>
+    + validarCicloFormal(cicloId : UUID, receptorId : UUID) : void
+  }
+  class ConsolidadorResultados <<serviço>> {
+    + consolidar(ciclo : CicloAvaliacao, respostas : List<RespostaAvaliacao>, minimo : int) : List<ResultadoConsolidado>
+    - agruparAbaixoDoMinimo(linhas : List<ResultadoConsolidado>, minimo : int) : List<ResultadoConsolidado>
+    - aplicarPesos(m : ModalidadeCiclo, valores : List<BigDecimal>) : BigDecimal
+  }
+  interface CicloAvaliacaoRepository <<repositório>> {
+    + findByStatus(s : StatusCiclo) : List<CicloAvaliacao>
+  }
+  interface ConviteAvaliacaoRepository <<repositório>> {
+    + findByAvaliadorIdAndStatus(id : UUID, s : StatusConvite) : List<ConviteAvaliacao>
+  }
+  interface RespostaAvaliacaoRepository <<repositório>> {
+    + findByModalidadeCicloId(id : UUID) : List<RespostaAvaliacao>
+  }
+}
+
+AvaliacaoController "1" --> "1" AvaliacaoService
+AvaliacaoController ..> CicloRequest : recebe
+AvaliacaoController ..> RespostaRequest : recebe
+AvaliacaoController ..> ResultadoResponse : devolve
+AvaliacaoService "1" --> "1" ConsolidadorResultados
+AvaliacaoService --> CicloAvaliacaoRepository
+AvaliacaoService --> ConviteAvaliacaoRepository
+AvaliacaoService --> RespostaAvaliacaoRepository
+
+note right of AvaliacaoService
+  Implementa ConsultaCiclo (ciclosAbertosDoAvaliado,
+  validarCicloFormal) e DadosDoTitular (DCla-19).
+  responderAvaliacao: marca o convite como RESPONDIDO
+  e grava a resposta em transações separadas (ADR-10, item 2);
+  avaliadorId só é gravado no modo IDENTIFICADO.
+  resultadoDoAvaliado lê só ResultadoConsolidado (ADR-10, item 7).
+end note
+@enduml
+
+@startuml DCla-09_Avaliacao_Dominio_Ciclo
+!include ../../templates/estilo.puml
+right footer DCla-09
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.avaliacao.dominio" {
+  class CicloAvaliacao <<entidade>> {
+    - id : UUID
+    - titulo : String
+    - dataInicio : LocalDate
+    - dataFim : LocalDate
+    - status : StatusCiclo
+    - criadoPor : UUID
+    - resultadosLiberadosEm : OffsetDateTime
+    - competenciaIds : Set<UUID>
+    + adicionarAvaliado(avaliadoId : UUID, equipeId : UUID) : void
+    + adicionarModalidade(m : ModalidadeCiclo) : void
+    + definirObjetivo(o : ObjetivoCiclo) : void
+    + abrir(hoje : LocalDate) : void
+    + encerrar() : void
+    + liberarResultados(agora : OffsetDateTime) : void
+    + estaAberto() : boolean
+  }
+  class AvaliadoCiclo <<entidade>> {
+    - avaliadoId : UUID
+    - equipeId : UUID
+    - notificadoEm : OffsetDateTime
+    + marcarNotificado(agora : OffsetDateTime) : void
+  }
+  class ObjetivoCiclo <<entidade>> {
+    - id : UUID
+    - avaliadoId : UUID
+    - tipo : TipoObjetivo
+    - descricao : String
+  }
+  class ModalidadeCiclo <<entidade>> {
+    - id : UUID
+    - modalidade : ModalidadeAvaliacao
+    - questionarioId : UUID
+    - modoIdentificacao : ModoIdentificacao
+    - peso : BigDecimal
+    - minRespondentes : int
+    + exigeVinculo() : boolean
+    + ehAnonima() : boolean
+  }
+}
+
+CicloAvaliacao "1" *-- "1..*" AvaliadoCiclo : avaliados
+CicloAvaliacao "1" *-- "1..*" ModalidadeCiclo : modalidades
+CicloAvaliacao "1" *-- "0..*" ObjetivoCiclo : objetivos
+
+note right of CicloAvaliacao
+  {dataFim >= dataInicio}
+  Transições de status: PLANEJADO -> ABERTO ->
+  ENCERRADO -> RESULTADOS_LIBERADOS (sem retorno).
+  competenciaIds corresponde a CicloCompetencia.
+end note
+note bottom of ModalidadeCiclo
+  {minRespondentes >= 3} (RN-005)
+  {modalidade = GESTOR_COLABORADOR implica
+   modoIdentificacao = IDENTIFICADO} (RN-004)
+  {exigeVinculo() = (modoIdentificacao = CONFIDENCIAL)}
+end note
+@enduml
+
+@startuml DCla-10_Avaliacao_Dominio_Respostas
+!include ../../templates/estilo.puml
+right footer DCla-10
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.avaliacao.dominio" {
+  class CicloAvaliacao <<entidade>>
+  class ModalidadeCiclo <<entidade>>
+  class ConviteAvaliacao <<entidade>> <<confidencial>> {
+    - id : UUID
+    - avaliadoId : UUID
+    - avaliadorId : UUID
+    - status : StatusConvite
+    - prazo : LocalDate
+    - rascunhoCifrado : byte[]
+    + podeResponder(hoje : LocalDate) : boolean
+    + salvarRascunho(cifrado : byte[]) : void
+    + marcarRespondido() : void
+    + expirar() : void
+  }
+  class RespostaAvaliacao <<entidade>> <<confidencial>> {
+    - id : UUID
+    - avaliadoId : UUID
+    - avaliadorId : UUID
+    - dataEnvio : LocalDate
+    - ocultaPeloRh : boolean
+    - motivoOcultacao : String
+    + adicionarItem(i : ItemResposta) : void
+    + ocultar(motivo : String) : void
+  }
+  class ItemResposta <<entidade>> <<confidencial>> {
+    - id : UUID
+    - perguntaId : UUID
+    - valorNumerico : BigDecimal
+    - atingido : Boolean
+    - valorTexto : String
+  }
+  class ResultadoConsolidado <<entidade>> {
+    - id : UUID
+    - avaliadoId : UUID
+    - modalidade : ModalidadeResultado
+    - competenciaId : UUID
+    - indicadorId : UUID
+    - valor : BigDecimal
+    - numRespostas : int
+    - calculadoEm : OffsetDateTime
+  }
+}
+
+ConviteAvaliacao "0..*" --> "1" ModalidadeCiclo : modalidadeCiclo
+RespostaAvaliacao "0..*" --> "1" ModalidadeCiclo : modalidadeCiclo
+RespostaAvaliacao "1" *-- "1..*" ItemResposta : itens
+ResultadoConsolidado "0..*" --> "1" CicloAvaliacao : ciclo
+
+note top of ConviteAvaliacao
+  Sem associação entre ConviteAvaliacao
+  e RespostaAvaliacao (decisão M-04, ADR-10).
+  marcarRespondido() apaga rascunhoCifrado.
+end note
+note bottom of RespostaAvaliacao
+  {avaliadorId = null quando o modo da modalidade
+   não é IDENTIFICADO} (ADR-10, item 1)
+  {dataEnvio só data, sem horário} (ADR-10, item 2)
+  {ocultaPeloRh implica motivoOcultacao != null} (RF-035)
+end note
+note bottom of ResultadoConsolidado
+  {numRespostas >= minRespondentes da modalidade,
+   senão a linha vai para AGREGADO ou é omitida} (RN-005)
+  ModalidadeResultado: valores de
+  ModalidadeAvaliacao e AGREGADO.
+end note
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+' =====================================================================
+' desenvolvimento (DCmp-05)
+' =====================================================================
+
+@startuml DCla-11_Desenvolvimento_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-11
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.desenvolvimento" {
+  class DesenvolvimentoController <<controlador>> {
+    - desenvolvimentoService : DesenvolvimentoService
+    + criarPlano(req : PlanoAcaoRequest) : PlanoAcaoResponse
+    + confirmarPlano(id : UUID) : void
+    + atualizarAcao(acaoId : UUID, status : StatusAcao) : void
+    + alterarDataFinal(id : UUID, data : LocalDate) : void
+    + definirMeta(req : MetaRequest) : MetaResponse
+    + confirmarMeta(id : UUID) : void
+    + registrarCheckIn(req : CheckInRequest) : CheckInResponse
+  }
+  class PlanoAcaoRequest <<DTO>> {
+    + feedbackId : UUID
+    + dataFinal : LocalDate
+    + acoes : List<AcaoRequest>
+    + pontosMonitoramento : List<LocalDate>
+  }
+  class MetaRequest <<DTO>> {
+    + escopo : EscopoMeta
+    + colaboradorId : UUID
+    + equipeId : UUID
+    + competenciaId : UUID
+    + descricao : String
+    + prazo : LocalDate
+    + indicadores : List<IndicadorRequest>
+  }
+  class CheckInRequest <<DTO>> {
+    + configuracaoId : UUID
+    + colaboradorId : UUID
+    + dataRealizada : LocalDate
+    + anotacoes : String
+    + medicoes : List<MedicaoRequest>
+  }
+  class DesenvolvimentoService <<serviço>> {
+    - metaRepository : MetaRepository
+    - planoRepository : PlanoAcaoRepository
+    - checkInRepository : CheckInRepository
+    - organizacaoService : OrganizacaoService
+    - feedbackService : FeedbackService
+    - competenciaService : CompetenciaService
+    - notificador : Notificador
+    - auditoria : Auditoria
+    + criarPlanoAcao(req : PlanoAcaoRequest, ator : UsuarioAutenticado) : PlanoAcao
+    + confirmarPlano(planoId : UUID, ator : UsuarioAutenticado) : void
+    + atualizarAcao(acaoId : UUID, status : StatusAcao, ator : UsuarioAutenticado) : void
+    + registrarPontoMonitoramento(pontoId : UUID, resultado : String, ator : UsuarioAutenticado) : void
+    + alterarDataFinal(planoId : UUID, data : LocalDate, ator : UsuarioAutenticado) : void
+    + concluirPlano(planoId : UUID, r : ResultadoFinal, conclusao : String, ator : UsuarioAutenticado) : void
+    + definirMeta(req : MetaRequest, ator : UsuarioAutenticado) : Meta
+    + confirmarMeta(metaId : UUID, ator : UsuarioAutenticado) : void
+    + configurarCheckIn(req : ConfiguracaoCheckInRequest, ator : UsuarioAutenticado) : ConfiguracaoCheckIn
+    + registrarCheckIn(req : CheckInRequest, ator : UsuarioAutenticado) : CheckIn
+    + criarIndicadoresDoCiclo(cicloId : UUID, objetivos : List<ObjetivoResumo>) : void
+    + agendarCheckInsDoCiclo(cicloId : UUID, avaliadoIds : Set<UUID>) : void
+    + lembrarPrazos(hoje : LocalDate) : void
+  }
+  interface MetaRepository <<repositório>> {
+    + findByColaboradorId(id : UUID) : List<Meta>
+  }
+  interface PlanoAcaoRepository <<repositório>> {
+    + existsByFeedbackId(feedbackId : UUID) : boolean
+    + findByReceptorId(id : UUID) : List<PlanoAcao>
+  }
+  interface CheckInRepository <<repositório>> {
+    + findByGestorIdAndDataRealizadaIsNull(id : UUID) : List<CheckIn>
+  }
+}
+
+DesenvolvimentoController "1" --> "1" DesenvolvimentoService
+DesenvolvimentoController ..> PlanoAcaoRequest : recebe
+DesenvolvimentoController ..> MetaRequest : recebe
+DesenvolvimentoController ..> CheckInRequest : recebe
+DesenvolvimentoService --> MetaRepository
+DesenvolvimentoService --> PlanoAcaoRepository
+DesenvolvimentoService --> CheckInRepository
+
+note right of DesenvolvimentoService
+  Interfaces requeridas (DCmp-05): OrganizacaoService,
+  FeedbackService, CompetenciaService, Notificador e
+  Auditoria; implementa DadosDoTitular (DCla-19).
+  criarPlanoAcao lê o feedback de origem por
+  FeedbackService.buscarFeedbackDeOrigem e aplica
+  RN-006 (ver DCla-13). lembrarPrazos roda pelo
+  AgendadorComTrava (DCla-20).
+end note
+@enduml
+
+@startuml DCla-12_Desenvolvimento_Dominio_Metas
+!include ../../templates/estilo.puml
+right footer DCla-12
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.desenvolvimento.dominio" {
+  class Meta <<entidade>> {
+    - id : UUID
+    - escopo : EscopoMeta
+    - colaboradorId : UUID
+    - equipeId : UUID
+    - competenciaId : UUID
+    - descricao : String
+    - dataInicio : LocalDate
+    - prazo : LocalDate
+    - status : StatusMeta
+    - criadaPor : UUID
+    + adicionarIndicador(i : Indicador) : void
+    + atualizarStatus(s : StatusMeta) : void
+    + cancelar() : void
+  }
+  class Indicador <<entidade>> {
+    - id : UUID
+    - objetivoId : UUID
+    - descricao : String
+    - tipoValor : TipoResposta
+    - valorEsperado : String
+    - fonteEvidencia : String
+    - peso : BigDecimal
+    + registrarMedicao(valor : String, data : LocalDate, autorId : UUID, c : CheckIn) : MedicaoIndicador
+  }
+  class MedicaoIndicador <<entidade>> {
+    - id : UUID
+    - valorObservado : String
+    - dataMedicao : LocalDate
+    - registradaPor : UUID
+  }
+  class ConfiguracaoCheckIn <<entidade>> {
+    - id : UUID
+    - gestorId : UUID
+    - colaboradorId : UUID
+    - frequencia : FrequenciaCheckIn
+    - questionarioId : UUID
+    - ativa : boolean
+    + proximaData(ultima : LocalDate) : LocalDate
+    + desativar() : void
+  }
+  class CheckIn <<entidade>> {
+    - id : UUID
+    - cicloId : UUID
+    - gestorId : UUID
+    - colaboradorId : UUID
+    - dataPrevista : LocalDate
+    - dataRealizada : LocalDate
+    - anotacoes : String
+    + acompanharMeta(m : Meta) : void
+    + acompanharPlano(p : PlanoAcao) : void
+    + concluir(data : LocalDate, anotacoes : String) : void
+  }
+  class PlanoAcao <<entidade>> <<confidencial>>
+}
+
+Meta "0..1" *-- "0..*" Indicador : indicadores
+Indicador "1" *-- "0..*" MedicaoIndicador : medicoes
+MedicaoIndicador "0..*" --> "0..1" CheckIn : checkIn
+CheckIn "0..*" --> "0..1" ConfiguracaoCheckIn : configuracao
+CheckIn "0..*" --> "0..*" Meta : metas
+CheckIn "0..*" --> "0..*" PlanoAcao : planos
+
+note right of Indicador
+  {exatamente um entre objetivoId (ObjetivoCiclo,
+   DCla-09) e meta}
+end note
+note bottom of Meta
+  {escopo = INDIVIDUAL implica colaboradorId != null;
+   escopo = EQUIPE implica equipeId != null}
+  {prazo >= dataInicio}
+  Definida em conjunto por colaborador e gestor (RN-006).
+end note
+note bottom of CheckIn
+  metas e planos correspondem a
+  CheckInMeta e CheckInPlano.
+  PlanoAcao detalhado no DCla-13.
+end note
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCla-13_Desenvolvimento_Dominio_Planos
+!include ../../templates/estilo.puml
+right footer DCla-13
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.desenvolvimento.dominio" {
+  class PlanoAcao <<entidade>> <<confidencial>> {
+    - id : UUID
+    - feedbackId : UUID
+    - receptorId : UUID
+    - emissorId : UUID
+    - gestorId : UUID
+    - dataFinal : LocalDate
+    - status : StatusPlano
+    - resultadoFinal : ResultadoFinal
+    - conclusao : String
+    + {static} criarAPartirDe(origem : FeedbackResumo, gestorId : UUID, dataFinal : LocalDate) : PlanoAcao
+    + adicionarAcao(a : AcaoPlano) : void
+    + adicionarPonto(p : PontoMonitoramento) : void
+    + participantes() : Set<UUID>
+    + confirmar(participanteId : UUID) : void
+    + alterarDataFinal(d : LocalDate) : void
+    + concluir(r : ResultadoFinal, conclusao : String) : void
+  }
+  class AcaoPlano <<entidade>> {
+    - id : UUID
+    - descricao : String
+    - responsavelId : UUID
+    - metaAcao : String
+    - prazo : LocalDate
+    - status : StatusAcao
+    + atualizarStatus(s : StatusAcao) : void
+  }
+  class PontoMonitoramento <<entidade>> {
+    - id : UUID
+    - dataPrevista : LocalDate
+    - resultado : String
+    - dataRegistro : LocalDate
+    + registrar(resultado : String, data : LocalDate) : void
+  }
+}
+
+package "trilha.feedback (DCla-05)" as FB {
+  class FeedbackResumo <<DTO>> {
+    + id : UUID
+    + tipo : TipoFeedback
+    + receptorId : UUID
+    + emissorId : UUID
+    + confidencial : boolean
+  }
+}
+
+PlanoAcao "1" *-- "1..*" AcaoPlano : acoes
+PlanoAcao "1" *-- "1..*" PontoMonitoramento : pontos
+PlanoAcao ..> FeedbackResumo : criado a partir de
+
+note right of PlanoAcao
+  {um plano por feedback: feedbackId único}
+  {origem.tipo = CONSTRUTIVO} (RF-042)
+  RN-006 / RN-004:
+  {origem.confidencial implica emissorId = null e
+   participantes() = {receptorId, gestorId}}
+  {not origem.confidencial implica
+   participantes() = {receptorId, emissorId}}
+  O emissor de feedback confidencial nunca
+  define o plano com o receptor.
+  {resultadoFinal != null somente se status = CONCLUIDO}
+end note
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+' =====================================================================
+' analise (DCmp-06)
+' =====================================================================
+
+@startuml DCla-14_Analise_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-14
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.analise" {
+  class AnaliseController <<controlador>> {
+    - analiseService : AnaliseService
+    + meuPainel(periodo : Periodo) : PainelColaboradorResponse
+    + painelDaEquipe(periodo : Periodo) : PainelConsolidadoResponse
+    + painelDaOrganizacao(periodo : Periodo) : PainelConsolidadoResponse
+    + historico(colaboradorId : UUID) : HistoricoResponse
+    + exportarHistorico(colaboradorId : UUID, formato : FormatoExportacao) : Resource
+  }
+  class AnaliseService <<serviço>> {
+    - organizacaoService : OrganizacaoService
+    - avaliacaoService : AvaliacaoService
+    - desenvolvimentoService : DesenvolvimentoService
+    - feedbackService : FeedbackService
+    - competenciaService : CompetenciaService
+    - auditoria : Auditoria
+    + painelDoColaborador(colaboradorId : UUID, p : Periodo, ator : UsuarioAutenticado) : PainelColaboradorResponse
+    + painelDaEquipe(gestorId : UUID, p : Periodo, ator : UsuarioAutenticado) : PainelConsolidadoResponse
+    + painelDaOrganizacao(p : Periodo, ator : UsuarioAutenticado) : PainelConsolidadoResponse
+    + historicoDoColaborador(colaboradorId : UUID, ator : UsuarioAutenticado) : HistoricoResponse
+    + exportarHistorico(colaboradorId : UUID, f : FormatoExportacao, ator : UsuarioAutenticado) : ArquivoExportado
+    - montarTendencia(valores : List<ResultadoResumo>) : List<SerieTendencia>
+  }
+  class PainelColaboradorResponse <<DTO>> {
+    + evolucaoPorCompetencia : List<SerieTendencia>
+    + metas : List<MetaResumo>
+    + planos : List<PlanoResumo>
+    + criteriosDeCalculo : String
+  }
+  class PainelConsolidadoResponse <<DTO>> {
+    + escopo : String
+    + indicadores : List<IndicadorConsolidado>
+    + tendencias : List<SerieTendencia>
+    + situacaoPlanos : Map<StatusPlano, Integer>
+    + situacaoMetas : Map<StatusMeta, Integer>
+  }
+  class HistoricoResponse <<DTO>> {
+    + colaboradorId : UUID
+    + feedbacks : List<FeedbackResumo>
+    + resultados : List<ResultadoResumo>
+    + planos : List<PlanoResumo>
+  }
+  class SerieTendencia <<DTO>> {
+    + rotulo : String
+    + pontos : List<PontoSerie>
+    + resumoTextual : String
+  }
+}
+
+AnaliseController "1" --> "1" AnaliseService
+AnaliseController ..> PainelColaboradorResponse : devolve
+AnaliseController ..> PainelConsolidadoResponse : devolve
+AnaliseController ..> HistoricoResponse : devolve
+PainelColaboradorResponse *-- SerieTendencia
+PainelConsolidadoResponse *-- SerieTendencia
+
+note right of AnaliseService
+  Somente leitura: sem entidade nem repositório.
+  Lê resultados já consolidados (mínimo de respondentes
+  aplicado pelo módulo avaliacao, RN-005) e exibe os
+  critérios do cálculo (RN-008). Diretoria recebe só
+  indicadores agregados (RNF-001). A exportação é
+  registrada em Auditoria com a ação EXPORTACAO.
+end note
+@enduml
+
+' =====================================================================
+' privacidade (DCmp-07)
+' =====================================================================
+
+@startuml DCla-15_Privacidade_API_Aplicacao
+!include ../../templates/estilo.puml
+right footer DCla-15
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.privacidade" {
+  class PrivacidadeController <<controlador>> {
+    - privacidadeService : PrivacidadeService
+    + registrarCiencia(versaoAviso : String) : void
+    + concederConsentimento(termoId : UUID) : void
+    + revogarConsentimento(consentimentoId : UUID) : void
+    + solicitarDireito(req : SolicitacaoTitularRequest) : SolicitacaoTitularResponse
+    + tratarSolicitacao(id : UUID, req : DecisaoSolicitacaoRequest) : void
+    + configurarCategoria(req : CategoriaDadoRequest) : void
+    + registrarIncidente(req : IncidenteRequest) : void
+  }
+  class SolicitacaoTitularRequest <<DTO>> {
+    + tipo : TipoSolicitacaoTitular
+    + detalhes : String
+  }
+  class IncidenteRequest <<DTO>> {
+    + detectadoEm : OffsetDateTime
+    + descricao : String
+    + dadosAfetados : String
+    + medidasAdotadas : String
+    + titularIds : Set<UUID>
+  }
+  class PrivacidadeService <<serviço>> {
+    - solicitacaoRepository : SolicitacaoTitularRepository
+    - categoriaRepository : CategoriaDadoRepository
+    - dadosDoTitular : DadosDoTitularService
+    - vinculoConfidencial : VinculoConfidencialService
+    - organizacaoService : OrganizacaoService
+    - auditoria : Auditoria
+    + registrarCiencia(ator : UsuarioAutenticado, versaoAviso : String) : void
+    + concederConsentimento(termoId : UUID, ator : UsuarioAutenticado) : Consentimento
+    + revogarConsentimento(consentimentoId : UUID, ator : UsuarioAutenticado) : void
+    + solicitarDireitoTitular(req : SolicitacaoTitularRequest, ator : UsuarioAutenticado) : SolicitacaoTitular
+    + tratarSolicitacao(id : UUID, req : DecisaoSolicitacaoRequest, ator : UsuarioAutenticado) : void
+    + configurarCategoria(req : CategoriaDadoRequest, ator : UsuarioAutenticado) : CategoriaDado
+    + registrarIncidente(req : IncidenteRequest, ator : UsuarioAutenticado) : IncidenteSeguranca
+    + aplicarPoliticaRetencao(hoje : LocalDate) : RelatorioRetencao
+  }
+  class DadosDoTitularService <<serviço>> {
+    - implementacoes : List<DadosDoTitular>
+    + exportar(titularId : UUID) : DadosExportados
+    + anonimizar(titularId : UUID) : void
+    + eliminar(titularId : UUID) : void
+  }
+  interface SolicitacaoTitularRepository <<repositório>> {
+    + findByTitularId(id : UUID) : List<SolicitacaoTitular>
+    + findByStatusIn(s : Set<StatusSolicitacao>) : List<SolicitacaoTitular>
+  }
+  interface CategoriaDadoRepository <<repositório>> {
+    + findAll() : List<CategoriaDado>
+  }
+}
+
+interface "DadosDoTitular\n(DCla-19)" as DadosDoTitular
+
+PrivacidadeController "1" --> "1" PrivacidadeService
+PrivacidadeController ..> SolicitacaoTitularRequest : recebe
+PrivacidadeController ..> IncidenteRequest : recebe
+PrivacidadeService --> SolicitacaoTitularRepository
+PrivacidadeService --> CategoriaDadoRepository
+PrivacidadeService "1" --> "1" DadosDoTitularService : direitos e retenção
+DadosDoTitularService ..|> DadosDoTitular
+DadosDoTitularService "1" o-- "1..*" DadosDoTitular : implementacoes dos módulos
+
+note right of PrivacidadeService
+  aplicarPoliticaRetencao: roda pelo AgendadorComTrava,
+  respeita BloqueioLegal vigente e o prazo de
+  CategoriaDado, que prevalece sobre o da
+  ConfiguracaoOrganizacao (RF-062, RN-011).
+  Usa VinculoConfidencialService (DCla-17) para
+  eliminar vínculos dos dados eliminados.
+end note
+@enduml
+
+@startuml DCla-16_Privacidade_Dominio_LGPD
+!include ../../templates/estilo.puml
+right footer DCla-16
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.privacidade.dominio" {
+  class CategoriaDado <<entidade>> {
+    - id : UUID
+    - nome : String
+    - finalidade : String
+    - baseLegal : BaseLegal
+    - prazoRetencaoMeses : Integer
+    - acaoFimPrazo : AcaoFimPrazo
+    + prazoVencido(referencia : LocalDate, hoje : LocalDate) : boolean
+  }
+  class CompartilhamentoDados <<entidade>> {
+    - id : UUID
+    - entidadeDestino : String
+    - tipoEntidade : TipoEntidade
+    - finalidade : String
+    - incluiMenores : boolean
+    - justificativaMenores : String
+    - dataInicio : LocalDate
+    - dataFim : LocalDate
+  }
+  class BloqueioLegal <<entidade>> {
+    - id : UUID
+    - colaboradorId : UUID
+    - numeroProcesso : String
+    - dataInicio : LocalDate
+    - dataFim : LocalDate
+    + vigenteEm(hoje : LocalDate) : boolean
+  }
+  class TermoConsentimento <<entidade>> {
+    - id : UUID
+    - finalidade : String
+    - versao : String
+    - texto : String
+    - vigenteDesde : LocalDate
+  }
+  class Consentimento <<entidade>> {
+    - id : UUID
+    - colaboradorId : UUID
+    - concedidoEm : OffsetDateTime
+    - revogadoEm : OffsetDateTime
+    + ativo() : boolean
+    + revogar(agora : OffsetDateTime) : void
+  }
+  class SolicitacaoTitular <<entidade>> {
+    - id : UUID
+    - titularId : UUID
+    - tipo : TipoSolicitacaoTitular
+    - abertaEm : OffsetDateTime
+    - prazo : LocalDate
+    - status : StatusSolicitacao
+    - responsavelId : UUID
+    - resposta : String
+    - respondidaEm : OffsetDateTime
+    + iniciarAnalise(responsavelId : UUID) : void
+    + atender(resposta : String, agora : OffsetDateTime) : void
+    + negar(motivo : String, agora : OffsetDateTime) : void
+    + emAtraso(hoje : LocalDate) : boolean
+  }
+  class IncidenteSeguranca <<entidade>> {
+    - id : UUID
+    - detectadoEm : OffsetDateTime
+    - descricao : String
+    - dadosAfetados : String
+    - medidasAdotadas : String
+    - comunicadoAnpd : boolean
+    - guardarAte : LocalDate
+    + registrarTitularAfetado(colaboradorId : UUID) : void
+    + marcarComunicadoAnpd() : void
+  }
+  class TitularAfetado <<embutível>> {
+    - colaboradorId : UUID
+    - comunicadoEm : OffsetDateTime
+  }
+}
+
+CategoriaDado "1" *-- "0..*" CompartilhamentoDados : compartilhamentos
+Consentimento "0..*" --> "1" TermoConsentimento : termo
+IncidenteSeguranca "1" *-- "0..*" TitularAfetado : titulares
+
+note bottom of CompartilhamentoDados
+  {incluiMenores implica justificativaMenores != null} (RN-016)
+  {dataFim = null ou dataFim >= dataInicio}
+end note
+note bottom of Consentimento
+  Revogação tão simples quanto a concessão;
+  recusar não bloqueia o uso (RN-012, RF-055).
+end note
+note bottom of SolicitacaoTitular
+  Status: ABERTA -> EM_ANALISE -> ATENDIDA ou NEGADA.
+  {respondidaEm != null somente se ATENDIDA ou NEGADA}
+end note
+@enduml
+
+@startuml DCla-17_Privacidade_Auditoria_Vinculo
+!include ../../templates/estilo.puml
+right footer DCla-17
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.privacidade" {
+  class AuditoriaService <<serviço>> {
+    - repositorio : RegistroAuditoriaRepository
+    + registrar(evento : EventoAuditoria) : void
+    + consultar(filtro : FiltroAuditoria, ator : UsuarioAutenticado) : Page<RegistroAuditoria>
+    - calcularHash(anterior : RegistroAuditoria, novo : RegistroAuditoria) : String
+  }
+  class RegistroAuditoria <<entidade>> {
+    - id : UUID
+    - atorId : UUID
+    - dataHora : OffsetDateTime
+    - acao : AcaoAuditoria
+    - entidade : String
+    - entidadeId : UUID
+    - ipOrigem : String
+    - detalhes : String
+    - hashAnterior : String
+  }
+  interface RegistroAuditoriaRepository <<repositório>> {
+    + save(r : RegistroAuditoria) : RegistroAuditoria
+    + findTopByOrderByDataHoraDesc() : Optional<RegistroAuditoria>
+  }
+  class VinculoConfidencialService <<serviço>> <<confidencial>> {
+    - repositorio : RepositorioVinculoConfidencial
+    - cifrador : CifradorVinculo
+    - auditoria : Auditoria
+    + gravarVinculo(origem : OrigemVinculo, referenciaId : UUID, emissorId : UUID) : void
+    + consultarIdentidade(origem : OrigemVinculo, referenciaId : UUID, avaliadoId : UUID, ator : UsuarioAutenticado) : UUID
+    + eliminarPorReferencia(origem : OrigemVinculo, referenciaId : UUID) : void
+    + eliminarVinculosDoEmissor(emissorId : UUID) : int
+  }
+  class VinculoConfidencial <<entidade>> <<confidencial>> {
+    - id : UUID
+    - origem : OrigemVinculo
+    - referenciaId : UUID
+    - emissorCifrado : byte[]
+    - criadoEm : OffsetDateTime
+  }
+  interface RepositorioVinculoConfidencial <<repositório>> <<confidencial>> {
+    + findByOrigemAndReferenciaId(o : OrigemVinculo, id : UUID) : Optional<VinculoConfidencial>
+    + save(v : VinculoConfidencial) : VinculoConfidencial
+  }
+  class CifradorVinculo <<confidencial>> {
+    - chave : SecretKey
+    + cifrar(emissorId : UUID) : byte[]
+    + decifrar(dado : byte[]) : UUID
+  }
+}
+
+interface "Auditoria\n(DCla-19)" as Auditoria
+
+AuditoriaService ..|> Auditoria
+AuditoriaService --> RegistroAuditoriaRepository
+RegistroAuditoriaRepository ..> RegistroAuditoria : persiste
+VinculoConfidencialService --> RepositorioVinculoConfidencial
+VinculoConfidencialService "1" --> "1" CifradorVinculo
+RepositorioVinculoConfidencial ..> VinculoConfidencial : persiste
+VinculoConfidencialService ..> Auditoria : CONSULTA_IDENTIDADE\nantes de devolver
+
+note bottom of RegistroAuditoria
+  Somente inclusão: sem setters nem
+  exclusão (RNF-005, EOBD D-08).
+  Esquema auditoria; papel app.
+end note
+note bottom of VinculoConfidencialService
+  consultarIdentidade: só perfil RH; recusa se o RH
+  é o avaliado (RN-004); grava CONSULTA_IDENTIDADE
+  antes de devolver (ADR-10, item 6; RNF-003).
+  Pool próprio com papel app_confidencial;
+  CifradorVinculo recebe K_vinculo do cofre (ADR-11).
+  {origem, referenciaId} único.
+end note
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#FBE5D6> | Guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+' =====================================================================
+' notificacao (DCmp-08)
+' =====================================================================
+
+@startuml DCla-18_Notificacao
+!include ../../templates/estilo.puml
+right footer DCla-18
+allowmixing
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.notificacao" {
+  class NotificacaoController <<controlador>> {
+    - notificacaoService : NotificacaoService
+    + listar(apenasNaoLidas : boolean, pagina : Pageable) : Page<NotificacaoResponse>
+    + marcarComoLida(id : UUID) : void
+    + atualizarPreferencias(req : List<PreferenciaRequest>) : void
+  }
+  class NotificacaoResponse <<DTO>> {
+    + id : UUID
+    + tipo : TipoNotificacao
+    + entidade : String
+    + entidadeId : UUID
+    + lida : boolean
+  }
+  class NotificacaoService <<serviço>> {
+    - notificacaoRepository : NotificacaoRepository
+    - caixaSaidaRepository : CaixaSaidaEmailRepository
+    - adaptadorSmtp : AdaptadorSmtp
+    - organizacaoService : OrganizacaoService
+    - auditoria : Auditoria
+    + notificar(p : PedidoNotificacao) : void
+    + agendar(p : PedidoNotificacao, quando : OffsetDateTime) : void
+    + listarDoUsuario(ator : UsuarioAutenticado, apenasNaoLidas : boolean, pagina : Pageable) : Page<Notificacao>
+    + marcarComoLida(id : UUID, ator : UsuarioAutenticado) : void
+    + atualizarPreferencias(prefs : List<PreferenciaRequest>, ator : UsuarioAutenticado) : void
+    + processarCaixaSaida(agora : OffsetDateTime) : void
+    - preferenciaAtiva(colaboradorId : UUID, tipo : TipoNotificacao) : boolean
+  }
+  class Notificacao <<entidade>> {
+    - id : UUID
+    - destinatarioId : UUID
+    - tipo : TipoNotificacao
+    - entidade : String
+    - entidadeId : UUID
+    - agendadaPara : OffsetDateTime
+    - enviadaEm : OffsetDateTime
+    - lida : boolean
+    + marcarLida() : void
+    + marcarEnviada(agora : OffsetDateTime) : void
+  }
+  class PreferenciaNotificacao <<entidade>> {
+    - colaboradorId : UUID
+    - tipo : TipoNotificacao
+    - ativa : boolean
+  }
+  class CaixaSaidaEmail <<entidade>> {
+    - id : UUID
+    - destinatarioId : UUID
+    - assunto : String
+    - corpo : String
+    - situacao : SituacaoEnvio
+    - tentativas : int
+    - proximaTentativaEm : OffsetDateTime
+    - enviadoEm : OffsetDateTime
+    - ultimoErro : String
+    - criadoEm : OffsetDateTime
+    + registrarEnvio(agora : OffsetDateTime) : void
+    + registrarFalha(erro : String, agora : OffsetDateTime) : void
+  }
+  class AdaptadorSmtp <<adaptador>> {
+    - mailSender : JavaMailSender
+    + enviar(para : String, assunto : String, corpo : String) : void
+  }
+  interface NotificacaoRepository <<repositório>> {
+    + findByDestinatarioIdAndLida(id : UUID, lida : boolean, p : Pageable) : Page<Notificacao>
+  }
+  interface CaixaSaidaEmailRepository <<repositório>> {
+    + findPendentes(agora : OffsetDateTime, limite : int) : List<CaixaSaidaEmail>
+  }
+}
+
+node "Serviço de e-mail" as SMTP <<externo>>
+interface "Notificador\n(DCla-19)" as Notificador
+
+NotificacaoController "1" --> "1" NotificacaoService
+NotificacaoController ..> NotificacaoResponse : devolve
+NotificacaoService ..|> Notificador
+NotificacaoService --> NotificacaoRepository
+NotificacaoService --> CaixaSaidaEmailRepository
+NotificacaoService "1" --> "1" AdaptadorSmtp
+CaixaSaidaEmail "0..1" --> "0..1" Notificacao : notificacao
+AdaptadorSmtp ..> SMTP : SMTP/TLS
+
+note bottom of CaixaSaidaEmail
+  Gravada na mesma transação da ação de negócio
+  (ADR-06). {situacao = ENVIADO se e somente se
+  enviadoEm != null}. Corpo sem conteúdo de
+  feedback nem identidade do emissor.
+end note
+note bottom of PreferenciaNotificacao
+  Chave: (colaboradorId, tipo) (RF-040).
+  Implementa também DadosDoTitular.
+end note
+
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do sistema |
+  |<#F2F2F2> | Sistema externo (estereótipo externo) |
+endlegend
+@enduml
+
+' =====================================================================
+' compartilhado (DCmp-09)
+' =====================================================================
+
+@startuml DCla-19_Compartilhado_Contratos
+!include ../../templates/estilo.puml
+right footer DCla-19
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.compartilhado.contratos" {
+  interface Auditoria {
+    + registrar(evento : EventoAuditoria) : void
+  }
+  interface Notificador {
+    + notificar(p : PedidoNotificacao) : void
+    + agendar(p : PedidoNotificacao, quando : OffsetDateTime) : void
+  }
+  interface DadosDoTitular {
+    + exportar(titularId : UUID) : DadosExportados
+    + anonimizar(titularId : UUID) : void
+    + eliminar(titularId : UUID) : void
+  }
+  interface ConsultaCiclo {
+    + ciclosAbertosDoAvaliado(avaliadoId : UUID) : List<CicloResumo>
+    + validarCicloFormal(cicloId : UUID, receptorId : UUID) : void
+  }
+  class EventoAuditoria <<record>> {
+    + atorId : UUID
+    + acao : AcaoAuditoria
+    + entidade : String
+    + entidadeId : UUID
+    + ipOrigem : String
+    + detalhes : String
+  }
+  class PedidoNotificacao <<record>> {
+    + destinatarioId : UUID
+    + tipo : TipoNotificacao
+    + entidade : String
+    + entidadeId : UUID
+    + enviarEmail : boolean
+  }
+  class DadosExportados <<record>> {
+    + modulo : String
+    + conteudo : Map<String, Object>
+  }
+  class CicloResumo <<record>> {
+    + cicloId : UUID
+    + titulo : String
+    + dataInicio : LocalDate
+    + dataFim : LocalDate
+    + objetivos : List<String>
+  }
+}
+
+Auditoria ..> EventoAuditoria
+Notificador ..> PedidoNotificacao
+DadosDoTitular ..> DadosExportados
+ConsultaCiclo ..> CicloResumo
+
+note bottom of Auditoria
+  Implementada por AuditoriaService (DCla-17).
+  atorId nulo na criação de resposta anônima (ADR-10, item 5).
+end note
+note bottom of Notificador
+  Implementada por NotificacaoService (DCla-18).
+end note
+note bottom of DadosDoTitular
+  Implementada por OrganizacaoService, CompetenciaService,
+  FeedbackService, AvaliacaoService, DesenvolvimentoService,
+  NotificacaoService e DadosDoTitularService (coordenador).
+end note
+note bottom of ConsultaCiclo
+  Implementada por AvaliacaoService (DCla-08);
+  usada por FeedbackService (DCla-05).
+end note
+@enduml
+
+@startuml DCla-20_Compartilhado_Mecanismos
+!include ../../templates/estilo.puml
+right footer DCla-20
+hide empty members
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 35
+skinparam ranksep 45
+
+package "trilha.compartilhado" {
+  class ConfiguracaoSeguranca <<configuração>> {
+    + cadeiaDeFiltros(http : HttpSecurity) : SecurityFilterChain
+    + repositorioCsrf() : CsrfTokenRepository
+  }
+  class UsuarioAutenticado <<record>> {
+    + id : UUID
+    + perfis : Set<String>
+    + segundoFatorConcluido : boolean
+    + possuiPerfil(perfil : String) : boolean
+  }
+  class ManipuladorErros <<controlador>> {
+    + tratar(e : ExcecaoDominio) : ProblemDetail
+    + tratarValidacao(e : MethodArgumentNotValidException) : ProblemDetail
+    + tratarInesperado(e : Exception) : ProblemDetail
+  }
+  abstract class ExcecaoDominio {
+    - status : HttpStatus
+    - codigo : String
+    + getStatus() : HttpStatus
+  }
+  class RegistroNaoEncontradoException
+  class AcessoNegadoException
+  class ConflitoException
+  class RegraNegocioException
+  class CriptografiaCampos {
+    - chave : SecretKey
+    + cifrar(texto : String) : byte[]
+    + decifrar(dado : byte[]) : String
+  }
+  class AgendadorComTrava {
+    + executarComTrava(nome : String, duracaoMaxima : Duration, tarefa : Runnable) : void
+  }
+}
+
+ManipuladorErros ..> ExcecaoDominio : converte
+ExcecaoDominio <|-- RegistroNaoEncontradoException
+ExcecaoDominio <|-- AcessoNegadoException
+ExcecaoDominio <|-- ConflitoException
+ExcecaoDominio <|-- RegraNegocioException
+ConfiguracaoSeguranca ..> UsuarioAutenticado : cria a partir da sessão
+
+note right of RegraNegocioException
+  Status HTTP (ADR-01, ADR-09):
+  RegistroNaoEncontradoException: 404 (inexistente
+  ou fora do escopo do usuário)
+  AcessoNegadoException: 403 (perfil sem permissão)
+  ConflitoException: 409 (estado não permite a ação)
+  RegraNegocioException: 422 (regra violada)
+  Sessão expirada: 401, pelo Spring Security
+end note
+note bottom of CriptografiaCampos
+  Usa K_dados (ADR-11); nunca recebe K_vinculo.
+end note
+note bottom of UsuarioAutenticado
+  perfis em texto (valores de Perfil, DDC-01),
+  para não depender de organizacao (regra 5 do DPac).
+end note
+@enduml

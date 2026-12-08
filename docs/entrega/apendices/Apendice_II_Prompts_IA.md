@@ -564,6 +564,32 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 
 ---
 
+## II.16 Diagramas de classes dos componentes (#103)
+<!-- sessao: 631eae52-24ca-4bd2-806d-d6047998c3e3 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-105 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Isadora Yasmim da Silva |
+| Artefato | DCla-01 a DCla-29 (`docs/arquitetura/5-modelagem/n4-codigo/DCla_Backend.puml`, `DCla_Frontend.puml`, imagens em `img/`, `DCla_Backend.md` e `DCla_Frontend.md`); Tabela 1 do guia de padrões (`docs/arquitetura/Padroes.md`) |
+| O que a IA fez | Atualizou a `main` local, criou a branch da issue e leu a issue #103, os DCmp (#97, #98), o DCD e o DDC (#99), o EOBD (#102), o DPac (#90) e as decisões arquiteturais (#80). Redigiu os 29 diagramas de classes em PlantUML (20 do backend, divididos em API e aplicação e domínio para manter 7 ± 2 elementos, e 9 do frontend), com atributos, operações, visibilidade, multiplicidades e restrições de integridade em nota (entre elas a RN-004/RN-006 no plano de ação), as descrições com a correspondência entre as 62 tabelas do EOBD e as classes, e as operações candidatas aos DSeq (#104) e contratos (#105). Gerou as imagens com o PlantUML 1.2026.10 e atualizou a faixa dos DCla no guia de padrões (mensagem 1). Depois, fez o commit e abriu o PR da issue (mensagem 2) |
+
+**Mensagem 1**
+
+```text
+implemente a issue 103
+```
+
+**Mensagem 2** (resposta à pergunta "Quer que eu faça o commit e abra o PR com `Closes #103`?")
+
+```text
+sim, pode fazer o commit e abrir o PR
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -580,3 +606,4 @@ Depois dessas correções, principalmente a 1 e a 2, aprovo. Qualquer dúvida, m
 | 1.9 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.13: ECBD, diagramas conceituais e dicionários de classes (issue #99) |
 | 1.10 | 08/12/2026 | Ana Luísa Pereira dos Santos | Seção II.14: EOBD, esquemas operacionais de banco de dados (issue #102) |
 | 1.11 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.15: diagramas de componentes do frontend (issue #98) |
+| 1.12 | 08/12/2026 | Isadora Yasmim da Silva | Seção II.16: diagramas de classes dos componentes (issue #103) |
