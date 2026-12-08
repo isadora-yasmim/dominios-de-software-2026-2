@@ -38,7 +38,7 @@ A equipe não realizou reuniões formais com ata e não usou o Discord como cana
 | COM-07 | 18/11/2026 | Isadora, Ana Luísa, Verônica | Envio da 1ª etapa | Entregar o zip do repositório e o link, depois que Verônica concluísse as correções | Verônica corrigiu o repositório e abriu PR. Isadora aprovou e enviou à docente |
 | COM-08 | 24/11/2026 | Davi | Retorno da apresentação da 1ª etapa de outros grupos | A equipe deu atenção ao domínio do problema, entrevistas, questionário e histórico das issues | Insumo para a preparação da apresentação da Parte I |
 | COM-09 | 01/12/2026 | Isadora, Ana Luísa, Verônica, Davi, Júlia | Preparação da apresentação (Parte I) | Todos precisam conhecer o projeto inteiro. Quem souber melhor responde. Protótipo e GitHub ficam abertos durante a apresentação | Cada integrante estudou o projeto todo |
-| COM-10 | 03/12 e 07/12/2026 | Isadora, Davi, Júlia, Ana Luísa | Revisão de PRs na Parte III | PRs só avançam com revisão de outro integrante. Davi usa o Apêndice II para registrar prompt e referência depois da revisão | Revisões pedidas no grupo. Davi abriu PR da issue #81 |
+| COM-10 | 03/12 e 07/12/2026 | Isadora, Davi, Júlia, Ana Luísa | Revisão de PRs na Parte III | PRs só avançam com revisão de outro integrante. Davi usa o Apêndice II para registrar prompt e referência depois da revisão | Revisões pedidas no grupo. Davi abriu PR de uma de suas issues |
 | COM-11 | 07/12/2026 | Ana Luísa, Isadora | Apêndice de reuniões e comunicações | Registrar que a comunicação foi pelo WhatsApp (a docente já havia sido informada na apresentação), mais a parte dos riscos | Ana Luísa elaborou este apêndice, revisão por Júlia |
 
 ## 3. Excertos das conversas
@@ -179,7 +179,7 @@ O acompanhamento foi feito por três meios: o Kanban do GitHub (estado de cada i
 | Integrante | Compromissos assumidos | Situação |
 |---|---|---|
 | Ana Luísa Pereira dos Santos | Entrevista 2 (#36), BPMN AS-IS (#44), Glossário (#53), este apêndice (autora) e revisões de PRs | Compromissos cumpridos, PRs aprovadas e mescladas. Este apêndice em revisão |
-| Davi Augusto Ferreira de Carvalho | Síntese das entrevistas (#41), issue #81, revisões e merges de PRs | Compromissos cumpridos, PRs aprovadas e mescladas |
+| Davi Augusto Ferreira de Carvalho | Síntese das entrevistas (#41), revisões e merges de PRs | Compromissos cumpridos, PRs aprovadas e mescladas |
 | Isadora Yasmim da Silva | Configuração do repositório e Kanban, síntese dos questionários (#42), modelo de domínio (#52), Decisões arquiteturais (#80), Referências e Apêndice II (#107), envio da 1ª etapa | Compromissos cumpridos, PRs aprovadas e mescladas |
 | Júlia de Souza Nascimento | RNF pela ISO 25010 (#51), issue #56, protótipo, slides, atribuição das issues, revisora deste apêndice | Compromissos cumpridos, PRs aprovadas e mescladas |
 | Verônica Ribeiro Oliveira Palmeira | Issue #55, Glossário (modelo), correções do repositório e do protótipo na 1ª etapa, revisão de PRs | Compromissos cumpridos, PRs aprovadas e mescladas |
