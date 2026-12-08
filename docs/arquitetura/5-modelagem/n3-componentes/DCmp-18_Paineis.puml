@@ -16,9 +16,9 @@ package "trilha-web.areas.paineis" as AREA {
   component "PaineisDaEquipeEOrganizacao\nT-39, T-40" as EQUIPE
   component "HistoricoDoColaborador\nT-27" as HIST
 
-  ROTAS --> MEU
-  ROTAS --> EQUIPE
-  ROTAS --> HIST
+  ROTAS ..> MEU : carrega sob demanda
+  ROTAS ..> EQUIPE : carrega sob demanda
+  ROTAS ..> HIST : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI

@@ -18,18 +18,18 @@ package "trilha-web.areas.avaliacao" as AREA {
   component "Moderacao\nT-38" as MOD
   component "ResultadoDoCiclo\nT-19" as RES
 
-  ROTAS --> PLANO
-  ROTAS --> ACOMP
-  ROTAS --> RESP
-  ROTAS --> MOD
-  ROTAS --> RES
+  ROTAS ..> PLANO : carrega sob demanda
+  ROTAS ..> ACOMP : carrega sob demanda
+  ROTAS ..> RESP : carrega sob demanda
+  ROTAS ..> MOD : carrega sob demanda
+  ROTAS ..> RES : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI
 interface "Navegacao\n(DCmp-11)" as I_NAV
 interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
 
-ROTAS ..> I_NAV : registra rotas por perfil
+ROTAS ..> I_NAV : registra rotas para Gestor,\nRH, avaliador convidado e avaliado
 PLANO ..> I_CLI : API de avaliação
 ACOMP ..> I_CLI : API de avaliação
 RESP ..> I_CLI : API de avaliação:\nrascunho e envio

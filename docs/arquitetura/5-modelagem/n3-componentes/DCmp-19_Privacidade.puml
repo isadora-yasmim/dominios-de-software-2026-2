@@ -18,18 +18,18 @@ package "trilha-web.areas.privacidade" as AREA {
   component "IncidentesDeSeguranca\nT-61" as INC
   component "RetencaoEFinalidades\nT-54, T-62" as RET
 
-  ROTAS --> AVISO
-  ROTAS --> MEUS
-  ROTAS --> SOLIC
-  ROTAS --> INC
-  ROTAS --> RET
+  ROTAS ..> AVISO : carrega sob demanda
+  ROTAS ..> MEUS : carrega sob demanda
+  ROTAS ..> SOLIC : carrega sob demanda
+  ROTAS ..> INC : carrega sob demanda
+  ROTAS ..> RET : carrega sob demanda
 }
 
 interface "ClienteApi\n(DCmp-11)" as I_CLI
 interface "Navegacao\n(DCmp-11)" as I_NAV
 interface "ComponentesVisuais\n(DCmp-12)" as I_COMP
 
-ROTAS ..> I_NAV : registra rotas por perfil
+ROTAS ..> I_NAV : registra rotas por perfil;\nEncarregado (DPO), RH e Administrador
 AVISO ..> I_CLI : API de privacidade:\nciência do aviso
 MEUS ..> I_CLI : API de privacidade:\ndireitos e consentimentos
 SOLIC ..> I_CLI : API de privacidade

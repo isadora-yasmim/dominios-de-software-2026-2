@@ -437,6 +437,43 @@ Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu 
 
 ---
 
+## II.13 Diagramas de componentes do frontend (#98)
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-102 |
+| Ferramenta | ANTHROPIC. Claude Code, modelo Claude Opus 5.5. https://claude.com/claude-code |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Júlia de Souza Nascimento |
+| Artefato | DCmp-11 a DCmp-19 e `DCmp_Frontend.md` em `docs/arquitetura/5-modelagem/n3-componentes/` |
+| O que a IA fez | Redigiu a primeira versão dos nove diagramas de componentes do frontend e da descrição consolidada a partir da issue #98, do DPac-03, dos DCmp do back-end, do PIhc e das decisões arquiteturais. Depois aplicou os ajustes pedidos na revisão da PR #138: perfis, interface de sessão, setas de carregamento, rastreabilidade de requisitos e registro do uso de IA |
+
+**Mensagem 1**
+
+```text
+continue a minha issue 98
+```
+
+**Mensagem 2**
+
+```text
+revisa a minha pr pra ver se tem algo errado coloca qm ficou pra revisar ela como revisor
+```
+
+**Mensagem 3**
+
+```text
+e descreve melhor a pr igual as anteriores do repositorio
+```
+
+**Mensagem 4**
+
+```text
+faz as correcoes que a isa passou
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -450,3 +487,4 @@ Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu 
 | 1.6 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.10 (diagramas de pacotes, issue #90) e II.11 (revisão do PR #130) |
 | 1.7 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.12: protótipos de IHC por caso de uso (issue #96) |
 | 1.8 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: mensagem 4, ajustes da revisão do PR #135 |
+| 1.9 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.13: diagramas de componentes do frontend (issue #98) |

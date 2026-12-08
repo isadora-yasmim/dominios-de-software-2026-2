@@ -21,15 +21,9 @@ package "trilha-web.nucleo" as NUC {
   ROT ..> SES : guarda de rota por perfil
   LEI ..> SES : menu por perfil
   LEI ..> NOTIF : contador de não lidas
+  LEI ..> I_COMP : link de privacidade (T-04)\ne declaração de acessibilidade (T-45)
   NOTIF ..> CLI : notificações (T-47)
 }
-
-interface "ClienteApi" as I_CLI
-interface "Sessao" as I_SES
-interface "Navegacao" as I_NAV
-CLI - I_CLI : clientes tipados por módulo
-SES - I_SES
-ROT - I_NAV : rotas das áreas
 
 interface "API REST /api/v1 (OpenAPI 3)\nAPIs dos DCmp-01 a DCmp-08" as I_API
 CLI ..> I_API : HTTPS + JSON; cookie SESSION;\nX-XSRF-TOKEN; Problem Details
