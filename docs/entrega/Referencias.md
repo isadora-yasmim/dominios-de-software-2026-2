@@ -63,10 +63,16 @@
 | REF-20 | IETF. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) – The JavaScript Object Notation (JSON) Data Interchange Format. 2017. | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Especificação IEEE 830](../especificacao/Especificacao_Requisitos_IEEE830.md) |
 | REF-21 | IETF. [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238) – TOTP: Time-Based One-Time Password Algorithm. 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80), ADR-08 |
 | REF-22 | IETF. [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265) – HTTP State Management Mechanism (cookies). 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
-| REF-23 | IETF. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) – Problem Details for HTTP APIs. 2023. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
+| REF-23 | IETF. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) – Problem Details for HTTP APIs. 2023. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80); [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
 | REF-24 | OpenAPI Initiative. [OpenAPI Specification](https://spec.openapis.org/oas/latest.html). | [Especificação suplementar](../especificacao/Especificacao_Suplementar.md), [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-25 | ABNT. *NBR 14724: Informação e documentação – Trabalhos acadêmicos – Apresentação*. Rio de Janeiro: ABNT, 2011. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 5 (identificação e fonte de figuras e tabelas) |
 | REF-26 | OMG. [Unified Modeling Language (UML), versão 2.5.1](https://www.omg.org/spec/UML/2.5.1). 2017. | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 4 (notação dos diagramas) |
+| REF-27 | MOCKAPETRIS, P. [RFC 1034 — Domain Names – Concepts and Facilities](https://www.rfc-editor.org/rfc/rfc1034). 1987. Conceitos e facilidades do DNS. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
+| REF-28 | MOCKAPETRIS, P. [RFC 1035 — Domain Names – Implementation and Specification](https://www.rfc-editor.org/rfc/rfc1035). 1987. Implementação e especificação do DNS. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
+| REF-29 | IETF. [RFC 9293 — Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293). 2022. Estabelecimento e características do TCP. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
+| REF-30 | RESCORLA, E. [RFC 8446 — The Transport Layer Security Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc8446). 2018. Handshake TLS 1.3. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
+| REF-31 | FIELDING, R. et al. [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110). 2022. Métodos, cabeçalhos e códigos de status HTTP. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
+| REF-32 | FIELDING, R.; RESCHKE, J. [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111). 2022. Diretivas de cache HTTP. | [Seção 4.2 — Ciclo completo da requisição](../arquitetura/4-ambiente-web/Ciclo_Requisicao.md) (#85) |
 
 ---
 
@@ -161,7 +167,7 @@ A issue #107 sugere as fontes abaixo. Elas entram nas seções 2 a 5 quando algu
 |---|---|---|
 | ISO/IEC/IEEE 12207 (processos de ciclo de vida de software) | Introdução (#81) | Ainda não citada |
 | LARMAN, cap. 11 (contratos de operação) | Contratos CTR-01 a CTR-03 (#105) | Citado no guia de padrões (#79), que define o modelo de contrato; capítulo acrescentado à REF-01. Os contratos (#105) devem citá-lo também |
-| RFC 9110 (semântica do HTTP: métodos, cabeçalhos e status) | Seção 4 – ambiente operacional web (#84, #85) | Ainda não citada |
+| RFC 9110 (semântica do HTTP: métodos, cabeçalhos e status) | Seção 4 – ambiente operacional web (#84, #85) | Citada pela seção 4.2 (#85), REF-31 |
 
 ---
 
