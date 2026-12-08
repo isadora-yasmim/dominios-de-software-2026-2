@@ -1,0 +1,40 @@
+' DCmp-12 – Componentes do pacote componentes · Issue #98 · Autora: Júlia de Souza Nascimento · Revisora: Isadora Yasmim da Silva
+' Guia de padrões: docs/arquitetura/Padroes.md (#79) · Pacote do DPac-03 (#90) · Descrição em DCmp_Frontend.md
+'
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCmp-12_Componentes
+!include ../../templates/estilo.puml
+right footer DCmp-12
+top to bottom direction
+skinparam componentStyle uml2
+
+package "trilha-web.componentes" as COMP {
+  component "ElementosBasicos" as BAS
+  component "CampoFormulario" as CAMPO
+  component "MensagensEStatus" as MSG
+  component "DialogoConfirmacao" as DLG
+  component "AssistenteEtapas" as ETAPAS
+  component "GraficoComTabela" as GRAF
+  component "EstadoVazio" as VAZIO
+  component "IndicadorSalvamento" as SALVO
+
+  BAS -[hidden]right- CAMPO
+  CAMPO -[hidden]right- MSG
+  MSG -[hidden]right- DLG
+  BAS -[hidden]down- ETAPAS
+  ETAPAS -[hidden]right- GRAF
+  GRAF -[hidden]right- VAZIO
+  VAZIO -[hidden]right- SALVO
+}
+
+interface "ComponentesVisuais\n(propriedades tipadas)" as I_COMP
+COMP - I_COMP
+
+note as N1
+  Espelha a página Componentes do Figma (#50).
+  Não chama a API nem depende de outro pacote:
+  recebe os dados pelas propriedades.
+end note
+@enduml
