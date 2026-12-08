@@ -98,8 +98,8 @@
 | ID | Referência | Usada em |
 |---|---|---|
 | REF-50 | NYGARD, M. [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions). 2011. | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80): formato dos ADR |
-| REF-51 | OWASP. [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
-| REF-52 | OWASP. [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
+| REF-51 | OWASP. [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80); [Seção 3 – RNF e mecanismos](../arquitetura/3-rnf-mecanismos/README.md) (#83) |
+| REF-52 | OWASP. [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80); [Seção 3 – RNF e mecanismos](../arquitetura/3-rnf-mecanismos/README.md) (#83) |
 | REF-53 | RICHARDSON, C. [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html). | [Decisões arquiteturais](../arquitetura/Decisoes_Arquiteturais.md) (#80) |
 | REF-54 | BROWN, S. [The C4 model for visualising software architecture](https://c4model.com/). | [Guia de padrões](../arquitetura/Padroes.md) (#79), seções 1 e 2 (níveis de contexto, containers, componentes e código) |
 | REF-55 | PLANTUML. [Guia de referência da linguagem](https://plantuml.com/guide). | [Guia de padrões](../arquitetura/Padroes.md) (#79), seção 4 (ferramenta e estilo dos diagramas) |
