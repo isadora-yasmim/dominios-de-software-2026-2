@@ -2,7 +2,7 @@
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
 **Disciplina:** Domínios de Software (2026/2) · 1ª Etapa: Levantamento de Requisitos
-**Issue:** #49 · **Versão:** 1.2 · **Data:** 18/11/2026
+**Issue:** #49 e #96 · **Versão:** 1.3 · **Data:** 08/12/2026
 **Responsável:** Davi Augusto Ferreira de Carvalho
 **Artefatos relacionados:** [Matriz_Rastreabilidade.csv](Matriz_Rastreabilidade.csv) (todas as colunas, uma linha por requisito, para filtrar em planilha)
 
@@ -13,6 +13,7 @@
 | 1.0 | 17/11/2026 | Versão inicial | Davi Augusto Ferreira de Carvalho |
 | 1.1 | 17/11/2026 | Revisão final (#55): textos do RF-003, da RN-005 e da RN-006 conforme a lista geral 1.1, com as novas ligações horizontais do RF-003 (RF-061, RF-063, RNF-001); entidades novas do modelo ER 1.1 na coluna Entidades; situação das pendências na seção 8; tabela 4.2 sem a coluna de página, que divergia da seção 4.1 | Verônica Ribeiro Oliveira Palmeira |
 | 1.2 | 18/11/2026 | Telas exportadas do Figma para o repositório (`prototipacao/telas/`), no lugar dos PDFs; telas T-52 a T-54 (UC-03, UC-04 e UC-28); anotações do Figma corrigidas; cobertura da seção 7 e pendências da seção 8 atualizadas | Verônica Ribeiro Oliveira Palmeira |
+| 1.3 | 08/12/2026 | Telas T-55 a T-64 (#96): T-55 a T-62 para os casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), T-63 para o cadastro manual do UC-01 e T-64 para a confirmação da meta no UC-21. Catálogo, telas por caso de uso, colunas Telas da seção 5 e do CSV e cobertura da seção 7 atualizados | Júlia de Souza Nascimento |
 
 ---
 
@@ -76,12 +77,14 @@ Esta matriz segue o **processo de requisitos**, que foi aprovado pelo grupo e us
 
 ## 4. Telas do protótipo
 
-As telas do [protótipo](../prototipacao/Prototipo.md) (#50) foram exportadas do Figma para a pasta [`prototipacao/telas/`](../prototipacao/telas/), uma imagem por tela, com o nome do identificador (`T-01.jpg` a `T-54.jpg`). A coluna Imagem abre a tela.
+As telas do [protótipo](../prototipacao/Prototipo.md) (#50) foram exportadas do Figma para a pasta [`prototipacao/telas/`](../prototipacao/telas/), uma imagem por tela, com o nome do identificador (`T-01.jpg` a `T-64.jpg`). A coluna Imagem abre a tela.
 
-- **versão web:** 50 telas, `T-01` a `T-47` e `T-52` a `T-54`;
+- **versão web:** 60 telas, `T-01` a `T-47` e `T-52` a `T-64`;
 - **versão para celular:** 4 telas, `T-48` a `T-51`.
 
 As telas `T-52` a `T-54` foram criadas na revisão de 18/11/2026 para os requisitos Must que não tinham tela (RF-005, RF-006 e RF-062). Elas recebem os próximos números livres, conforme a seção 9. As anotações do protótipo foram **conferidas** com a lista geral e, depois, corrigidas no Figma (seção 4.2).
+
+As telas `T-55` a `T-64` foram criadas na 2ª etapa (#96), para que todo caso de uso do DCdu tenha protótipo de IHC (PIhc). `T-55` a `T-62` cobrem os seis casos de uso que não tinham tela (UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30), `T-63` mostra o cadastro manual do UC-01, que antes só aparecia como botão na `T-44`, e `T-64` mostra a confirmação da meta pelo colaborador, prevista no UC-21.
 
 ### 4.1 Catálogo das telas
 
@@ -110,7 +113,7 @@ As telas `T-52` a `T-54` foram criadas na revisão de 18/11/2026 para os requisi
 | T-21 | [ver](../prototipacao/telas/T-21.jpg) | Acompanhar plano de ação | Colaborador | UC-20 | RF-043 |
 | T-22 | [ver](../prototipacao/telas/T-22.jpg) | Plano de ação – data final | Gestor | UC-20 | RF-043, RN-006 |
 | T-23 | [ver](../prototipacao/telas/T-23.jpg) | Metas e planos de ação | Colaborador | UC-21 | RF-046, RF-047 |
-| T-24 | [ver](../prototipacao/telas/T-24.jpg) | Nova meta | Colaborador | UC-21 | RF-046, RN-006 |
+| T-24 | [ver](../prototipacao/telas/T-24.jpg) | Nova meta | Gestor | UC-21 | RF-046, RN-006 |
 | T-25 | [ver](../prototipacao/telas/T-25.jpg) | Feedbacks recebidos e enviados | Colaborador | UC-22 | RF-048, RF-020, RN-003 |
 | T-26 | [ver](../prototipacao/telas/T-26.jpg) | Detalhe do feedback, com versões e réplica | Colaborador | UC-10, UC-22 | RF-020, RN-003, RN-004 |
 | T-27 | [ver](../prototipacao/telas/T-27.jpg) | Histórico do colaborador – visão do RH | RH | UC-24 | RF-048, RF-051, RNF-005 |
@@ -141,45 +144,55 @@ As telas `T-52` a `T-54` foram criadas na revisão de 18/11/2026 para os requisi
 | T-52 | [ver](../prototipacao/telas/T-52.jpg) | Competências dos cargos | RH, Administrador | UC-03 | RF-005, RN-001, RN-014 |
 | T-53 | [ver](../prototipacao/telas/T-53.jpg) | Competências específicas da equipe | Gestor | UC-04 | RF-006, RF-018 |
 | T-54 | [ver](../prototipacao/telas/T-54.jpg) | Retenção e finalidades | Administrador | UC-28 | RF-054, RF-062, RN-011, RN-012 |
+| T-55 | [ver](../prototipacao/telas/T-55.jpg) | Registrar relato de colega | Gestor | UC-07 | RF-012, RF-018, RF-064, RN-001, RN-009 |
+| T-56 | [ver](../prototipacao/telas/T-56.jpg) | Confirmar relato de colega | Gestor | UC-07 | RF-012, RN-001 |
+| T-57 | [ver](../prototipacao/telas/T-57.jpg) | Avaliar sessão de feedback – receptor | Colaborador | UC-12 | RF-034, RNF-001, RNF-015 |
+| T-58 | [ver](../prototipacao/telas/T-58.jpg) | Avaliar sessão de feedback – emissor | Gestor | UC-12 | RF-034, RNF-001, RNF-015 |
+| T-59 | [ver](../prototipacao/telas/T-59.jpg) | Registrar check-in | Gestor | UC-18 | RF-018, RF-023, RF-036, RF-041 |
+| T-60 | [ver](../prototipacao/telas/T-60.jpg) | Solicitações de titulares | Encarregado | UC-27 | RF-056, RF-061, RNF-005 |
+| T-61 | [ver](../prototipacao/telas/T-61.jpg) | Registrar incidente de segurança | Encarregado | UC-29 | RF-063 |
+| T-62 | [ver](../prototipacao/telas/T-62.jpg) | Retenção – execuções da rotina | Administrador | UC-30 | RF-062, RN-011, RNF-005 |
+| T-63 | [ver](../prototipacao/telas/T-63.jpg) | Adicionar pessoa | RH, Administrador | UC-01 | RF-001, RF-003, RN-013, RN-016 |
+| T-64 | [ver](../prototipacao/telas/T-64.jpg) | Confirmar meta | Colaborador | UC-21 | RF-046, RN-006 |
 
 
 Telas por caso de uso:
 
 | Caso de uso | Telas |
 |---|---|
-| UC-01 Manter colaboradores e estrutura | T-44 |
+| UC-01 Manter colaboradores e estrutura | T-44, T-63 |
 | UC-02 Importar cadastro por planilha | T-44 |
 | UC-03 Manter competências dos cargos | T-52 |
 | UC-04 Atribuir competências específicas | T-53 |
 | UC-05 Manter questionários de avaliação | T-37 |
 | UC-06 Registrar fato observado | T-42 |
-| UC-07 Registrar relato de colega | — |
+| UC-07 Registrar relato de colega | T-55, T-56 |
 | UC-08 Registrar feedback | T-08, T-09, T-10, T-11, T-12, T-13, T-50, T-51 |
 | UC-09 Solicitar feedback | T-06, T-43 |
 | UC-10 Registrar réplica | T-26 |
 | UC-11 Agendar sessão de feedback | T-13, T-46 |
-| UC-12 Avaliar sessão de feedback | — |
+| UC-12 Avaliar sessão de feedback | T-57, T-58 |
 | UC-13 Planejar ciclo de avaliação | T-28, T-29, T-30, T-31, T-32, T-33, T-34 |
 | UC-14 Responder avaliação | T-14, T-15, T-16, T-17, T-18 |
 | UC-15 Acompanhar e encerrar ciclo | T-28, T-35, T-36 |
 | UC-16 Consolidar resultados do ciclo | T-19, T-36 |
 | UC-17 Moderar resposta inadequada | T-38 |
-| UC-18 Registrar check-in | — |
+| UC-18 Registrar check-in | T-59 |
 | UC-19 Criar plano de ação | T-13, T-20 |
 | UC-20 Acompanhar plano de ação | T-21, T-22 |
-| UC-21 Definir metas de desenvolvimento | T-23, T-24 |
+| UC-21 Definir metas de desenvolvimento | T-23, T-24, T-64 |
 | UC-22 Consultar meu painel de desenvolvimento | T-05, T-06, T-07, T-19, T-25, T-26, T-48, T-49 |
 | UC-23 Consultar painéis da equipe e da organização | T-39, T-40 |
 | UC-24 Exportar histórico de colaborador | T-27 |
 | UC-25 Exercer direitos de titular | T-04, T-41 |
 | UC-26 Gerenciar consentimentos | T-04, T-41 |
-| UC-27 Tratar solicitações de titulares | — |
+| UC-27 Tratar solicitações de titulares | T-60 |
 | UC-28 Configurar privacidade e retenção | T-54 |
-| UC-29 Registrar incidente de segurança | — |
-| UC-30 Aplicar política de retenção | — |
+| UC-29 Registrar incidente de segurança | T-61 |
+| UC-30 Aplicar política de retenção | T-62 |
 | UC-31 Enviar lembretes e notificações | T-47 |
 
-Seis casos de uso não têm tela no protótipo: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30. UC-07, UC-12, UC-27 e UC-29 são de prioridade Should ou Could; UC-30 é rotina automática, sem interface; o UC-18 tem o seu requisito Must (RF-023) nas telas T-09 e T-30. O protótipo cobriu os fluxos principais pedidos no enunciado. Eles continuam rastreados pelo caso de uso e pela entidade.
+Todos os casos de uso têm tela. Na 1ª etapa, seis não tinham: UC-07, UC-12, UC-18, UC-27, UC-29 e UC-30. As telas T-55 a T-62 foram criadas para eles na 2ª etapa (#96), junto com a T-63, do cadastro manual do UC-01, e a T-64, da confirmação da meta no UC-21. O UC-30 é rotina automática, sem interação; a T-62 mostra o resultado das execuções, que o administrador consulta.
 
 ### 4.2 Divergências nas anotações do protótipo
 
@@ -209,9 +222,9 @@ Cada linha mostra de onde o requisito veio e onde ele é tratado. "—" indica q
 
 | ID | Prior. | Fontes | Origem (candidatos) | Casos de uso | Telas | Entidades |
 |---|---|---|---|---|---|---|
-| RF-001 | Must | Entrevista | RE-28 | UC-01 | T-44 | Cargo, Colaborador, Equipe |
+| RF-001 | Must | Entrevista | RE-28 | UC-01 | T-44, T-63 | Cargo, Colaborador, Equipe |
 | RF-002 | Should | Entrevista, Pesquisa documental | RE-28; RD-39 | UC-02 | T-44 | ImportacaoCadastro |
-| RF-003 | Must | Entrevista, Pesquisa documental, BPMN AS-IS | RE-27; RD-14; RP-17 | UC-01 | T-01, T-02 | PerfilColaborador |
+| RF-003 | Must | Entrevista, Pesquisa documental, BPMN AS-IS | RE-27; RD-14; RP-17 | UC-01 | T-01, T-02, T-63 | PerfilColaborador |
 | RF-004 | Won't | Sistema análogo | RA-23 | — | — | — |
 | RF-005 | Must | Entrevista, Questionário, Sistema análogo | RE-11; RA-17; RQ-02 | UC-03 | T-52 | CargoCompetencia, Competencia, CompetenciaAtribuida |
 | RF-006 | Must | Entrevista, Sistema análogo, Enunciado | RE-11; RA-17; ESC | UC-04 | T-53 | CargoCompetencia, Competencia, CompetenciaAtribuida |
@@ -220,18 +233,18 @@ Cada linha mostra de onde o requisito veio e onde ele é tratado. "—" indica q
 | RF-009 | Should | Entrevista | RE-13 | UC-05 | T-37 | Pergunta, Questionario |
 | RF-010 | Could | Entrevista | RE-14 | UC-13, UC-16 | — | Feedback, Pergunta, Questionario |
 | RF-011 | Must | Entrevista, Sistema análogo, BPMN AS-IS | RE-02; RA-02; RP-01; RP-11 | UC-06 | T-42 | Fato |
-| RF-012 | Could | Entrevista, BPMN AS-IS | RE-05; RP-15 | UC-07 | — | Fato |
+| RF-012 | Could | Entrevista, BPMN AS-IS | RE-05; RP-15 | UC-07 | T-55, T-56 | Fato |
 | RF-013 | Must | Entrevista, Sistema análogo, BPMN AS-IS, Enunciado | RE-01; RA-24; RP-01; RP-11; ESC | UC-08 | T-08, T-09, T-50, T-51 | Feedback, FeedbackCompetencia, FeedbackFato, MembroFeedbackEquipe |
 | RF-014 | Must | Entrevista, Sistema análogo, BPMN AS-IS, Enunciado | RE-04; RA-03; RP-01; ESC | UC-08 | T-08 | Feedback, FeedbackCompetencia, FeedbackFato |
 | RF-015 | Should | Entrevista, Sistema análogo, BPMN AS-IS | RE-04; RA-03; RP-11 | UC-08 | T-08, T-50, T-51 | Feedback, FeedbackCompetencia, FeedbackFato |
 | RF-016 | Should | Entrevista, Sistema análogo, BPMN AS-IS | RE-03; RA-21; RP-03; RP-05 | UC-08 | T-08, T-09, T-51 | VersaoFeedback |
 | RF-017 | Should | Entrevista, Questionário, Pesquisa documental, Sistema análogo, BPMN AS-IS | RE-23; RQ-03; RD-37; RA-21; RP-03; RP-05; RP-09; RP-13 | UC-08 | T-08, T-51 | — |
-| RF-018 | Should | Pesquisa documental | RD-06 | UC-06, UC-08 | T-08, T-50, T-51, T-53 | — |
+| RF-018 | Should | Pesquisa documental | RD-06 | UC-06, UC-08 | T-08, T-50, T-51, T-53, T-55, T-59 | — |
 | RF-019 | Must | Pesquisa documental, Sistema análogo | RD-16; RA-05 | UC-08, UC-14 | T-08, T-09, T-11, T-15, T-16, T-17, T-51 | — |
 | RF-020 | Should | Pesquisa documental, BPMN AS-IS | RD-09; RP-13 | UC-10 | T-25, T-26 | Replica |
 | RF-021 | Must | Entrevista, Sistema análogo | RA-04; RE-11 | UC-08 | T-08, T-51 | Feedback, FeedbackCompetencia, FeedbackFato |
 | RF-022 | Must | Entrevista, Questionário, Sistema análogo, Enunciado | RE-06; RA-09; RQ-01; ESC | UC-13 | T-09, T-28, T-29, T-30, T-31, T-33, T-34 | AvaliadoCiclo, CicloAvaliacao, CicloCompetencia, ObjetivoCiclo |
-| RF-023 | Must | Entrevista, Sistema análogo, BPMN AS-IS | RE-07; RA-16; RP-16 | UC-13, UC-18 | T-09, T-30 | Indicador, MedicaoIndicador |
+| RF-023 | Must | Entrevista, Sistema análogo, BPMN AS-IS | RE-07; RA-16; RP-16 | UC-13, UC-18 | T-09, T-30, T-59 | Indicador, MedicaoIndicador |
 | RF-024 | Must | Entrevista, Questionário, Sistema análogo, Enunciado | RE-18; RA-10; RQ-15; ESC | UC-13 | T-32 | ModalidadeCiclo |
 | RF-025 | Must | Entrevista, Sistema análogo | RE-19; RA-11 | UC-13 | T-33 | ConviteAvaliacao, ModalidadeCiclo |
 | RF-026 | Should | Entrevista | E01 §29; E01 §19 | UC-13, UC-31 | T-34 | AvaliadoCiclo, CicloAvaliacao, CicloCompetencia, Notificacao, ObjetivoCiclo, PreferenciaNotificacao |
@@ -242,19 +255,19 @@ Cada linha mostra de onde o requisito veio e onde ele é tratado. "—" indica q
 | RF-031 | Should | Questionário, Sistema análogo | RQ-06; RA-06 | UC-09 | T-06, T-43 | DestinatarioSolicitacao, SolicitacaoFeedback |
 | RF-032 | Should | Questionário | RQ-16 | UC-16 | T-19 | ResultadoConsolidado |
 | RF-033 | Should | Entrevista, Questionário | RE-21; RQ-18 | UC-16 | T-19 | ResultadoConsolidado |
-| RF-034 | Should | Entrevista, BPMN AS-IS | RE-22; RP-08 | UC-12 | — | Feedback, FeedbackCompetencia, FeedbackFato |
+| RF-034 | Should | Entrevista, BPMN AS-IS | RE-22; RP-08 | UC-12 | T-57, T-58 | Feedback, FeedbackCompetencia, FeedbackFato |
 | RF-035 | Could | Sistema análogo | RA-13 | UC-17 | T-38 | ItemResposta, RegistroAuditoria, RespostaAvaliacao |
-| RF-036 | Could | Sistema análogo | RA-26 | UC-18 | — | CheckIn, CheckInMeta, CheckInPlano, ConfiguracaoCheckIn |
+| RF-036 | Could | Sistema análogo | RA-26 | UC-18 | T-59 | CheckIn, CheckInMeta, CheckInPlano, ConfiguracaoCheckIn |
 | RF-037 | Should | Entrevista, Sistema análogo, BPMN AS-IS | RE-08; RA-08; RP-12 | UC-11, UC-31 | T-13, T-46 | Notificacao, ParticipanteSessao, PreferenciaNotificacao, SessaoFeedback |
 | RF-038 | Could | Entrevista, BPMN AS-IS | RE-09; RP-12 | UC-11 | T-46 | DisponibilidadeAgenda, ParticipanteSessao, SessaoFeedback |
 | RF-039 | Could | Sistema análogo | RA-08 | UC-11 | T-46 | ParticipanteSessao, SessaoFeedback |
 | RF-040 | Should | Questionário, BPMN AS-IS | RQ-21; RP-06; RP-14 | UC-31 | T-35, T-47 | Notificacao, PreferenciaNotificacao |
-| RF-041 | Should | Entrevista, Sistema análogo, BPMN AS-IS | RA-01; RE-06; RP-07 | UC-18 | — | CheckIn, CheckInMeta, CheckInPlano, ConfiguracaoCheckIn |
+| RF-041 | Should | Entrevista, Sistema análogo, BPMN AS-IS | RA-01; RE-06; RP-07 | UC-18 | T-59 | CheckIn, CheckInMeta, CheckInPlano, ConfiguracaoCheckIn |
 | RF-042 | Must | Entrevista, Questionário, Sistema análogo, BPMN AS-IS, Enunciado | RE-15; RA-18; RQ-07; RP-14; ESC | UC-19 | T-13, T-20 | AcaoPlano, PlanoAcao, PontoMonitoramento |
 | RF-043 | Must | Entrevista, Sistema análogo, BPMN AS-IS, Enunciado | RE-16; RA-18; RP-04; RP-07; RP-14; ESC | UC-20 | T-21, T-22 | AcaoPlano, PlanoAcao, PontoMonitoramento |
 | RF-044 | Should | Entrevista, Questionário | RQ-17; RE-25 | UC-23 | T-39 | AcaoPlano, PlanoAcao, PontoMonitoramento |
 | RF-045 | Should | Entrevista, BPMN AS-IS | RE-17; RP-04 | UC-23 | — | AcaoPlano, PlanoAcao, PontoMonitoramento |
-| RF-046 | Must | Questionário, Sistema análogo, Enunciado | RA-16; RQ-08; ESC | UC-21 | T-23, T-24 | Indicador, MedicaoIndicador, Meta |
+| RF-046 | Must | Questionário, Sistema análogo, Enunciado | RA-16; RQ-08; ESC | UC-21 | T-23, T-24, T-64 | Indicador, MedicaoIndicador, Meta |
 | RF-047 | Should | Entrevista | RE-10 | UC-21 | T-23 | Meta |
 | RF-048 | Must | Entrevista, Questionário, Pesquisa documental, BPMN AS-IS, Enunciado | RE-24; RQ-09; RD-47; RP-01; RP-10; RP-11; ESC | UC-22 | T-05, T-25, T-27, T-48, T-49 | Cargo, Colaborador, Equipe, MembroFeedbackEquipe |
 | RF-049 | Must | Entrevista, Questionário, Sistema análogo, Enunciado | RE-24; RQ-10; RQ-19; RA-20; ESC | UC-22 | T-05, T-06, T-07, T-48, T-49 | Indicador, MedicaoIndicador, ResultadoConsolidado |
@@ -264,15 +277,15 @@ Cada linha mostra de onde o requisito veio e onde ele é tratado. "—" indica q
 | RF-053 | Must | Pesquisa documental | RD-01 | UC-25 | T-01, T-04 | ConfiguracaoOrganizacao |
 | RF-054 | Should | Pesquisa documental | RD-02 | UC-28 | T-54 | CategoriaDado, CompartilhamentoDados |
 | RF-055 | Must | Questionário, Pesquisa documental | RD-04; RQ-12 | UC-26 | T-04, T-41 | Consentimento, TermoConsentimento |
-| RF-056 | Must | Pesquisa documental | RD-07 | UC-25 | T-41 | SolicitacaoTitular |
+| RF-056 | Must | Pesquisa documental | RD-07 | UC-25 | T-41, T-60 | SolicitacaoTitular |
 | RF-057 | Must | Pesquisa documental | RD-08 | UC-25 | T-41 | SolicitacaoTitular |
 | RF-058 | Must | Pesquisa documental | RD-10 | UC-25 | T-41 | RegistroAuditoria, SolicitacaoTitular |
 | RF-059 | Must | Pesquisa documental | RD-11 | UC-25 | T-41 | SolicitacaoTitular |
 | RF-060 | Must | Pesquisa documental | RD-12 | UC-25 | T-41 | CategoriaDado, CompartilhamentoDados |
-| RF-061 | Should | Pesquisa documental | RD-13 | UC-27 | — | SolicitacaoTitular |
-| RF-062 | Must | Entrevista, Pesquisa documental | RD-24; RE-36 | UC-28, UC-30 | T-54 | BloqueioLegal, CategoriaDado, CompartilhamentoDados, RegistroAuditoria |
-| RF-063 | Should | Pesquisa documental | RD-26 | UC-29 | — | IncidenteSeguranca, TitularAfetado |
-| RF-064 | Should | Entrevista, Pesquisa documental | RD-48; RE-35 | — | T-01 | ConfiguracaoOrganizacao |
+| RF-061 | Should | Pesquisa documental | RD-13 | UC-27 | T-60 | SolicitacaoTitular |
+| RF-062 | Must | Entrevista, Pesquisa documental | RD-24; RE-36 | UC-28, UC-30 | T-54, T-62 | BloqueioLegal, CategoriaDado, CompartilhamentoDados, RegistroAuditoria |
+| RF-063 | Should | Pesquisa documental | RD-26 | UC-29 | T-61 | IncidenteSeguranca, TitularAfetado |
+| RF-064 | Should | Entrevista, Pesquisa documental | RD-48; RE-35 | — | T-01, T-55 | ConfiguracaoOrganizacao |
 | RF-065 | Must | Pesquisa documental | RD-58 | — | T-01, T-45 | ConfiguracaoOrganizacao |
 
 ### 5.2 Requisitos não funcionais
@@ -281,11 +294,11 @@ A coluna Casos de uso traz os casos completos que aplicam o RNF. Os RNF globais 
 
 | ID | Prior. | Característica | Fontes | Origem (candidatos) | Casos de uso | Telas | Esp. suplementar | Verificação |
 |---|---|---|---|---|---|---|---|---|
-| RNF-001 | Must | Segurança | Entrevista, Questionário, Pesquisa documental | RE-29; RQ-05; RD-14 | UC-08, UC-14, UC-19 | — | seção 8.2 | T |
+| RNF-001 | Must | Segurança | Entrevista, Questionário, Pesquisa documental | RE-29; RQ-05; RD-14 | UC-08, UC-14, UC-19 | T-57, T-58 | seção 8.2 | T |
 | RNF-002 | Must | Segurança | Pesquisa documental, Sistema análogo | RD-22; RA-07 | UC-08, UC-14, UC-19 | — | seção 8.2 | T; I |
 | RNF-003 | Should | Segurança | Pesquisa documental | RD-18 | UC-08, UC-14 | — | seção 8.2 | I; T |
 | RNF-004 | Must | Segurança | Pesquisa documental | RD-19 | UC-08, UC-25 | — | seção 8.2 | A; I |
-| RNF-005 | Must | Segurança | Pesquisa documental | RD-20 | UC-08, UC-13, UC-14, UC-25 | T-27, T-38 | seção 8.2 | T; I |
+| RNF-005 | Must | Segurança | Pesquisa documental | RD-20 | UC-08, UC-13, UC-14, UC-25 | T-27, T-38, T-60, T-62 | seção 8.2 | T; I |
 | RNF-006 | Should | Segurança | Pesquisa documental | RD-21 | UC-08, UC-14, UC-25 | T-02 | seção 8.2 | T |
 | RNF-007 | Should | Adequação funcional | Pesquisa documental | RD-43 | — | T-05, T-07, T-19, T-39, T-49 | seção 3 | I; T |
 | RNF-008 | Should | Eficiência de desempenho | Pesquisa documental | RD-31 | UC-08, UC-14 | — | seção 4.2 | T |
@@ -295,7 +308,7 @@ A coluna Casos de uso traz os casos completos que aplicam o RNF. Os RNF globais 
 | RNF-012 | Should | Confiabilidade | Pesquisa documental | RD-35 | UC-08, UC-13, UC-14, UC-19 | T-08, T-15, T-51 | seção 7 | T |
 | RNF-013 | Should | Capacidade de interação | Entrevista | RE-30 | UC-08 | T-08, T-50, T-51 | seção 6.1 | I |
 | RNF-014 | Should | Capacidade de interação | Questionário | RQ-11 | UC-14 | T-15 | seção 6.1 | T |
-| RNF-015 | Should | Capacidade de interação | Pesquisa documental | RD-36 | UC-08, UC-13, UC-14, UC-19 | T-11, T-17, T-36 | seção 6.1 | I; T |
+| RNF-015 | Should | Capacidade de interação | Pesquisa documental | RD-36 | UC-08, UC-13, UC-14, UC-19 | T-11, T-17, T-36, T-57, T-58 | seção 6.1 | I; T |
 | RNF-016 | Must | Capacidade de interação | Pesquisa documental, Sistema análogo | RA-25; RD-57 | UC-08, UC-25 | — | seção 6.1 | I |
 | RNF-017 | Must | Capacidade de interação | Pesquisa documental | RD-50 | UC-08, UC-13, UC-14, UC-19, UC-25 | — | seção 6.2 | A; I; T |
 | RNF-018 | Must | Capacidade de interação | Pesquisa documental | RD-51 | UC-08, UC-13, UC-14, UC-19, UC-25 | — | seção 6.2 | T |
@@ -322,22 +335,22 @@ A coluna Casos de uso traz os casos completos que aplicam o RNF. Os RNF globais 
 
 | ID | Prior. | Fontes | Origem (candidatos) | Casos de uso | Telas | Entidades | Esp. suplementar |
 |---|---|---|---|---|---|---|---|
-| RN-001 | Must | Entrevista, Pesquisa documental, Sistema análogo, Enunciado | RE-31; RD-44; RA-24; ESC | UC-05, UC-06, UC-08, UC-13, UC-14, UC-19 | T-08, T-10, T-37, T-52 | Fato, Pergunta, Questionario | — |
+| RN-001 | Must | Entrevista, Pesquisa documental, Sistema análogo, Enunciado | RE-31; RD-44; RA-24; ESC | UC-05, UC-06, UC-08, UC-13, UC-14, UC-19 | T-08, T-10, T-37, T-52, T-55, T-56 | Fato, Pergunta, Questionario | — |
 | RN-002 | Must | Entrevista, Sistema análogo | RA-24; RE-01 | UC-08 | T-08, T-10, T-51 | Feedback, FeedbackCompetencia, FeedbackFato | — |
 | RN-003 | Must | Entrevista, Pesquisa documental | RE-32; RD-47 | UC-08, UC-17, UC-25 | T-08, T-11, T-25, T-26, T-38 | VersaoFeedback | RNF-015 (confirmação antes do envio) |
 | RN-004 | Must | Entrevista, Questionário, Pesquisa documental, BPMN AS-IS, Enunciado | RE-33; RD-15; RQ-04; RQ-13; RP-17; ESC | UC-08, UC-13, UC-14, UC-25 | T-08, T-09, T-15, T-16, T-26, T-32 | Feedback, FeedbackCompetencia, FeedbackFato, ModalidadeCiclo, VinculoConfidencial | Seções 8.1 e 8.3 |
 | RN-005 | Must | Questionário, Pesquisa documental, Sistema análogo | RQ-14; RD-17; RA-19 | UC-13, UC-14, UC-16, UC-23, UC-25 | T-15, T-16, T-19, T-32, T-36, T-39, T-40 | ConfiguracaoOrganizacao, ResultadoConsolidado | Seção 8.3 |
-| RN-006 | Must | Entrevista, Questionário | RQ-08; RE-15 | UC-08, UC-19, UC-21 | T-20, T-22, T-24 | AcaoPlano, PlanoAcao, PontoMonitoramento | — |
+| RN-006 | Must | Entrevista, Questionário | RQ-08; RE-15 | UC-08, UC-19, UC-21 | T-20, T-22, T-24, T-64 | AcaoPlano, PlanoAcao, PontoMonitoramento | — |
 | RN-007 | Must | Entrevista, Pesquisa documental, BPMN AS-IS | RE-34; RD-46; RP-10 | UC-13, UC-19, UC-23 | T-19 | — | — |
 | RN-008 | Must | Pesquisa documental | RD-27 | UC-13, UC-16, UC-19, UC-22 | T-19 | ResultadoConsolidado | RNF-007 |
-| RN-009 | Must | Entrevista, Pesquisa documental | RE-35; RD-48 | — | T-01 | — | — |
+| RN-009 | Must | Entrevista, Pesquisa documental | RE-35; RD-48 | — | T-01, T-55 | — | — |
 | RN-010 | Should | Entrevista, Pesquisa documental | RE-37; RD-23 | — | — | ConfiguracaoOrganizacao | Seção 12.1 e RNF-029 |
-| RN-011 | Should | Entrevista, Pesquisa documental | RE-36; RD-24 | UC-25, UC-28, UC-30 | T-54 | ConfiguracaoOrganizacao | RNF-011 (backups), RNF-005 (trilha de auditoria) |
+| RN-011 | Should | Entrevista, Pesquisa documental | RE-36; RD-24 | UC-25, UC-28, UC-30 | T-54, T-62 | ConfiguracaoOrganizacao | RNF-011 (backups), RNF-005 (trilha de auditoria) |
 | RN-012 | Must | Questionário, Pesquisa documental | RD-03; RQ-12 | UC-25, UC-26 | T-04, T-54 | Consentimento, TermoConsentimento | — |
-| RN-013 | Must | Pesquisa documental | RD-05 | UC-01, UC-08, UC-19 | — | Cargo, Colaborador, Equipe | — |
+| RN-013 | Must | Pesquisa documental | RD-05 | UC-01, UC-08, UC-19 | T-63 | Cargo, Colaborador, Equipe | — |
 | RN-014 | Must | Pesquisa documental | RD-45 | UC-03, UC-05, UC-13 | T-37, T-52 | CargoCompetencia, Competencia, CompetenciaAtribuida | — |
 | RN-015 | Should | Pesquisa documental | RD-49 | UC-19 | — | — | — |
-| RN-016 | Must | Pesquisa documental | RD-29 | UC-01 | — | Cargo, Colaborador, CompartilhamentoDados, Equipe | — |
+| RN-016 | Must | Pesquisa documental | RD-29 | UC-01 | T-63 | Cargo, Colaborador, CompartilhamentoDados, Equipe | — |
 
 ---
 
@@ -487,10 +500,10 @@ Liga requisitos do mesmo nível. Três tipos de ligação:
 | Requisitos com pelo menos uma fonte | **117 de 117**. 48 requisitos são confirmados por duas ou mais técnicas de elicitação independentes: entrevista, questionário, pesquisa documental e sistema análogo. O BPMN AS-IS (seção 3) e o enunciado não entram na contagem. A seção 3 da lista geral chega a 53 porque conta o BPMN como entrevista e o enunciado como fonte |
 | RF com caso de uso | 62 de 65. Sem caso de uso: RF-004 (Won't), RF-064 e RF-065 (elementos fixos da interface, presentes nas telas T-01 e T-45) |
 | RF com entidade | 60 de 65. Sem entidade: RF-004 (Won't); RF-017, RF-018 e RF-019 (orientações e avisos da interface, sem dado próprio); RF-051 (relatório gerado a partir do histórico já guardado) |
-| RF com tela | 55 de 65. Sem tela: 10, todos de prioridade Should, Could ou Won't (seção 5.1) |
+| RF com tela | 61 de 65. Sem tela: RF-004 (Won't), RF-010 (Could), RF-045 (Should) e RF-052 (Could) |
 | RNF na especificação suplementar | **36 de 36**, cada um com característica e método de verificação |
-| RN com artefato | **16 de 16**. 14 têm caso de uso, 13 têm entidade, 12 têm tela. RN-009 aparece no login (T-01) e em RF-064; RN-010 está na entidade `ConfiguracaoOrganizacao` e na seção 12.1 da especificação suplementar |
-| Telas com requisito | **54 de 54** (50 web e 4 para celular) |
+| RN com artefato | **16 de 16**. 14 têm caso de uso, 13 têm entidade, 14 têm tela. RN-009 aparece no login (T-01) e em RF-064; RN-010 está na entidade `ConfiguracaoOrganizacao` e na seção 12.1 da especificação suplementar |
+| Telas com requisito | **63 de 63** (59 web e 4 para celular) |
 | Requisito sem nenhum artefato | Apenas **RF-004**, que é Won't nesta versão |
 
 **Conclusão.** Nenhum requisito ficou sem origem. O único requisito sem artefato é o RF-004, que está fora desta versão por decisão registrada (lista geral, C-11). Todos os requisitos funcionais Must aparecem em pelo menos uma tela. Os que ficaram sem tela são Should, Could ou Won't.
@@ -514,5 +527,5 @@ As tabelas desta página e o CSV foram montados a partir dos artefatos listados 
 
 1. Atualize o artefato de origem (lista geral, diagrama, protótipo, modelo ER ou especificação suplementar).
 2. Atualize a linha do requisito afetado aqui e no CSV, nas colunas correspondentes.
-3. Se surgir uma tela nova, dê a ela o próximo número livre (`T-55` em diante) e inclua-a no catálogo da seção 4.1. Números de tela, como os de requisito, não são reutilizados.
+3. Se surgir uma tela nova, dê a ela o próximo número livre (`T-65` em diante) e inclua-a no catálogo da seção 4.1. Números de tela, como os de requisito, não são reutilizados.
 4. Refaça a verificação da seção 7.

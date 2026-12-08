@@ -1450,7 +1450,7 @@ Toda classe do DCD está no DDC do mesmo módulo, e toda classe do DDC está no 
 
 **Uso de inteligência artificial**
 
-- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os diagramas DCD-01 a DCD-08 e o dicionário DDC-01 a DDC-08 a partir da issue #99, do modelo ER (#52), do dicionário de dados (#53) e do DPac (#90). Questão: Apêndice II, Seção II.12 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+- ANTHROPIC. Claude Code (modelo Claude Opus 5.5). Disponível em: https://claude.com/claude-code. Acesso em: 08 dez. 2026. Usado para gerar os diagramas DCD-01 a DCD-08 e o dicionário DDC-01 a DDC-08 a partir da issue #99, do modelo ER (#52), do dicionário de dados (#53) e do DPac (#90). Questão: Apêndice II, Seção II.13 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
 
 A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
 
