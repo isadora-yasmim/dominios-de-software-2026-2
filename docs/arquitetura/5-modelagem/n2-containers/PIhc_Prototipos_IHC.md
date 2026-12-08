@@ -1,7 +1,7 @@
 # PIhc – Protótipos de IHC por caso de uso
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências (Trilha) · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.1 · **Data:** 08/12/2026 · **Issue:** #96 · **Autora:** Júlia de Souza Nascimento · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.2 · **Data:** 08/12/2026 · **Issue:** #96 · **Autora:** Júlia de Souza Nascimento · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -930,6 +930,12 @@ O DDC de cada pacote ainda está em elaboração no ECBD (#99). Por isso, a conf
 - [Lista Geral de Requisitos](../../../analise/Lista_Geral_Requisitos.md) (#45).
 - [Guia de padrões](../../Padroes.md) (#79) e [autoria e revisão](../../Autoria_e_Revisao.md) (#78).
 
+**Uso de inteligência artificial**
+
+- ANTHROPIC. Claude (modelo Claude Opus 5.5). Disponível em: https://claude.ai. Acesso em: 08 dez. 2026. Usado para revisar as telas do protótipo, apontando o que faltava nelas e os pontos dos casos de uso ainda não desenhados no Figma. Questão: Apêndice II, Seção II.12 ([Apêndice II](../../../entrega/apendices/Apendice_II_Prompts_IA.md)).
+
+A lista consolidada do projeto está em [Referências](../../../entrega/Referencias.md).
+
 ---
 
 ## 13. Histórico de revisões
@@ -938,3 +944,4 @@ O DDC de cada pacote ainda está em elaboração no ECBD (#99). Por isso, a conf
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Júlia de Souza Nascimento | Versão inicial (issue #96): PIhc-01 a PIhc-31, telas T-55 a T-63, campo Assunto na T-46 e conferência com o dicionário de dados |
 | 1.1 | 08/12/2026 | Júlia de Souza Nascimento | Ajustes da revisão: T-64 (confirmação da meta) e T-24 na visão do gestor no PIhc-21; T-62 sem horário fixo; filtros da T-60 com os status Atendida e Negada; divergência 9; referências ao UC-27, UC-29 e UC-30 pela issue #95 |
+| 1.2 | 08/12/2026 | Júlia de Souza Nascimento | Registro do uso de IA na revisão das telas (REF-101, Apêndice II, Seção II.12) |

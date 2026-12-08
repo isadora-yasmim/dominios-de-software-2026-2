@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.6 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.7 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -378,6 +378,25 @@ pode corrigir os itens na branch
 
 ---
 
+## II.12 Protótipos de IHC por caso de uso (#96)
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-101 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Júlia de Souza Nascimento |
+| Artefato | Telas do protótipo no Figma (`docs/prototipacao/telas/`) usadas no [PIhc-01 a PIhc-31](../../arquitetura/5-modelagem/n2-containers/PIhc_Prototipos_IHC.md) |
+| O que a IA fez | Revisou as telas feitas pela integrante, apontando o que faltava nelas e os pontos dos casos de uso que ainda não tinham sido desenhados no Figma. As telas foram desenhadas e ajustadas pela integrante no Figma |
+
+**Mensagem 1** (grafia corrigida pela integrante)
+
+```text
+Revise se as telas que eu fiz estão faltando algo e se teve algum ponto que eu esqueci de desenhar no Figma.
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -388,3 +407,4 @@ pode corrigir os itens na branch
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |
 | 1.4 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.8: partes interessadas e preocupações (issue #82) |
 | 1.6 | 08/12/2026 | Isadora Yasmim da Silva | Seções II.10 (diagramas de pacotes, issue #90) e II.11 (revisão do PR #130 |
+| 1.7 | 08/12/2026 | Júlia de Souza Nascimento | Seção II.12: protótipos de IHC por caso de uso (issue #96) |
