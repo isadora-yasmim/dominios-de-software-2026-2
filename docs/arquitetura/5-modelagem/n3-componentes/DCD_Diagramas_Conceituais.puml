@@ -1,0 +1,668 @@
+' DCD-01 a DCD-08 – Diagramas conceituais do ECBD · Issue #99 · Autora: Ana Luísa Pereira dos Santos · Revisora: Isadora Yasmim da Silva
+' Fonte: modelo ER 1.2 (docs/modelagem/modelo-dados/Modelo_Dominio_ER.md) e DPac-02 (módulos). Um diagrama por módulo com dados persistentes.
+' Gerar as imagens (na raiz do repositório):
+'   java -DPLANTUML_LIMIT_SIZE=8192 -jar plantuml.jar -charset UTF-8 -tpng -o img "docs/arquitetura/5-modelagem/**.puml"
+
+@startuml DCD-01_Organizacao
+!include ../../templates/estilo.puml
+right footer DCD-01
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class Colaborador {
+  id : uuid <<PK>>
+  matricula : string <<UK>>
+  nome : string
+  email : string <<UK>>
+  senha_hash : string
+  dois_fatores_ativo : bool
+  falhas_login_consecutivas : int
+  login_bloqueado_ate : datetime
+  data_nascimento : date
+  data_admissao : date
+  data_desligamento : date
+  situacao : SituacaoColaborador
+  cargo_id : uuid <<FK>>
+  equipe_id : uuid <<FK>>
+  gestor_id : uuid <<FK>>
+}
+
+class PerfilColaborador {
+  colaborador_id : uuid <<PK, FK>>
+  perfil : Perfil <<PK>>
+  concedido_em : date
+}
+
+class Cargo {
+  id : uuid <<PK>>
+  nome : string <<UK>>
+  descricao : text
+  ativo : bool
+}
+
+class Equipe {
+  id : uuid <<PK>>
+  nome : string
+  gestor_id : uuid <<FK>>
+  equipe_superior_id : uuid <<FK>>
+  ativa : bool
+}
+
+class ImportacaoCadastro {
+  id : uuid <<PK>>
+  executada_por : uuid <<FK>>
+  data_hora : datetime
+  arquivo : string
+  linhas_importadas : int
+  linhas_com_erro : int
+  log_erros : text
+}
+
+class ConfiguracaoOrganizacao {
+  id : int <<PK>>
+  nome_organizacao : string
+  min_respondentes : int
+  retencao_pos_desligamento_meses : int
+  aviso_privacidade : text
+  encarregado_nome : string
+  encarregado_contato : string
+  url_canal_denuncia : string
+  declaracao_acessibilidade : text
+}
+
+Cargo "1" -- "0..*" Colaborador : ocupa
+Equipe "1" -- "0..*" Colaborador : integra
+Colaborador "0..1" -- "0..*" Colaborador : gestor direto de
+Colaborador "1" -- "1..*" PerfilColaborador : possui
+Colaborador "1" -- "0..*" Equipe : gerencia
+Equipe "0..1" -- "0..*" Equipe : agrupa
+Colaborador "1" -- "0..*" ImportacaoCadastro : executa
+
+@enduml
+
+@startuml DCD-02_Competencias
+!include ../../templates/estilo.puml
+right footer DCD-02
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class Competencia {
+  id : uuid <<PK>>
+  nome : string <<UK>>
+  descricao : text
+  ativa : bool
+}
+
+class CargoCompetencia {
+  cargo_id : uuid <<PK, FK>>
+  competencia_id : uuid <<PK, FK>>
+  peso : decimal
+}
+
+class CompetenciaAtribuida {
+  id : uuid <<PK>>
+  colaborador_id : uuid <<FK>>
+  competencia_id : uuid <<FK>>
+  atribuida_por : uuid <<FK>>
+  data_inicio : date
+  data_fim : date
+  justificativa : text
+}
+
+class Questionario {
+  id : uuid <<PK>>
+  titulo : string
+  descricao : text
+  eh_modelo : bool
+  eh_padrao_organizacao : bool
+  versao : int
+  questionario_origem_id : uuid <<FK>>
+  criado_por : uuid <<FK>>
+  criado_em : datetime
+}
+
+class Pergunta {
+  id : uuid <<PK>>
+  questionario_id : uuid <<FK>>
+  competencia_id : uuid <<FK>>
+  cargo_id : uuid <<FK>>
+  colaborador_alvo_id : uuid <<FK>>
+  enunciado : text
+  tipo_resposta : TipoResposta
+  escala_min : int
+  escala_max : int
+  peso : decimal
+  ordem : int
+  obrigatoria : bool
+}
+
+Competencia "1" -- "0..*" CargoCompetencia : exigida em
+Competencia "1" -- "0..*" CompetenciaAtribuida : atribuída como
+Questionario "1" -- "1..*" Pergunta : contém
+Questionario "0..1" -- "0..*" Questionario : origina cópia
+Competencia "0..1" -- "0..*" Pergunta : avalia
+
+@enduml
+
+@startuml DCD-03_Feedback
+!include ../../templates/estilo.puml
+right footer DCD-03
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class Fato <<confidencial>> {
+  id : uuid <<PK>>
+  autor_id : uuid <<FK>>
+  observado_id : uuid <<FK>>
+  observado_equipe_id : uuid <<FK>>
+  data_ocorrencia : date
+  descricao : text
+  eh_relato : bool
+  relator_id : uuid <<FK>>
+  confirmado_pelo_autor : bool
+  registrado_em : datetime
+}
+
+class Feedback <<confidencial>> {
+  id : uuid <<PK>>
+  emissor_id : uuid <<FK>>
+  peso : decimal
+  receptor_colaborador_id : uuid <<FK>>
+  receptor_equipe_id : uuid <<FK>>
+  tipo : TipoFeedback
+  modalidade : enum
+  direcao : DirecaoFeedback
+  modo_identificacao : ModoIdentificacao
+  visibilidade : Visibilidade
+  ciclo_id : uuid <<FK>>
+  solicitacao_id : uuid <<FK>>
+  data_feedback : date
+  postura_receptor : PosturaReceptor
+  agregou_valor : bool
+  status : enum
+  enviado_em : datetime
+}
+
+class VersaoFeedback <<confidencial>> {
+  id : uuid <<PK>>
+  feedback_id : uuid <<FK>>
+  numero : int
+  descricao : text
+  acao_comportamento : text
+  resultados : text
+  repercussao : text
+  aspecto_positivo : text
+  problema : text
+  reflexao : text
+  criada_em : datetime
+  criada_por : uuid <<FK>>
+}
+
+class FeedbackFato {
+  feedback_id : uuid <<PK, FK>>
+  fato_id : uuid <<PK, FK>>
+}
+
+class FeedbackCompetencia {
+  feedback_id : uuid <<PK, FK>>
+  competencia_id : uuid <<PK, FK>>
+}
+
+class MembroFeedbackEquipe {
+  feedback_id : uuid <<PK, FK>>
+  colaborador_id : uuid <<PK, FK>>
+}
+
+class DestinatarioVisibilidade {
+  feedback_id : uuid <<PK, FK>>
+  colaborador_id : uuid <<PK, FK>>
+  ampliada_em : datetime
+}
+
+class DisponibilidadeAgenda {
+  id : uuid <<PK>>
+  colaborador_id : uuid <<FK>>
+  inicio : datetime
+  fim : datetime
+}
+
+class TermoOfensivo {
+  id : uuid <<PK>>
+  termo : string <<UK>>
+  ativo : bool
+  cadastrado_por : uuid <<FK>>
+}
+
+class Replica {
+  id : uuid <<PK>>
+  feedback_id : uuid <<FK>>
+  autor_id : uuid <<FK>>
+  texto : text
+  registrada_em : datetime
+}
+
+class SolicitacaoFeedback {
+  id : uuid <<PK>>
+  solicitante_id : uuid <<FK>>
+  tema : string
+  prazo : date
+  criada_em : datetime
+}
+
+class DestinatarioSolicitacao {
+  solicitacao_id : uuid <<PK, FK>>
+  destinatario_id : uuid <<PK, FK>>
+  status : enum
+}
+
+class SessaoFeedback {
+  id : uuid <<PK>>
+  feedback_id : uuid <<FK>>
+  organizador_id : uuid <<FK>>
+  data_hora : datetime
+  assunto : string
+  pauta_compartilhada : text
+  status : enum
+}
+
+class ParticipanteSessao {
+  sessao_id : uuid <<PK, FK>>
+  colaborador_id : uuid <<PK, FK>>
+  anotacao_privada : text
+}
+
+Feedback "1" -- "0..*" MembroFeedbackEquipe : entregue a
+Feedback "1" -- "0..*" DestinatarioVisibilidade : ampliado a
+Feedback "1" -- "1..*" VersaoFeedback : tem versões
+Feedback "1" -- "1..*" FeedbackFato : baseado em
+Fato "1" -- "0..*" FeedbackFato : embasa
+Feedback "1" -- "0..*" FeedbackCompetencia : trata de
+Feedback "1" -- "0..*" Replica : recebe
+SolicitacaoFeedback "1" -- "1..*" DestinatarioSolicitacao : enviada a
+SolicitacaoFeedback "0..1" -- "0..*" Feedback : atendida por
+Feedback "0..1" -- "0..*" SessaoFeedback : discutido em
+SessaoFeedback "1" -- "1..*" ParticipanteSessao : reune
+
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do módulo |
+  |<#FBE5D6> | Classe que guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCD-04_Avaliacao
+!include ../../templates/estilo.puml
+right footer DCD-04
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class CicloAvaliacao {
+  id : uuid <<PK>>
+  titulo : string
+  data_inicio : date
+  data_fim : date
+  status : StatusCiclo
+  criado_por : uuid <<FK>>
+  resultados_liberados_em : datetime
+}
+
+class AvaliadoCiclo {
+  ciclo_id : uuid <<PK, FK>>
+  avaliado_id : uuid <<PK, FK>>
+  equipe_id : uuid <<FK>>
+  notificado_em : datetime
+}
+
+class CicloCompetencia {
+  ciclo_id : uuid <<PK, FK>>
+  competencia_id : uuid <<PK, FK>>
+}
+
+class ObjetivoCiclo {
+  id : uuid <<PK>>
+  ciclo_id : uuid <<FK>>
+  avaliado_id : uuid <<FK>>
+  tipo : enum
+  descricao : text
+}
+
+class ModalidadeCiclo {
+  id : uuid <<PK>>
+  ciclo_id : uuid <<FK>>
+  modalidade : ModalidadeAvaliacao
+  questionario_id : uuid <<FK>>
+  modo_identificacao : ModoIdentificacao
+  peso : decimal
+  min_respondentes : int
+}
+
+class ConviteAvaliacao <<confidencial>> {
+  id : uuid <<PK>>
+  modalidade_ciclo_id : uuid <<FK>>
+  avaliado_id : uuid <<FK>>
+  avaliador_id : uuid <<FK>>
+  status : StatusConvite
+  prazo : date
+  rascunho_cifrado : text
+}
+
+class RespostaAvaliacao <<confidencial>> {
+  id : uuid <<PK>>
+  modalidade_ciclo_id : uuid <<FK>>
+  avaliado_id : uuid <<FK>>
+  avaliador_id : uuid <<FK>>
+  data_envio : date
+  oculta_pelo_rh : bool
+  motivo_ocultacao : text
+}
+
+class ItemResposta <<confidencial>> {
+  id : uuid <<PK>>
+  resposta_id : uuid <<FK>>
+  pergunta_id : uuid <<FK>>
+  valor_numerico : decimal
+  atingido : bool
+  valor_texto : text
+}
+
+class ResultadoConsolidado {
+  id : uuid <<PK>>
+  ciclo_id : uuid <<FK>>
+  avaliado_id : uuid <<FK>>
+  modalidade : enum
+  competencia_id : uuid <<FK>>
+  indicador_id : uuid <<FK>>
+  valor : decimal
+  num_respostas : int
+  calculado_em : datetime
+}
+
+CicloAvaliacao "1" -- "1..*" AvaliadoCiclo : avalia
+CicloAvaliacao "1" -- "0..*" CicloCompetencia : abrange
+CicloAvaliacao "1" -- "1..*" ModalidadeCiclo : combina
+CicloAvaliacao "1" -- "0..*" ObjetivoCiclo : define
+ModalidadeCiclo "1" -- "0..*" ConviteAvaliacao : gera
+ModalidadeCiclo "1" -- "0..*" RespostaAvaliacao : recebe
+RespostaAvaliacao "1" -- "1..*" ItemResposta : contém
+CicloAvaliacao "1" -- "0..*" ResultadoConsolidado : consolida
+
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do módulo |
+  |<#FBE5D6> | Classe que guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCD-05_Desenvolvimento
+!include ../../templates/estilo.puml
+right footer DCD-05
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class Meta {
+  id : uuid <<PK>>
+  escopo : enum
+  colaborador_id : uuid <<FK>>
+  equipe_id : uuid <<FK>>
+  competencia_id : uuid <<FK>>
+  descricao : text
+  data_inicio : date
+  prazo : date
+  status : StatusMeta
+  criada_por : uuid <<FK>>
+}
+
+class Indicador {
+  id : uuid <<PK>>
+  objetivo_id : uuid <<FK>>
+  meta_id : uuid <<FK>>
+  descricao : string
+  tipo_valor : enum
+  valor_esperado : string
+  fonte_evidencia : string
+  peso : decimal
+}
+
+class MedicaoIndicador {
+  id : uuid <<PK>>
+  indicador_id : uuid <<FK>>
+  checkin_id : uuid <<FK>>
+  valor_observado : string
+  data_medicao : date
+  registrada_por : uuid <<FK>>
+}
+
+class ConfiguracaoCheckIn {
+  id : uuid <<PK>>
+  gestor_id : uuid <<FK>>
+  colaborador_id : uuid <<FK>>
+  frequencia : FrequenciaCheckIn
+  questionario_id : uuid <<FK>>
+  ativa : bool
+}
+
+class CheckIn {
+  id : uuid <<PK>>
+  configuracao_id : uuid <<FK>>
+  ciclo_id : uuid <<FK>>
+  gestor_id : uuid <<FK>>
+  colaborador_id : uuid <<FK>>
+  data_prevista : date
+  data_realizada : date
+  anotacoes : text
+}
+
+class CheckInMeta {
+  checkin_id : uuid <<PK, FK>>
+  meta_id : uuid <<PK, FK>>
+}
+
+class CheckInPlano {
+  checkin_id : uuid <<PK, FK>>
+  plano_id : uuid <<PK, FK>>
+}
+
+class PlanoAcao <<confidencial>> {
+  id : uuid <<PK>>
+  feedback_id : uuid <<FK, UK>>
+  receptor_id : uuid <<FK>>
+  emissor_id : uuid <<FK>>
+  gestor_id : uuid <<FK>>
+  data_final : date
+  status : StatusPlano
+  resultado_final : enum
+  conclusao : text
+}
+
+class AcaoPlano {
+  id : uuid <<PK>>
+  plano_id : uuid <<FK>>
+  descricao : text
+  responsavel_id : uuid <<FK>>
+  meta_acao : string
+  prazo : date
+  status : enum
+}
+
+class PontoMonitoramento {
+  id : uuid <<PK>>
+  plano_id : uuid <<FK>>
+  data_prevista : date
+  resultado : text
+  data_registro : date
+}
+
+Meta "0..1" -- "0..*" Indicador : medida por
+Indicador "1" -- "0..*" MedicaoIndicador : registra
+CheckIn "0..1" -- "0..*" MedicaoIndicador : colhe
+ConfiguracaoCheckIn "0..1" -- "0..*" CheckIn : programa
+PlanoAcao "1" -- "1..*" AcaoPlano : contém
+PlanoAcao "1" -- "1..*" PontoMonitoramento : acompanhado por
+CheckIn "1" -- "0..*" CheckInMeta : acompanha
+Meta "1" -- "0..*" CheckInMeta : acompanhada em
+CheckIn "1" -- "0..*" CheckInPlano : acompanha
+PlanoAcao "1" -- "0..*" CheckInPlano : acompanhado em
+
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do módulo |
+  |<#FBE5D6> | Classe que guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCD-07_Privacidade
+!include ../../templates/estilo.puml
+right footer DCD-07
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class CategoriaDado {
+  id : uuid <<PK>>
+  nome : string <<UK>>
+  finalidade : text
+  base_legal : BaseLegal
+  prazo_retencao_meses : int
+  acao_fim_prazo : enum
+}
+
+class CompartilhamentoDados {
+  id : uuid <<PK>>
+  categoria_id : uuid <<FK>>
+  entidade_destino : string
+  tipo_entidade : enum
+  finalidade : text
+  inclui_menores : bool
+  justificativa_menores : text
+  data_inicio : date
+  data_fim : date
+}
+
+class BloqueioLegal {
+  id : uuid <<PK>>
+  colaborador_id : uuid <<FK>>
+  numero_processo : string
+  data_inicio : date
+  data_fim : date
+}
+
+class TermoConsentimento {
+  id : uuid <<PK>>
+  finalidade : text
+  versao : string
+  texto : text
+  vigente_desde : date
+}
+
+class Consentimento {
+  id : uuid <<PK>>
+  colaborador_id : uuid <<FK>>
+  termo_id : uuid <<FK>>
+  concedido_em : datetime
+  revogado_em : datetime
+}
+
+class SolicitacaoTitular {
+  id : uuid <<PK>>
+  titular_id : uuid <<FK>>
+  tipo : TipoSolicitacaoTitular
+  aberta_em : datetime
+  prazo : date
+  status : enum
+  responsavel_id : uuid <<FK>>
+  resposta : text
+  respondida_em : datetime
+}
+
+class IncidenteSeguranca {
+  id : uuid <<PK>>
+  detectado_em : datetime
+  descricao : text
+  dados_afetados : text
+  medidas_adotadas : text
+  comunicado_anpd : bool
+  guardar_ate : date
+}
+
+class TitularAfetado {
+  incidente_id : uuid <<PK, FK>>
+  colaborador_id : uuid <<PK, FK>>
+  comunicado_em : datetime
+}
+
+class RegistroAuditoria {
+  id : uuid <<PK>>
+  ator_id : uuid <<FK>>
+  data_hora : datetime
+  acao : AcaoAuditoria
+  entidade : string
+  entidade_id : uuid
+  ip_origem : string
+  detalhes : text
+  hash_anterior : string
+}
+
+class VinculoConfidencial <<confidencial>> {
+  id : uuid <<PK>>
+  origem : enum
+  referencia_id : uuid
+  emissor_id : uuid <<FK>>
+  criado_em : datetime
+}
+
+CategoriaDado "1" -- "0..*" CompartilhamentoDados : compartilhada em
+TermoConsentimento "1" -- "0..*" Consentimento : aceito em
+IncidenteSeguranca "1" -- "0..*" TitularAfetado : afeta
+
+legend right
+  |= Cor |= Significado |
+  |<#FFFFFF> | Classe do módulo |
+  |<#FBE5D6> | Classe que guarda ou trata dado confidencial ou anônimo (estereótipo confidencial) |
+endlegend
+@enduml
+
+@startuml DCD-08_Notificacao
+!include ../../templates/estilo.puml
+right footer DCD-08
+hide empty members
+hide circle
+skinparam ClassAttributeFontSize 11
+skinparam nodesep 40
+skinparam ranksep 55
+
+class Notificacao {
+  id : uuid <<PK>>
+  destinatario_id : uuid <<FK>>
+  tipo : TipoNotificacao
+  entidade : string
+  entidade_id : uuid
+  agendada_para : datetime
+  enviada_em : datetime
+  lida : bool
+}
+
+class PreferenciaNotificacao {
+  colaborador_id : uuid <<PK, FK>>
+  tipo : enum <<PK>>
+  ativa : bool
+}
+
+
+@enduml
