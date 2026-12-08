@@ -1,7 +1,7 @@
 # Apêndice II – Prompts de inteligência artificial
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências · **Etapa:** 2ª Entrega – Arquitetura e Desenho Detalhado
-**Versão:** 1.4 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
+**Versão:** 1.5 · **Issue:** #107 · **Autora:** Isadora Yasmim da Silva · **Revisora:** Ana Luísa Pereira dos Santos
 
 | Item | Descrição |
 |---|---|
@@ -310,6 +310,32 @@ Pode começar agora
 
 ---
 
+## II.9 Casos de uso completos UC-15 a UC-18 (#93)
+<!-- sessao: session_01WnN31k5FLom81C8SBsUho2 -->
+
+| Campo | Valor |
+|---|---|
+| Referência | REF-98 |
+| Ferramenta | ANTHROPIC. Claude, modelo Claude Opus 5.5. https://claude.ai |
+| Data de acesso | 08 dez. 2026 |
+| Integrante | Davi Augusto Ferreira de Carvalho |
+| Artefato | `docs/modelagem/casos-de-uso/completos/UC-15` a `UC-18` e as linhas correspondentes em `Casos_de_Uso_Completos.md` |
+| O que a IA fez | Verificou as entradas da issue e propôs três decisões de especificação (mensagem 1): liberação dos resultados no UC-15, encerramento só por pessoa e aviso ao emissor conforme o modo de identificação. O integrante concordou com as três, e a IA redigiu os quatro casos de uso no modelo do grupo (mensagem 2) |
+
+**Mensagem 1**
+
+```text
+Veja se está tudo em ordem para começar a https://github.com/isadora-yasmim/dominios-de-software-2026-2/issues/93
+```
+
+**Mensagem 2**
+
+```text
+Concordo com as tres, pode começar
+```
+
+---
+
 ## Histórico de revisões
 
 | Versão | Data | Autor(a) | Alteração |
@@ -319,3 +345,4 @@ Pode começar agora
 | 1.2 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.6: diagrama de implantação com atores (issue #87) |
 | 1.3 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.7: diagramas de casos de uso (issue #89) |
 | 1.4 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.8: partes interessadas e preocupações (issue #82) |
+| 1.5 | 08/12/2026 | Davi Augusto Ferreira de Carvalho | Seção II.9: casos de uso completos UC-15 a UC-18 (issue #93) |
