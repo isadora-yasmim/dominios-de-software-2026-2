@@ -1,7 +1,7 @@
 # UC-02 Importar cadastro por planilha
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.0 · **Data:** 08/12/2026
+**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.1 · **Data:** 08/12/2026
 **Responsável:** Júlia de Souza Nascimento · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 **Prioridade:** Should · **Área:** Organização e parâmetros · [Diagrama](../Diagrama_Casos_de_Uso.md#41-organização-e-parâmetros) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
 
@@ -10,6 +10,7 @@
 | Versão | Data | Descrição | Autora |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Versão inicial | Júlia de Souza Nascimento |
+| 1.1 | 08/12/2026 | Ajustes da revisão: matrícula repetida no arquivo (extensão 4c); extensão 4g retirada, com os perfis explicados na UC02-D03 | Júlia de Souza Nascimento |
 
 ---
 
@@ -79,9 +80,9 @@ O cenário descreve a carga inicial da organização na implantação do sistema
 1. O Sistema informa quais colunas serão ignoradas e que os seus dados não serão gravados (RN-013; UC02-D04).
 2. O cenário continua no passo 4, só com as colunas previstas.
 
-**4c. Uma linha tem erro: campo obrigatório vazio, data ou e-mail inválido, ou e-mail repetido no arquivo ou em outro colaborador.**
+**4c. Uma linha tem erro: campo obrigatório vazio, data ou e-mail inválido, e-mail repetido no arquivo ou em outro colaborador, ou matrícula repetida no arquivo.**
 
-1. O Sistema marca a linha como rejeitada, com a coluna e o motivo.
+1. O Sistema marca a linha como rejeitada, com a coluna e o motivo. Quando a matrícula se repete no arquivo, o Sistema rejeita todas as linhas com essa matrícula e informa o número de cada uma, porque não há como saber qual delas está certa (UC02-D01).
 2. Se outras linhas indicam como gestor a matrícula da linha rejeitada, o Sistema também as rejeita e informa a dependência (UC02-D01).
 3. O cenário continua no passo 4, com a linha seguinte.
 
@@ -98,11 +99,6 @@ O cenário descreve a carga inicial da organização na implantação do sistema
 **4f. A data de nascimento de uma linha indica menos de 18 anos.**
 
 1. O Sistema aceita a linha e, na prévia, identifica o colaborador como menor (RN-016; UC-01, extensão 3c).
-2. O cenário continua no passo 4.
-
-**4g. O arquivo traz uma coluna de perfis com RH, Administrador, Diretoria ou Encarregado.**
-
-1. O Sistema informa que esses perfis não são atribuídos por planilha e que a coluna vale só para os perfis Colaborador e Gestor (UC02-D03).
 2. O cenário continua no passo 4.
 
 **5a. Todas as linhas têm erro.**
@@ -167,7 +163,7 @@ Uma vez na implantação, com a organização inteira: 500 colaboradores no cen�
 |---|---|---|---|
 | UC02-D01 | Uma linha com erro impede a importação do arquivo inteiro? | Não. São gravadas as linhas válidas, e as linhas com erro ficam de fora, junto com as que dependem delas, como os colaboradores cujo gestor foi rejeitado. A gravação das linhas aceitas é feita por inteiro ou desfeita por inteiro | O modelo guarda `linhas_importadas` e `linhas_com_erro` na mesma importação (`ImportacaoCadastro`), o que prevê importação parcial. Rejeitar os dependentes evita colaborador sem gestor por erro de outra linha. Desfazer tudo em caso de falha técnica evita hierarquia pela metade |
 | UC02-D02 | O que acontece quando a matrícula já existe? | A linha altera o cadastro daquele colaborador, e a prévia mostra os campos que vão mudar | A matrícula é única (`Colaborador.matricula`, UK). Permitir a alteração deixa o RH usar a mesma planilha para atualizar o cadastro, e a prévia evita mudança sem querer |
-| UC02-D03 | A planilha pode atribuir os perfis RH, Administrador, Diretoria e Encarregado? | Não. Pela planilha, só os perfis Colaborador e Gestor. Os demais são atribuídos um a um, no UC-01 | Esses perfis dão acesso a dados de toda a organização e exigem dois fatores (RNF-006). Uma linha errada numa planilha grande daria esse acesso sem que ninguém perceba. A atribuição individual fica registrada na trilha de auditoria (RNF-005) |
+| UC02-D03 | A planilha pode atribuir os perfis RH, Administrador, Diretoria e Encarregado? | Não. O leiaute não tem coluna de perfis: todo colaborador importado recebe o perfil Colaborador, e o perfil Gestor vem da coluna `gestor_da_equipe` (UC01-D03). Os demais perfis são atribuídos um a um, no UC-01. Uma coluna de perfis no arquivo é ignorada como qualquer outra fora do leiaute (extensão 4b) | Esses perfis dão acesso a dados de toda a organização e exigem dois fatores (RNF-006). Uma linha errada numa planilha grande daria esse acesso sem que ninguém perceba. A atribuição individual fica registrada na trilha de auditoria (RNF-005) |
 | UC02-D04 | O que fazer com colunas que o Sistema não prevê? | São ignoradas, e a prévia lista quais foram | Planilhas de RH costumam ter dados como salário ou estado civil. Gravar esses dados violaria a minimização (RN-013; LGPD, art. 6º, III) |
 
 ## 13. Rastreabilidade

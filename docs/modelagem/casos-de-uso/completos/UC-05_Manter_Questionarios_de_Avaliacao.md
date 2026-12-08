@@ -1,7 +1,7 @@
 # UC-05 Manter questionários de avaliação
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.0 · **Data:** 08/12/2026
+**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.1 · **Data:** 08/12/2026
 **Responsável:** Júlia de Souza Nascimento · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 **Prioridade:** Must · **Área:** Organização e parâmetros · [Diagrama](../Diagrama_Casos_de_Uso.md#41-organização-e-parâmetros) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
 
@@ -10,6 +10,7 @@
 | Versão | Data | Descrição | Autora |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Versão inicial | Júlia de Souza Nascimento |
+| 1.1 | 08/12/2026 | Ajustes da revisão: pré-condição com o Gestor e o segundo fator do RH; passo 6 sem o significado dos extremos | Júlia de Souza Nascimento |
 
 ---
 
@@ -37,7 +38,7 @@ Objetivo do usuário.
 
 ## 5. Pré-condições
 
-1. O Ator está autenticado com perfil RH (RF-003).
+1. O Ator está autenticado com perfil RH, com o segundo fator ativo (RF-003, RNF-006), ou, na extensão 1b, com perfil Gestor.
 2. As competências estão cadastradas (UC-03).
 
 ## 6. Garantia de sucesso (pós-condições)
@@ -57,7 +58,7 @@ O cenário descreve o caso mais comum: o RH cria um questionário modelo para a 
 3. O RH informa o título e a descrição.
 4. O RH acrescenta uma pergunta: o enunciado, a competência avaliada, o cargo a que se restringe, se houver, o tipo de resposta e se a resposta é obrigatória (RF-007, RF-009).
 5. O Sistema orienta a perguntar sobre comportamentos observáveis, sem tratar de personalidade, opinião, vida privada ou critério discriminatório, com um exemplo (RN-001, RN-014).
-6. Se o tipo é escala ordinal, o RH informa o menor e o maior valor da escala e o significado dos extremos.
+6. Se o tipo é escala ordinal, o RH informa o menor e o maior valor da escala (`Pergunta.escala_min` e `Pergunta.escala_max`).
 7. O RH repete os passos 4 a 6 até completar as perguntas e define a ordem delas.
 8. O Sistema apresenta o questionário como o avaliador o verá, com a quantidade de perguntas obrigatórias, e pergunta se ele será um modelo reutilizável (RF-007; UC05-D03).
 9. O RH marca o questionário como modelo e confirma.
@@ -139,7 +140,7 @@ O cenário descreve o caso mais comum: o RH cria um questionário modelo para a 
 | Perguntas não discriminatórias | Orientação permanente sobre RN-001 e RN-014 no cadastro de cada pergunta. A revisão do conteúdo é do RH |
 | Tempo de resposta do avaliador | Aviso quando o questionário pode passar de 20 minutos por avaliado (RNF-014) |
 | Transparência dos pesos | Pesos das perguntas são exibidos junto com os resultados calculados com eles (RN-008) |
-| Auditoria | Criação, alteração, nova versão e troca do padrão vão para a trilha de auditoria (RNF-005) |
+| Autenticação forte e auditoria | O RH usa dois fatores (RNF-006). Criação, alteração, nova versão e troca do padrão vão para a trilha de auditoria (RNF-005) |
 | Idioma, acessibilidade e responsividade | Interface e modelos de perguntas em português do Brasil (RNF-016). ABNT NBR 17225:2025 e WCAG 2.2 A e AA (RNF-017 a RNF-023). Uso em computador e celular (RNF-027) |
 
 ## 10. Lista de variações de tecnologia e dados
@@ -167,7 +168,7 @@ Concentrada antes de cada ciclo formal, que a PO citou como de 3 ou 4 meses (E01
 | Tipo | Itens |
 |---|---|
 | Requisitos funcionais | RF-007, RF-008, RF-009 (do diagrama); RF-010, RF-018, RF-049 (relacionados) |
-| Requisitos não funcionais | RNF-005, RNF-014, RNF-016, RNF-017 a RNF-023, RNF-026, RNF-027, RNF-030 |
+| Requisitos não funcionais | RNF-005, RNF-006, RNF-014, RNF-016, RNF-017 a RNF-023, RNF-026, RNF-027, RNF-030 |
 | Regras de negócio | RN-001, RN-008, RN-014 |
 | Entidades do modelo ER | `Questionario`, `Pergunta`, `Competencia`, `Cargo`, `Colaborador`, `RegistroAuditoria` |
 | Casos de uso relacionados | UC-03 (competências), UC-13 (escolha do questionário no ciclo), UC-14 (resposta do avaliador) |

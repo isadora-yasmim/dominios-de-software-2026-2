@@ -1,7 +1,7 @@
 # UC-03 Manter competências dos cargos
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.0 · **Data:** 08/12/2026
+**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.1 · **Data:** 08/12/2026
 **Responsável:** Júlia de Souza Nascimento · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 **Prioridade:** Must · **Área:** Organização e parâmetros · [Diagrama](../Diagrama_Casos_de_Uso.md#41-organização-e-parâmetros) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
 
@@ -10,6 +10,7 @@
 | Versão | Data | Descrição | Autora |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Versão inicial | Júlia de Souza Nascimento |
+| 1.1 | 08/12/2026 | Ajustes da revisão: alteração do texto de uma competência restrita a correções de redação (extensão 1b, UC03-D03) | Júlia de Souza Nascimento |
 
 ---
 
@@ -43,7 +44,7 @@ Objetivo do usuário.
 
 1. A competência está gravada com nome único e uma descrição dos comportamentos observáveis que a definem (RF-005, RN-001).
 2. O cargo está associado às suas competências fixas, cada uma com peso, quando houver (RF-005, RF-010).
-3. Os ciclos já abertos continuam com as competências que tinham na abertura, e a mudança vale para os ciclos e feedbacks seguintes (UC03-D01).
+3. Os ciclos já abertos continuam com as competências que tinham na abertura, e a mudança no conjunto de competências do cargo vale para os ciclos e feedbacks seguintes (UC03-D01). O texto de uma competência já usada só recebe correções de redação (UC03-D03).
 4. A operação está registrada na trilha de auditoria (RNF-005).
 
 ## 7. Cenário de sucesso principal
@@ -70,10 +71,11 @@ O cenário descreve o caso mais comum: o RH cadastra uma competência nova e a a
 
 **1b. O Ator quer alterar o nome ou a descrição de uma competência.**
 
-1. O Sistema apresenta a competência e informa em quantos cargos, feedbacks e ciclos ela já foi usada.
-2. O Ator altera o texto.
-3. O Sistema grava a alteração, que aparece nos registros novos. Os ciclos já abertos continuam com o texto que tinham na abertura (UC03-D01).
-4. O caso de uso termina.
+1. O Sistema apresenta a competência, informa em quantos cargos, feedbacks e ciclos ela já foi usada e avisa que o texto alterado aparecerá em todos eles, inclusive no histórico. Por isso, a alteração serve só para corrigir a redação, sem mudar o comportamento esperado (UC03-D03).
+2. Se o Ator quer mudar o sentido da competência, o Sistema orienta a cadastrar uma competência nova e a desativar a antiga pela extensão 1c, para que o histórico continue com o texto com que as pessoas foram avaliadas (UC03-D02, UC03-D03). O cenário continua no passo 2 do cenário principal.
+3. Se é só uma correção, o Ator corrige o texto.
+4. O Sistema grava a correção e registra na trilha de auditoria o texto anterior e o novo (RNF-005).
+5. O caso de uso termina.
 
 **1c. O Ator quer desativar uma competência.**
 
@@ -138,6 +140,7 @@ Concentrada na implantação, quando cada cargo recebe o seu conjunto de compet�
 |---|---|---|---|
 | UC03-D01 | Uma mudança nas competências de um cargo altera os ciclos já abertos? | Não. O ciclo aberto mantém as competências da sua abertura, e a mudança vale para os ciclos e feedbacks seguintes | O modelo guarda as competências de cada ciclo em `CicloCompetencia`. Mudar o que está sendo avaliado no meio do ciclo invalidaria as respostas já dadas e os indicadores planejados (UC-13) |
 | UC03-D02 | Uma competência pode ser excluída? | Não. Ela é desativada (`Competencia.ativa`) e continua nos feedbacks, ciclos e resultados que já a usaram | A competência é citada pelo histórico do colaborador (RF-048) e por registros que não podem ser apagados (RN-003). A exclusão deixaria esses registros sem sentido |
+| UC03-D03 | O que pode ser alterado no nome e na descrição de uma competência já usada? | Só correções de redação que não mudam o comportamento esperado. Uma mudança de sentido exige cadastrar uma competência nova e desativar a antiga (UC03-D02) | O modelo não guarda versões do texto: `CicloCompetencia` liga o ciclo à `Competencia`, que tem um só `nome` e uma só `descricao`. Qualquer alteração aparece em todos os ciclos e históricos que usam a competência. Se o sentido mudasse, avaliações antigas pareceriam feitas sobre outro comportamento, e o histórico perderia o valor como critério de decisão (RN-007). A trilha de auditoria guarda o texto anterior (RNF-005) |
 
 ## 13. Rastreabilidade
 

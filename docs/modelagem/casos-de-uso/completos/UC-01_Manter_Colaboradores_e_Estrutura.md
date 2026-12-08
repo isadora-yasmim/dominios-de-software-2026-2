@@ -1,7 +1,7 @@
 # UC-01 Manter colaboradores e estrutura
 
 **Projeto:** Sistema Web de Feedback e Gestão de Competências
-**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.0 · **Data:** 08/12/2026
+**Formato:** completo (Larman, cap. 6) · **Issue:** #91 · **Versão:** 1.1 · **Data:** 08/12/2026
 **Responsável:** Júlia de Souza Nascimento · **Revisora:** Verônica Ribeiro Oliveira Palmeira
 **Prioridade:** Must · **Área:** Organização e parâmetros · [Diagrama](../Diagrama_Casos_de_Uso.md#41-organização-e-parâmetros) · [Modelo e convenções](../Casos_de_Uso_Completos.md)
 
@@ -10,6 +10,7 @@
 | Versão | Data | Descrição | Autora |
 |---|---|---|---|
 | 1.0 | 08/12/2026 | Versão inicial | Júlia de Souza Nascimento |
+| 1.1 | 08/12/2026 | Ajustes da revisão: novo gestor direto dos subordinados no desligamento (extensão 1e); alcance do afastamento na UC01-D05 | Júlia de Souza Nascimento |
 
 ---
 
@@ -101,14 +102,14 @@ O cenário descreve o caso mais comum: o RH cadastra um colaborador recém-admit
 
 1. O Ator busca o colaborador e informa a data de desligamento.
 2. O Sistema informa que o colaborador perderá o acesso, que o histórico será mantido e que o prazo de retenção começa a contar nessa data (RN-011, RF-062).
-3. Se o colaborador é gestor de uma equipe ativa, o Sistema pede um novo gestor para a equipe antes de continuar.
+3. Se o colaborador é gestor de uma equipe ativa, o Sistema pede um novo gestor para a equipe antes de continuar. Se ele é gestor direto de outros colaboradores, o Sistema lista esses subordinados e pede o novo gestor direto de cada um, sugerindo o novo gestor da equipe deles (UC01-D03). Sem isso, eles ficariam com um gestor direto desligado, e nenhum gestor ativo veria o seu histórico (RNF-001; UC01-D04).
 4. O Ator confirma.
 5. O Sistema grava a situação desligado, encerra as sessões ativas do colaborador e registra a operação na trilha de auditoria (RNF-005; UC01-D01). O caso de uso termina.
 
 **1f. O colaborador fica temporariamente afastado.**
 
 1. O Ator marca a situação afastado.
-2. O Sistema mantém o cadastro e o histórico e deixa de incluir o colaborador em novos convites de avaliação enquanto durar o afastamento (UC01-D05).
+2. O Sistema mantém o cadastro e o histórico e, enquanto durar o afastamento, deixa de incluir o colaborador nos novos ciclos, tanto como avaliado quanto como avaliador (UC01-D05).
 3. O caso de uso termina.
 
 **3a. A matrícula ou o e-mail já pertencem a outro colaborador.**
@@ -193,7 +194,7 @@ Concentrada na implantação, quando toda a organização é cadastrada de uma v
 | UC01-D02 | Como o colaborador recebe o primeiro acesso? | Por um convite enviado ao e-mail cadastrado, com um endereço de uso único para definir a senha. O Ator nunca vê nem define a senha | A senha é guardada só como resumo criptográfico (dicionário de dados, `Colaborador.senha_hash`; RNF-004). Se o Ator definisse a senha, ele poderia acessar a conta de outra pessoa. O canal segue a DS-10 |
 | UC01-D03 | Como o perfil Gestor e o gestor direto se relacionam com a equipe? | Quem é definido como gestor de uma equipe recebe o perfil Gestor. Ao cadastrar um colaborador, o Sistema sugere como gestor direto o gestor da equipe, e o Ator pode trocar | O dicionário de dados exige que `Equipe.gestor_id` tenha o perfil `GESTOR`. A sugestão evita digitar de novo um dado já conhecido (RNF-021), e a troca atende hierarquias em que o colaborador responde a outra pessoa, como a secretária da E02 (E02 §1) |
 | UC01-D04 | Quem vê o histórico do colaborador quando o gestor direto muda? | O gestor direto atual. O gestor anterior deixa de ver o histórico, exceto o conteúdo que ele mesmo emitiu | RNF-001 dá acesso ao "gestor direto do colaborador" e ao emissor "apenas o conteúdo que ele escreveu". Manter o acesso do gestor anterior ampliaria o público sem finalidade (LGPD, art. 6º, I e III) |
-| UC01-D05 | O que muda para o colaborador afastado? | Ele mantém o acesso e o histórico, mas não é incluído em novos convites de avaliação enquanto estiver afastado | A situação `AFASTADO` existe no modelo (`SituacaoColaborador`) sem regra de uso. Convidar quem está afastado geraria pendências que ele não pode cumprir e lembretes indevidos (UC-31). O acesso continua porque o vínculo continua |
+| UC01-D05 | O que muda para o colaborador afastado? | Ele mantém o acesso e o histórico, mas, enquanto estiver afastado, não é incluído nos ciclos planejados a partir de então: nem como avaliado (`AvaliadoCiclo`) nem como avaliador (`ConviteAvaliacao`) | A situação `AFASTADO` existe no modelo (`SituacaoColaborador`) sem regra de uso. Convidar quem está afastado geraria pendências que ele não pode cumprir e lembretes indevidos (UC-31). O acesso continua porque o vínculo continua |
 
 ## 13. Rastreabilidade
 
@@ -202,7 +203,7 @@ Concentrada na implantação, quando toda a organização é cadastrada de uma v
 | Requisitos funcionais | RF-001, RF-003 (do diagrama); RF-002, RF-048, RF-062 (relacionados) |
 | Requisitos não funcionais | RNF-001, RNF-004, RNF-005, RNF-006, RNF-015, RNF-016, RNF-017 a RNF-023, RNF-026, RNF-027, RNF-030 |
 | Regras de negócio | RN-003, RN-010, RN-011, RN-013, RN-014, RN-016 |
-| Entidades do modelo ER | `Colaborador`, `PerfilColaborador`, `Cargo`, `Equipe`, `RegistroAuditoria` |
+| Entidades do modelo ER | `Colaborador`, `PerfilColaborador`, `Cargo`, `Equipe`, `AvaliadoCiclo`, `ConviteAvaliacao`, `RegistroAuditoria` |
 | Casos de uso relacionados | UC-02 (importação, extensão), UC-03 (competências do cargo), UC-25 (direitos do titular), UC-30 (política de retenção) |
 | Decisões aplicadas | DS-01, DS-07, DS-10 (especificação suplementar); M-01, M-02, M-07 (modelo ER) |
 | Fontes | [Entrevista 01](../../../elicitacao/entrevistas/Entrevista01_Adriana.md), §25 e §30; [Entrevista 02](../../../elicitacao/entrevistas/Entrevista02_Eliene.md), §1; [Dicionário de dados](../../../especificacao/Dicionario_de_Dados.md), seção 3.1 |
